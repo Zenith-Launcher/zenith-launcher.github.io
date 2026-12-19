@@ -4,6 +4,6 @@ A Minecraft launcher for Windows. Mods, modpacks, shaders, instances and a 3D sk
 
 **Website and downloads: https://zenith-launcher.github.io/**
 
-This repository hosts the website. It is plain HTML, CSS and JavaScript with no build step: open `index.html` to run it. The `download` folder holds the Windows installer, the launcher as a single .exe, and the full bundle (both of those and the source code).
+This repository hosts the website. It is plain HTML, CSS and JavaScript with no build step: open `index.html` to run it. The `download` folder holds the Windows installer and the launcher as a single .exe.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
