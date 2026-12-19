@@ -24,12 +24,13 @@
 
   /* ---------- launcher screens, with a block-by-block change ---------- */
   const SCREENS = [
-    ['home', 'Home', 'Pick an instance and press Play. If the right Java is missing, Zenith downloads it for you.', 'Zenith home screen: the mountain artwork, the selected instance with a Play button, and a row of instances'],
-    ['browse', 'Browse', 'Mods, resource packs, shaders and modpacks from Modrinth and CurseForge. CurseForge needs your own free key.', 'Browse screen: a grid of mods with Install buttons, search, source and sort menus'],
+    ['home', 'Home', 'Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.', 'Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances'],
+    ['browse', 'Browse', 'Mods, packs and shaders from Modrinth and CurseForge, with everything you already have in the inventory beside them. CurseForge needs your own free key.', 'Browse screen: mods with Install buttons, and an inventory panel showing the icons of every installed mod'],
     ['instance', 'Instances', 'Each instance keeps its own version, loader, mods, worlds and memory. Switch a mod off without deleting it.', 'Instance screen: a list of installed mods with on and off switches'],
-    ['skins', 'Skins', 'Paint straight onto the moving 3D model, save it to your library and apply it to your account.', 'Skin studio: a 3D character with painting tools and a colour row'],
+    ['skins', 'Skins', 'Your saved skins, one campfire. Pick one, watch it move, then wear it on your account.', 'Skins screen: a library of five skins beside a large 3D character standing by a campfire'],
+    ['editor', 'Skin editor', 'Paint straight onto the moving 3D model. Tools and colours sit in two hotbars.', 'Skin editor: a 3D character with a hotbar of painting tools and a hotbar of colours'],
   ];
-  const tabs = $('.tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
+  const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
   tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
   SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp`; pics[s[0]] = i; });
   function show(n) {
@@ -41,7 +42,33 @@
     const t0 = performance.now(); (function step(now) { if (id !== run) return; const t = now - t0; for (let i = cells.length; i--;) if (cells[i][2] < t) { mg.clearRect(cells[i][0] * 64, cells[i][1] * 64, 64, 64); cells.splice(i, 1); } if (cells.length) requestAnimationFrame(step); })(t0);
   }
   tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
-  tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + 4) % 4); tabs.children[cur].focus(); });
+  tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + SCREENS.length) % SCREENS.length); tabs.children[cur].focus(); });
+
+  /* ---------- 1.2 against 1.3 ---------- */
+  const PAIRS = [['home', 'home', 'Home'], ['browse', 'browse', 'Browse'], ['instance', 'instance', 'Instances'], ['skins', 'editor', 'Skin editor']];
+  const box = $('#compare'), range = $('#cmp'), ct = $('#cmpTabs'); let touched = false;
+  const slide = v => { range.value = v; const n = Math.round(v / 1.25) / 80; box.style.setProperty('--x', n * 100 + '%'); box.style.setProperty('--n', n); };
+  ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
+  function pair(i) {
+    [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp`;
+    $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
+  }
+  ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
+  range.addEventListener('input', () => { touched = true; slide(+range.value); });
+  range.addEventListener('pointerdown', () => { touched = true; });
+  pair(0); slide(100);
+  new IntersectionObserver(([e], o) => { // the new look sweeps in the first time you get here
+    if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
+    (function step(now) { if (touched) return; const t = Math.min(1, Math.max(0, (now - t0 - 500) / 1100)); slide(100 - 50 * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(step); })(t0);
+  }, { threshold: .55 }).observe(box);
+  const NOTES = [
+    ['amethyst', 'Your pack is an inventory', 'Every mod you have, with its real icon, right beside Browse. A gold square means there is an update.'],
+    ['gold', 'Instances in a hotbar', 'Each one gets its own block. Press 1 to 9 to pick, then hit the big gold button.'],
+    ['ember', 'You, by the campfire', 'The player on the home screen wears your skin. The mountain, caves and railway move behind every page.'],
+    ['silver', 'Fixed along the way', 'Mods you added by hand now get their real name and icon, and new Minecraft versions are no longer labelled Old.'],
+  ];
+  $('#notes').innerHTML = NOTES.map(([k, h, p], i) => `<li><img src="${Z.tile('stone:' + k, i)}" alt=""><h3>${h}</h3><p>${p}</p></li>`).join('');
 
   /* ---------- paint the skin ---------- */
   const COLORS = [['#f2c07a', 'Gold'], ['#e58fb4', 'Rose'], ['#b98ae6', 'Violet'], ['#7fb4ff', 'Sky'], ['#6fe7d8', 'Mint'], ['#e2603e', 'Ember'], ['#ffffff', 'White'], ['#1b1926', 'Ink']];
@@ -91,7 +118,7 @@
   hero.addEventListener('pointermove', e => Z.reveal(e.clientX, e.clientY + scrollY));
 
   /* ---------- mining ---------- */
-  const solidUI = 'a,button,input,details,figure,canvas,#hotbar,.ores li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
+  const solidUI = 'a,button,input,details,figure,canvas,#hotbar,.ores li,.notes li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
   addEventListener('pointermove', e => { Z.mouse.x = e.clientX; Z.mouse.y = e.clientY; Z.mouse.free = e.pointerType === 'mouse' && !e.target.closest?.(solidUI + ',' + words); document.body.style.cursor = Z.mouse.free && Z.at(e.clientX, e.clientY + scrollY) ? 'pointer' : ''; }, { passive: true });
   addEventListener('click', e => {
     if (e.target.closest(solidUI + ',' + words) || String(getSelection())) return; const r = Z.mine(e.clientX, e.clientY + scrollY); if (!r || !r.ore) return;
@@ -99,7 +126,7 @@
   });
 
   /* ---------- depth readout, bar ---------- */
-  const PLACES = [['#top', 'Summit'], ['#inside', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
+  const PLACES = [['#top', 'Summit'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
   function depth() {
     tick = 0; const mid = scrollY + innerHeight / 2, end = document.documentElement.scrollHeight - innerHeight, ground = Z.marks().ground || 2000;
     const y = mid < ground ? 320 - (320 - 64) * Math.min(1, scrollY / Math.max(1, ground - innerHeight / 2)) : 64 - 128 * (mid - ground) / Math.max(1, end + innerHeight / 2 - ground);

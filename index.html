@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zenith Launcher</title>
 <meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app.">
-<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances and a 3D skin studio in one small app.">
+<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances and a 3D skin studio in one small app, drawn in pixel art.">
 <meta name="theme-color" content="#15151f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenith Launcher">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#inside">Skip to the launcher</a>
@@ -23,6 +23,7 @@
   <a class="brand" href="#top"><img src="assets/zenith-icon.png" alt="" width="40" height="40"><b>Zenith</b></a>
   <nav aria-label="Page">
     <a href="#inside">Inside</a>
+    <a href="#update">What's new</a>
     <a href="#skins">Skins</a>
     <a href="#features">Features</a>
     <a href="#import">Import</a>
@@ -42,10 +43,10 @@
         <div class="cta">
           <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
             <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-            <span class="lbl"><b>Download now</b><small>Windows, 6.4 MB</small></span>
+            <span class="lbl"><b>Download now</b><small>Windows, 5 MB</small></span>
             <span class="fill" aria-hidden="true"></span>
           </a>
-          <a class="more" href="#inside">Look inside first</a>
+          <a class="more" href="#update">See what 1.3 changed</a>
         </div>
       </div>
       <div class="opts">
@@ -58,9 +59,27 @@
         <h2>Have a look around</h2>
         <div class="tabs" role="tablist" aria-label="Launcher screens"></div>
         <figure class="screen" id="screen" role="tabpanel" aria-live="polite">
-          <div class="frame"><img id="shot" src="assets/shots/home.webp" width="1280" height="800" alt="Zenith home screen: the mountain artwork, the selected instance with a Play button, and a row of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
-          <figcaption><p id="cap">Pick an instance and press Play. If the right Java is missing, Zenith downloads it for you.</p><small>Launcher screens with sample instances.</small></figcaption>
+          <div class="frame"><img id="shot" src="assets/shots/home.webp" width="1280" height="800" alt="Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
+          <figcaption><p id="cap">Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.</p><small>Launcher screens with sample instances.</small></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="band update" id="update">
+      <div class="wrap">
+        <div class="head">
+          <h2>1.3 rebuilt every screen</h2>
+          <p>Drag the gold bar. Left is 1.2, right is 1.3.</p>
+        </div>
+        <div class="tabs" id="cmpTabs" role="group" aria-label="Screen to compare"></div>
+        <div class="frame compare" id="compare">
+          <img id="was" src="assets/shots/before/home.webp" width="1280" height="800" alt="">
+          <img id="now" src="assets/shots/home.webp" width="1280" height="800" alt="">
+          <b class="tag l">Before</b><b class="tag r">After</b>
+          <i class="bar" aria-hidden="true"></i>
+          <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Slide between version 1.2 and version 1.3">
+        </div>
+        <ul class="notes" id="notes"></ul>
       </div>
     </section>
 
@@ -111,7 +130,7 @@
           <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
           <details><summary>Do I need a CurseForge key?</summary><p>Only if you want CurseForge. The key is free, and you paste it once in <b>Settings</b>, under <b>Mod sources</b>. Everything from Modrinth works without one.</p></details>
           <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
-          <details><summary>Will it update my mods without asking?</summary><p>No. You check an instance for updates, tick the ones you want, and only those change.</p></details>
+          <details><summary>Will it update my mods without asking?</summary><p>No. Zenith shows you which mods have a newer version, and only the ones you choose are changed.</p></details>
         </div>
       </div>
     </section>
@@ -123,14 +142,14 @@
           <div class="cta">
             <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
               <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Download now</b><small>Windows, 6.4 MB</small></span>
+              <span class="lbl"><b>Download now</b><small>Windows, 5 MB</small></span>
               <span class="fill" aria-hidden="true"></span>
             </a>
             <a class="more" href="#top">Back to the summit</a>
           </div>
           <ul class="also">
-            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 11 MB</span></li>
-            <li><a class="more" href="download/Zenith-Client-Full-Bundle.zip" download>Full bundle</a><span>Installer, .exe and all the source code, 18.5 MB</span></li>
+            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 9.7 MB</span></li>
+            <li><a class="more" href="download/Zenith-Client-Full-Bundle.zip" download>Full bundle</a><span>Installer, .exe and all the source code, 14.2 MB</span></li>
           </ul>
         </div>
         <i id="beacon" aria-hidden="true"></i>
@@ -140,7 +159,7 @@
 
   <footer class="band">
     <div class="wrap" data-cave data-plain>
-      <p><b>Zenith Client 1.2.0</b></p>
+      <p><b>Zenith Client 1.3.0</b></p>
       <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Modrinth, CurseForge and the other launchers named here belong to their owners.</p>
     </div>
   </footer>
@@ -149,9 +168,9 @@
 <div id="hud" aria-hidden="true"><span class="y">Y <b id="hudY">320</b></span><span id="hudB">Summit</span><span id="bag"></span></div>
 <p class="sr" id="live" role="status"></p>
 
-<script src="js/data.js?v=2"></script>
-<script src="js/skins.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/skins.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
