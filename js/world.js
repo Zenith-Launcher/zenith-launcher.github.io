@@ -141,7 +141,7 @@
   }
 
   /* ---------- static world: treeline, basecamp, rock ---------- */
-  let st = null, sky = null, solid = [], caves = [], lamps = [], crystals = [], lava = [], drips = [], clouds = [];
+  let st = null, sky = null, solid = [], caves = [], lamps = [], crystals = [], lava = new Map(), drips = [], clouds = [];
   const broken = new Set();
   const kindAt = (r, c) => {
     if (r >= rows - 1) return 'bed';
@@ -232,8 +232,25 @@
     st = mk(cw, worldH + T, c => { c.drawImage(sky, 0, 0); for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) cell(c, r, q); });
     decorate(); layoutHD(); place(true);
   }
+  const around = (c2, r, c) => { for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) if (y >= 0 && y < rows && x >= 0 && x < cols) cell(c2, y, x); };
+  /* Lava falls into any hole under it, and where it lands it creeps three blocks to each side. One call is one step; returns true while it moves. */
+  function flow(now) {
+    let moved = false;
+    const pour = (r, c, lv, fall, from) => {
+      if (r < 3 || r >= rows - 1 || c < 0 || c >= cols || solid[r][c]) return;
+      const k = r * cols + c, was = lava.get(k);
+      if (was && (was.src || was.fall || (!fall && was.lv <= lv))) return;
+      lava.set(k, { r, c, lv, fall, from, t: was ? was.t : now }); moved = true;
+    };
+    [...lava.values()].forEach(l => {
+      const age = now - l.t; if (age < .16) return;
+      const held = isSolid(l.r + 1, l.c); if (!held) pour(l.r + 1, l.c, 0, true, 0);
+      if (age > .4 && l.lv < 3 && (held || l.src)) { pour(l.r, l.c - 1, l.lv + 1, false, 1); pour(l.r, l.c + 1, l.lv + 1, false, -1); }
+    });
+    return moved;
+  }
   function decorate() {
-    lamps = []; crystals = []; lava = []; drips = [];
+    lamps = []; crystals = []; lava = new Map(); drips = [];
     caves.forEach(k => {
       if (k.plain) return;
       for (let c = Math.max(0, k.x0); c <= Math.min(cols - 1, k.x1); c++) {
@@ -247,7 +264,12 @@
       }
     });
     const last = caves[caves.length - 2];
-    if (last) for (let c = 0; c < cols; c++) { const r = last.r1 + 1; if (r < rows - 1 && solid[r][c] && !isSolid(r - 1, c) && c >= cols * .12 && c < cols * .4) lava.push([r, c]); }
+    const foot = Math.floor(spot('#beacon').x / T);          // the beacon stands on its own blocks, never on lava
+    if (last) for (let c = 0; c < cols; c++) { if (Math.abs(c - foot) < 3) continue; const r = last.r1 + 1; if (r < rows - 1 && solid[r][c] && !isSolid(r - 1, c) && c >= cols * .12 && c < cols * .4) lava.set(r * cols + c, { r, c, lv: 0, t: -999, src: true }); }
+    const c2 = st.getContext('2d');
+    lava.forEach(l => { solid[l.r][l.c] = false; }); lava.forEach(l => around(c2, l.r, l.c));
+    crystals = crystals.filter(k => !lava.has(Math.round((k[1] + 9 - gridY) / T) * cols + Math.floor(k[0] / T)));
+    for (let i = 0; i < 60 && flow(i - 99); i++);          // after a resize, holes that were open before are already full
     clouds = Array.from({ length: 9 }, (_, i) => ({ x: H(i, 60) * cw * 1.4, y: heroH * (.62 + H(i, 61) * .4), v: 1.5 + H(i, 62) * 3, s: i % 3 }));
   }
   const cloudSpr = [0, 1, 2].map(n => mk(110, 26, c => {
@@ -304,14 +326,13 @@
     const hit = at(px, py); if (!hit) return null;
     const [r, c] = hit, kind = kindAt(r, c), c2 = st.getContext('2d'); solid[r][c] = false; broken.add(r + ',' + c);
     if (r < 3) c2.drawImage(sky, c * T, gridY + r * T, T, T, c * T, gridY + r * T, T, T);
-    for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) if (y >= 0 && y < rows && x >= 0 && x < cols) cell(c2, y, x);
-    const [b, ore] = kind.split(':'); lava = lava.filter(l => l[0] !== r || l[1] !== c);
+    around(c2, r, c); const [b, ore] = kind.split(':');
     for (let i = 0; i < 4; i++) puff(c * T + 4 + (i & 1) * 8, gridY + r * T + 4 + (i >> 1) * 8, ore ? [...ORE[ore], SH[b][0]] : SH[b], 6);
     return { ore: ore || null };
   }
 
   /* ---------- frame ---------- */
-  let shot = null, nextShot = 0, beam = 0, lastT = 0; const foxS = { x: 60, d: 1, wait: 0 };
+  let shot = null, nextShot = 0, beam = 0, lastT = 0, lastFlow = 0; const foxS = { x: 60, d: 1, wait: 0 };
   const px = (x, y, c, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const seen = (y, m = 40) => y > vy - m && y < vy + vh + m;
   const spot = id => { const b = $(id).getBoundingClientRect(); return { x: Math.round((b.left + b.width / 2) / P), y: Math.round((b.bottom + scrollY) / P) }; };
@@ -372,11 +393,22 @@
     lamps.forEach(([x, y], i) => { if (!seen(y, 60)) return; light(x + 2, y + 5, '#ffa860', 44, .62 + Math.sin(t * 6 + i * 2) * .05 - (H(Math.floor(t * 8), i) > .9 ? .1 : 0)); g.drawImage(lantern, x, y); });
     crystals.forEach(([x, y, k, ph]) => { if (!seen(y)) return; light(x + 6, y + 4, ORE[k][1], 22, .38 + Math.sin(t * 1.6 + ph) * .2); g.drawImage(gems[k], x, y); if ((t * .7 + ph) % 3 < .2) { px(x + 5, y + 1, '#ffffff', 1, 3); px(x + 4, y + 2, '#ffffff', 3); } });
     drips.forEach(([x, y, o]) => { if (!seen(y, 120)) return; const a = (t + o * 3) % 5; px(x, y, '#3d3950', 3, 3); px(x + 1, y + 3, '#3d3950', 1, 3); if (a < 1.1) px(x + 1, y + 6 + a * a * 60, '#9fb4e0', 1, 2); });
-    const lt = Math.floor(t);
-    lava.forEach(([r, c]) => {
-      const x = c * T, y = gridY + r * T; if (!seen(y)) return;
-      for (let j = 2; j < T; j += 2) for (let i = 0; i < T; i += 2) { const n = Math.sin((x + i) * .16 + t * .7) + Math.sin(j * .5 - t * .5 + (x + i) * .07) + H(i + x, j, lt) * .5; px(x + i, y + j, n > 1.15 ? '#ffd27a' : n > .3 ? '#f58a48' : n > -.6 ? '#d4553f' : '#9c3542', 2, 2); }
-      px(x, y + 2, '#ffb868', T, 1); if (c % 2) light(x + 8, y + 2, '#ff7a40', 34, .34); if (Math.random() < .006) puff(x + Math.random() * T, y + 2, ['#ffd27a', '#f58a48'], 3, 34, 12);
+    if (t - lastFlow > .1) { lastFlow = t; flow(t); }
+    const lt = Math.floor(t), tall = l => l.fall ? T : T - 2 - l.lv * 3, side = (l, d) => { const n = lava.get(l.r * cols + l.c + d); return n && n.r === l.r ? (tall(l) + tall(n)) / 2 : tall(l); };
+    lava.forEach(l => {
+      const { r, c } = l, x = c * T, y = gridY + r * T; if (!seen(y)) return;
+      const grow = clamp((t - l.t) / (l.fall ? .16 : .4), 0, 1), L = side(l, -1), M = tall(l), R = side(l, 1), run = l.fall ? t * 26 : 0;
+      for (let i = 0; i < T; i += 2) {
+        if (l.from && (l.from > 0 ? T - i : i + 2) > grow * T) continue;       // creeping in from the side
+        const u = i / T, h = Math.round((u < .5 ? L + (M - L) * u * 2 : M + (R - M) * (u - .5) * 2) / 2) * 2, end = l.fall ? Math.round(grow * 8) * 2 : T;
+        for (let j = T - h; j < end; j += 2) {
+          const w = y + j - run, n = Math.sin((x + i) * .16 + t * .7) + Math.sin((l.fall ? w * .22 : j * .5) - t * .5 + (x + i) * .07) + H(i + x, j + (l.src ? 0 : r * T), lt) * .5;
+          px(x + i, y + j, n > 1.15 ? '#ffd27a' : n > .3 ? '#f58a48' : n > -.6 ? '#d4553f' : '#9c3542', 2, 2);
+        }
+        if (!l.fall) px(x + i, y + T - h, '#ffb868', 2, 1);
+      }
+      if ((c + r) % 2) light(x + 8, y + 2, '#ff7a40', 34, .34 * grow);
+      if (Math.random() < (l.fall && isSolid(r + 1, c) ? .05 : l.src && !lava.has((r - 1) * cols + c) ? .006 : 0)) puff(x + Math.random() * T, y + (l.fall ? T - 2 : 2), ['#ffd27a', '#f58a48'], 3, 34, 12);
     });
     if (cols >= 12) caves.forEach((k, n) => { if (k.plain) return; for (let b = 0; b < 2; b++) { const w = (k.x1 - k.x0) * T, y = gridY + (k.r0 + 1.4) * T; if (!seen(y)) return; const u = (t * (16 + b * 7) + n * 130 + b * 90) % (w * 2), x = k.x0 * T + (u < w ? u : w * 2 - u); g.drawImage(bat[Math.floor(t * 9 + b) % 2], Math.round(x), Math.round(y + Math.sin(t * 2.3 + b * 2) * 6)); } });
   }
