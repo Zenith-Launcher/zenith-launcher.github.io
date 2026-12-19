@@ -32,7 +32,7 @@
   ];
   const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
   tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp`; pics[s[0]] = i; });
+  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=5`; pics[s[0]] = i; });
   function show(n) {
     if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
     [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
@@ -51,7 +51,7 @@
   ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
   function pair(i) {
     [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp`;
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=5`;
     $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
   }
   ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
