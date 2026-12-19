@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   const D = window.ZD, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const still = document.documentElement.classList.contains('still');
   const T = 16;                                   // one block = 16 art pixels
   const view = $('#view'), g = view.getContext('2d'), hd = $('#hd'), hg = hd.getContext('2d');
   let P = 4, cw = 0, ch = 0, vh = 0, over = 0, vy = 0, worldH = 0, heroH = 0, groundY = 0, gridY = 0, cols = 0, rows = 0, deepRow = 0;
@@ -268,7 +267,7 @@
     hc = Math.ceil(cw / 8); hr = Math.ceil(heroH / 8); hd.width = hc * CS(); hd.height = heroH * P; hd.style.width = hd.width + 'px'; hd.style.height = hd.height + 'px';
     const first = !until; until = new Float64Array(hc * hr); on = new Uint8Array(hc * hr);
     if (shaders) until.fill(Infinity);
-    else if (first && !still) { const now = performance.now(), px = hc * .7, py = hr * .4; for (let i = 0; i < until.length; i++) until[i] = now + 1300 + Math.hypot(i % hc - px, (i / hc | 0) - py) * 46 + H(i, 80) * 260; }
+    else if (first) { const now = performance.now(), px = hc * .7, py = hr * .4; for (let i = 0; i < until.length; i++) until[i] = now + 1300 + Math.hypot(i % hc - px, (i / hc | 0) - py) * 46 + H(i, 80) * 260; }
   }
   function tilesHD(now) {
     if (!full.complete || !full.naturalWidth || !on) return;
@@ -292,14 +291,14 @@
     shaders = v; const s = CS(), now = performance.now(); waves = [];
     for (let i = 0; i < until.length; i++) {
       const d = Math.hypot(i % hc - x / s, (i / hc | 0) - y / s) * 22;
-      if (still) until[i] = v ? Infinity : 0; else if (v) waves.push([now + d, i]); else until[i] = now + d;
+      if (v) waves.push([now + d, i]); else until[i] = now + d;
     }
-    waves.sort((a, b) => b[0] - a[0]); if (still) { tilesHD(now); draw(2); }
+    waves.sort((a, b) => b[0] - a[0]);
   }
 
   /* ---------- particles, mining ---------- */
   let parts = []; const mouse = { x: -1, y: -1, free: false };
-  const puff = (x, y, tones, n, up = 26, spread = 34, life = .8) => { if (still) return; for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * spread, vy: -Math.random() * up, l: life * (.5 + Math.random() * .7), c: tones[Math.random() * tones.length | 0], s: Math.random() < .3 ? 2 : 1 }); };
+  const puff = (x, y, tones, n, up = 26, spread = 34, life = .8) => { for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * spread, vy: -Math.random() * up, l: life * (.5 + Math.random() * .7), c: tones[Math.random() * tones.length | 0], s: Math.random() < .3 ? 2 : 1 }); };
   const at = (px, py) => { const c = Math.floor(px / P / T), r = Math.floor((py / P - gridY) / T); return r >= 0 && r < rows - 1 && c >= 0 && c < cols && solid[r][c] ? [r, c] : null; };
   function mine(px, py) {
     const hit = at(px, py); if (!hit) return null;
@@ -308,7 +307,7 @@
     for (let y = r - 1; y <= r + 1; y++) for (let x = c - 1; x <= c + 1; x++) if (y >= 0 && y < rows && x >= 0 && x < cols) cell(c2, y, x);
     const [b, ore] = kind.split(':'); lava = lava.filter(l => l[0] !== r || l[1] !== c);
     for (let i = 0; i < 4; i++) puff(c * T + 4 + (i & 1) * 8, gridY + r * T + 4 + (i >> 1) * 8, ore ? [...ORE[ore], SH[b][0]] : SH[b], 6);
-    if (still) draw(2); return { ore: ore || null };
+    return { ore: ore || null };
   }
 
   /* ---------- frame ---------- */
@@ -328,7 +327,7 @@
       if (b > .93 && v > .5) { px(x - 1, y, '#8d88ad', 3); px(x, y - 1, '#8d88ad', 1, 3); px(x, y, '#ffffff'); }
     });
     if (!nextShot) nextShot = t + 3;
-    if (t > nextShot && !still) { shot = { x: cw * (.3 + Math.random() * .7), y: heroH * .04, t }; nextShot = t + 5 + Math.random() * 6; }
+    if (t > nextShot) { shot = { x: cw * (.3 + Math.random() * .7), y: heroH * .04, t }; nextShot = t + 5 + Math.random() * 6; }
     if (shot) {
       const a = (t - shot.t) * 120;
       for (let i = 0; i < 16; i++) { const x = Math.round(shot.x - a + i), y = Math.round(shot.y + (a - i) * .45); if (a > i && x >= 0 && x < cw && y >= 0 && y < heroH && !hero.rock[y * cw + x]) px(x, y, i < 3 ? '#ffffff' : i < 8 ? '#d9c8f0' : '#7d6c9c'); }
@@ -352,7 +351,7 @@
   }
   function drawCamp(t, dt) {
     const y = groundY; fire(spot('#camp').x, y, t);
-    if (!still) {                                  // a fox pacing around the fire
+    {                                  // a fox pacing around the fire
       const lo = cols >= 12 ? 3 * T : 4, hi = cw - 16 - lo;
       if (foxS.wait > 0) foxS.wait -= dt; else { foxS.x += foxS.d * 13 * dt; if (Math.random() < .004) foxS.wait = 2; }
       if (foxS.x > hi) foxS.d = -1; if (foxS.x < lo) foxS.d = 1;
@@ -365,7 +364,7 @@
   }
   function drawRest(t) {                           // a second camp, with a chest that cannot stay shut
     const k = caves[caves.length - 3], y = gridY + (k.r1 + 1) * T; if (!seen(y, 90)) return;
-    const x = spot('#camp2').x, a = t % 5, open = still || a > 3; fire(x, y, t);
+    const x = spot('#camp2').x, a = t % 5, open = a > 3; fire(x, y, t);
     if (open) light(x + 38, y - 12, '#ffd27a', 26, .75); g.drawImage(open ? chestO : chest, x + 28, y - (open ? 18 : 14));
     if (open && Math.random() < .3) puff(x + 32 + Math.random() * 12, y - 13, ['#ffe9b8', '#f2c07a', '#ffffff'], 1, 46, 14, 1);
   }
@@ -404,7 +403,7 @@
     }
     if (seen(groundY, 90)) drawCamp(t, dt);
     if (vy + vh > groundY) { drawCaves(t); drawRest(t); drawBeacon(t, dt); }
-    const m = mouse.free && !still && at(mouse.x, mouse.y + scrollY);
+    const m = mouse.free && at(mouse.x, mouse.y + scrollY);
     if (m) { const x = m[1] * T, y = gridY + m[0] * T; px(x, y, 'rgba(255,255,255,.13)', T, T); const k = 'rgba(255,255,255,.75)'; px(x, y, k, T); px(x, y + T - 1, k, T); px(x, y, k, 1, T); px(x + T - 1, y, k, 1, T); }
     parts = parts.filter(p => (p.l -= dt) > 0); parts.forEach(p => { p.vy += 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt; px(p.x, p.y, p.c, p.s, p.s); });
   }
@@ -425,11 +424,10 @@
   };
   window.ZWorld.ready = Promise.all([load(D.art), load(D.mask)]).then(([a, m]) => {
     art = a; mask = m; full.src = 'assets/summit.webp'; build();
-    const paintStill = () => { place(true); tilesHD(performance.now()); draw(2); };
     let q = 0, size = $('#page').offsetHeight + 'x' + innerWidth, ih = innerHeight;
-    const again = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { build(); if (still) paintStill(); else draw(performance.now() / 1000); }); };
+    const again = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { build(); draw(performance.now() / 1000); }); };
     new ResizeObserver(() => { const k = $('#page').offsetHeight + 'x' + innerWidth; if (k !== size) { size = k; again(); } }).observe($('#page'));
     addEventListener('resize', () => { if (Math.abs(innerHeight - ih) > 120) { ih = innerHeight; again(); } });
-    if (still) { addEventListener('scroll', paintStill, { passive: true }); full.onload = paintStill; paintStill(); } else requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
   });
 })();
