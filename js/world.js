@@ -383,13 +383,13 @@
   function drawBeacon(t, dt) {
     const bs = spot('#beacon'); if (!seen(bs.y, 260)) return;
     const col = Math.floor(bs.x / T), c = col * T, y = gridY + (caves[caves.length - 2].r1 + 1) * T; let up = Math.floor((y - gridY) / T) - 2; while (up > 0 && !isSolid(up, col)) up--;
-    const box = $('#beacon').getBoundingClientRect(), topY = Math.max(gridY + (up + 1) * T, box.left < innerWidth * .3 ? Math.round((box.top + scrollY) / P) : 0), w = Math.round(4 + beam * 5), hue = ['#ffe9b8', '#f5c07c', '#e58fb4', '#b98ae6', '#8f9ff0', '#b98ae6', '#e58fb4', '#f5c07c'];
+    const box = $('#beacon').getBoundingClientRect(), topY = Math.max(gridY + (up + 1) * T, box.left < innerWidth * .3 ? Math.round((box.top + scrollY) / P) : 0), w = Math.round(4 + beam * 5), hue = ['#fff3d6', '#ffe9b8', '#fbd796', '#f5c07c', '#eeb068', '#f5c07c', '#fbd796', '#ffe9b8'];
     for (let yy = y - T; yy > topY; yy -= 4) { const k = hue[Math.floor(((yy + t * 46) / 14 % 8 + 8) % 8)], h = Math.min(4, yy - topY); g.globalAlpha = .26 + Math.min(1, beam) * .2; px(c + 6 - w, yy - h, k, w * 2 + 4, h); g.globalAlpha = .85; px(c + 8 - (w >> 1), yy - h, k, w, h); }
     g.globalAlpha = 1; px(c + 7, topY, '#ffffff', 2, y - T - topY);
-    for (let k = y - 20; k > topY; k -= 34) light(c + 8, k, '#d79be0', 34, Math.min(1, .3 + beam * .25));
+    for (let k = y - 20; k > topY; k -= 34) light(c + 8, k, '#f5c07c', 34, Math.min(1, .3 + beam * .25));
     light(c + 8, y - 8, '#ffffff', 34, .55); g.drawImage(beaconS, c, y - T);
     for (let i = -2; i <= 2; i++) g.drawImage(tile('deep:silver', i + 2), c + i * T, y);
-    if (Math.random() < .3 + beam) puff(c + 8 + Math.random() * 14 - 7, y - 18 - Math.random() * 40, ['#ffe9b8', '#e58fb4', '#ffffff'], 1, 60, 8, 1);
+    if (Math.random() < .3 + beam) puff(c + 8 + Math.random() * 14 - 7, y - 18 - Math.random() * 40, ['#ffe9b8', '#f5c07c', '#ffffff'], 1, 60, 8, 1);
     beam = Math.max(0, beam - dt * .5);
   }
   function draw(t) {
