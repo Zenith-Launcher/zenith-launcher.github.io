@@ -49,8 +49,9 @@ h1 { font-size: clamp(68px, 10vw, 148px); line-height: .76; max-width: 5.6em; te
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 36px; }
 .dl { position: relative; display: flex; align-items: center; gap: 20px; padding: 18px 30px 26px 24px; overflow: hidden; color: var(--night); text-decoration: none; clip-path: var(--cut);
   background: linear-gradient(115deg, #fff 0 34%, #e6e9f2 34% 62%, #d2d7e6 62%); box-shadow: inset 0 4px 0 #fff, inset 4px 0 0 #fff, inset -4px 0 0 #b4bad0, inset 0 -8px 0 #8d93b0; transition: transform .08s steps(2); }
-.dl::before { content: ""; position: absolute; inset: 0 0 8px; transform: translateX(-101%); background: linear-gradient(115deg, var(--gold) 0 40%, #efa893 40% 58%, var(--rose) 58% 76%, var(--violet) 76%); }
+.dl::before { content: ""; position: absolute; inset: 0 0 8px; transform: translateX(-101%); background: linear-gradient(115deg, #ffe9bd 0 34%, #f8cd8a 34% 62%, #efb56c 62%); }
 .dl:hover::before, .dl:focus-visible::before { transform: none; transition: transform .38s steps(9); }
+.dl:hover, .dl:focus-visible { box-shadow: inset 0 -8px 0 #a9683f; }
 .dl:active { transform: translateY(4px); box-shadow: inset 0 4px 0 #8d93b0, inset 0 -4px 0 #8d93b0; }
 .dl > * { position: relative; }
 .arrow { width: 44px; height: 48px; fill: currentColor; shape-rendering: crispEdges; animation: bob 1s steps(1) infinite; }
