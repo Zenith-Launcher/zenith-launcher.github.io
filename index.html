@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenith Launcher</title>
+<meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app.">
+<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances and a 3D skin studio in one small app.">
+<meta name="theme-color" content="#15151f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zenith Launcher">
+<meta property="og:description" content="Minecraft, from the top. Mods, modpacks, instances and a 3D skin studio in one small app.">
+<meta property="og:url" content="https://zenith-launcher.github.io/">
+<meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<script>
+/* Animations follow the visitor's system setting until they press the Animations button. */
+(function () { var s = null; try { s = localStorage.getItem('zenith-animations'); } catch (e) {}
+  if (s ? s === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'still'; })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inside">Skip to the launcher</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/zenith-icon.png" alt="" width="40" height="40"><b>Zenith</b></a>
+  <nav aria-label="Page">
+    <a href="#inside">Inside</a>
+    <a href="#skins">Skins</a>
+    <a href="#features">Features</a>
+    <a href="#import">Import</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="mini" data-dl href="download/Zenith-Setup.exe" download>Download</a>
+</header>
+
+<div id="page">
+  <div id="world" aria-hidden="true"><canvas id="view"></canvas><canvas id="hd"></canvas></div>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Minecraft, from the top.</h1>
+        <p class="lede">Zenith is a Minecraft launcher for Windows. Find mods and modpacks, keep every world in its own instance, paint your skin, then press Play.</p>
+        <div class="cta">
+          <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
+            <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
+            <span class="lbl"><b>Download now</b><small>Windows, 6.4 MB</small></span>
+            <span class="fill" aria-hidden="true"></span>
+          </a>
+          <a class="more" href="#inside">Look inside first</a>
+        </div>
+      </div>
+      <div class="opts">
+        <button class="opt" id="motion" type="button" aria-pressed="true">Animations: <span>On</span></button>
+        <button class="opt" id="shaders" type="button" aria-pressed="false">Shaders: <span>Off</span></button>
+      </div>
+    </section>
+
+    <section class="band inside" id="inside">
+      <div class="wrap">
+        <h2>Have a look around</h2>
+        <div class="tabs" role="tablist" aria-label="Launcher screens"></div>
+        <figure class="screen" id="screen" role="tabpanel" aria-live="polite">
+          <div class="frame"><img id="shot" src="assets/shots/home.webp" width="1280" height="800" alt="Zenith home screen: the mountain artwork, the selected instance with a Play button, and a row of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
+          <figcaption><p id="cap">Pick an instance and press Play. If the right Java is missing, Zenith downloads it for you.</p><small>Launcher screens with sample instances.</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band skins" id="skins">
+      <div class="wrap">
+        <div class="say">
+          <h2>Paint this skin. Right here.</h2>
+          <p>This is the launcher's own 3D skin preview, running on the page. Pick a colour and click the model. Drag the space around it to turn it.</p>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint colour"></div>
+          <div class="moves" id="moves" role="group" aria-label="Animation"></div>
+          <p class="fine">In the app you also get fill, eyedropper, undo, a 2D panel and a library, and you can apply the skin to your account.</p>
+        </div>
+        <div class="stand"><canvas id="skin" aria-label="3D skin model you can paint"></canvas></div>
+        <i id="camp" aria-hidden="true"></i>
+      </div>
+      <i id="ground" aria-hidden="true"></i>
+    </section>
+
+    <section class="band dig" id="features">
+      <div class="wrap" data-cave>
+        <div class="head">
+          <h2>Dig a little deeper</h2>
+          <p>Psst: the rock on this page is real. Click a block to mine it.</p>
+        </div>
+        <div class="loaders">
+          <h3>Every loader, already in your hotbar</h3>
+          <ul id="hotbar"></ul>
+        </div>
+        <ul class="ores" id="ores"></ul>
+      </div>
+    </section>
+
+    <section class="band haul" id="import">
+      <div class="wrap" data-cave>
+        <h2>Bring your old worlds along</h2>
+        <p>Zenith finds profiles from other launchers on your PC and copies the one you pick: mods, worlds, packs, configs and servers. The original is never touched.</p>
+        <div class="rail" id="rail" aria-label="Launchers Zenith can import from"></div>
+      </div>
+    </section>
+
+    <section class="band ask" id="questions">
+      <div class="wrap" data-cave>
+        <h2>Before you download</h2>
+        <i id="camp2" aria-hidden="true"></i>
+        <div class="qa">
+          <details open><summary>Windows says "Windows protected your PC"</summary><p>Zenith is not code-signed yet, so SmartScreen can warn about it. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+          <details><summary>Do I have to install it?</summary><p>No. The big button gives you an installer, which takes a few seconds, needs no admin password and can be removed in Windows Settings. If you would rather not install anything, get <a href="#download">just the .exe</a> at the bottom of this page.</p></details>
+          <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
+          <details><summary>Do I need a CurseForge key?</summary><p>Only if you want CurseForge. The key is free, and you paste it once in <b>Settings</b>, under <b>Mod sources</b>. Everything from Modrinth works without one.</p></details>
+          <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
+          <details><summary>Will it update my mods without asking?</summary><p>No. You check an instance for updates, tick the ones you want, and only those change.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band end" id="download">
+      <div class="wrap" data-cave>
+        <div>
+          <h2>You hit bedrock. Time to climb.</h2>
+          <div class="cta">
+            <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
+              <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
+              <span class="lbl"><b>Download now</b><small>Windows, 6.4 MB</small></span>
+              <span class="fill" aria-hidden="true"></span>
+            </a>
+            <a class="more" href="#top">Back to the summit</a>
+          </div>
+          <ul class="also">
+            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 11 MB</span></li>
+            <li><a class="more" href="download/Zenith-Client-Full-Bundle.zip" download>Full bundle</a><span>Installer, .exe and all the source code, 18.5 MB</span></li>
+          </ul>
+        </div>
+        <i id="beacon" aria-hidden="true"></i>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <div class="wrap" data-cave data-plain>
+      <p><b>Zenith Client 1.2.0</b></p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Modrinth, CurseForge and the other launchers named here belong to their owners.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="hud" aria-hidden="true"><span class="y">Y <b id="hudY">320</b></span><span id="hudB">Summit</span><span id="bag"></span></div>
+<p class="sr" id="live" role="status"></p>
+
+<script src="js/data.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/world.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
