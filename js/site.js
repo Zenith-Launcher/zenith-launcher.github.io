@@ -99,7 +99,7 @@
   const FEATURES = [
     ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack or .mrpack and it becomes a new instance, files and settings included. CurseForge zips work too, with a free key.'],
     ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
-    ['stone:rose', 'A switch for Vulkan', 'Turn on VulkanMod for Fabric and Quilt from 1.21, where a build exists. Renderers that clash are switched off for you.'],
+    ['stone:rose', 'A switch for Vulkan', 'Vulkan for Minecraft 1.21 and newer that gets along with Sodium and shaders. It downloads once and falls back to OpenGL if your PC can\'t run it.'],
     ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
     ['deep:ember', 'Ctrl K for everything', 'Jump to any page, instance or action without leaving the keyboard.'],
     ['deep:amethyst', 'Its own quiet soundtrack', 'Aurora Drift is an ambient track the launcher generates as you browse. One click turns it off.'],
