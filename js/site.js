@@ -97,7 +97,7 @@
   ];
   $('#hotbar').innerHTML = LOADERS.map(([n, m, p]) => `<li><img src="${icon(m, p)}" alt="">${n}</li>`).join('');
   const FEATURES = [
-    ['stone:gold', 'Modpacks in one go', 'Open an .mrpack and it becomes a new instance, files and settings included. CurseForge zips work too, with a free key.'],
+    ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack or .mrpack and it becomes a new instance, files and settings included. CurseForge zips work too, with a free key.'],
     ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
     ['stone:rose', 'A switch for Vulkan', 'Turn on VulkanMod for Fabric and Quilt from 1.21, where a build exists. Renderers that clash are switched off for you.'],
     ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
