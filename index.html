@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png?v=5">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#inside">Skip to the launcher</a>
@@ -43,7 +43,7 @@
         <div class="cta">
           <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
             <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-            <span class="lbl"><b>Download now</b><small>Windows, 3.7 MB</small></span>
+            <span class="lbl"><b>Download now</b><small>Windows, 3.8 MB</small></span>
             <span class="fill" aria-hidden="true"></span>
           </a>
           <a class="more" href="#update">See what 1.3 changed</a>
@@ -80,6 +80,7 @@
           <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Slide between version 1.2 and version 1.3">
         </div>
         <div class="selfup"><b><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1H7v4H4V5H1V4h1V3h1V2h1V1h1zM0 10h11v2H0z"/></svg>Update</b><p>New in 1.4: Zenith updates itself. When a new version is out, this button appears in the launcher. Click it once and Zenith downloads the update and opens again.</p></div>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h10v1h1v10h-1v1H1v-1H0V1h1zM2 2v8h8V2H7v4H5V2z"/></svg>.zenithpack</b><p>New in 1.5: save a whole instance as one small file, with its mods, settings, active resource packs and worlds. Send it to a friend or keep it as a backup. Double-click it and Zenith builds the instance again. In our test, a 671 MB pack became 27 MB.</p></div>
         <ul class="notes" id="notes"></ul>
       </div>
     </section>
@@ -131,6 +132,7 @@
           <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
           <details><summary>Do I need a CurseForge key?</summary><p>Only if you want CurseForge. The key is free, and you paste it once in <b>Settings</b>, under <b>Mod sources</b>. Everything from Modrinth works without one.</p></details>
           <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
+          <details><summary>How do I share my instance with a friend?</summary><p>Open the instance, go to <b>Settings</b> and press <b>Save this pack</b>. You get a <code>.zenithpack</code> file that your friend opens with Zenith 1.5 or newer. Nothing is uploaded, and your accounts are never inside. The file stays small because mods that are on Modrinth are downloaded again, so your friend needs internet when opening it.</p></details>
           <details><summary>How do I get new versions?</summary><p>From 1.4 on, a gold <b>Update</b> button appears in the launcher when a new version is out. Click it once; your instances and worlds stay as they are. If you have 1.3 or older, download Zenith here one more time and install it over the old one.</p></details>
           <details><summary>Will it update my mods without asking?</summary><p>No. Zenith shows you which mods have a newer version, and only the ones you choose are changed.</p></details>
         </div>
@@ -144,13 +146,13 @@
           <div class="cta">
             <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
               <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Download now</b><small>Windows, 3.7 MB</small></span>
+              <span class="lbl"><b>Download now</b><small>Windows, 3.8 MB</small></span>
               <span class="fill" aria-hidden="true"></span>
             </a>
             <a class="more" href="#top">Back to the summit</a>
           </div>
           <ul class="also">
-            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 8.4 MB</span></li>
+            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 8.8 MB</span></li>
           </ul>
         </div>
         <i id="beacon" aria-hidden="true"></i>
@@ -160,7 +162,7 @@
 
   <footer class="band">
     <div class="wrap" data-cave data-plain>
-      <p><b>Zenith Client 1.4.3</b></p>
+      <p><b>Zenith Client 1.5.0</b></p>
       <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Modrinth, CurseForge and the other launchers named here belong to their owners.</p>
     </div>
   </footer>
@@ -172,6 +174,6 @@
 <script src="js/data.js?v=5"></script>
 <script src="js/skins.js?v=5"></script>
 <script src="js/world.js?v=7"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/site.js?v=6"></script>
 </body>
 </html>
