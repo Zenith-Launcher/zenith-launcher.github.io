@@ -165,6 +165,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .95em; overflo
 #beacon { align-self: stretch; min-height: 340px; }
 footer.band { padding-block: 40px 96px; font-size: 15px; color: var(--soft); }
 footer .wrap { padding: 48px 24px calc(40px + var(--snap, 0px)); display: flex; flex-wrap: wrap; gap: 8px 40px; }
+footer p { align-self: start; --plate: rgba(17,15,25,.86); background: var(--plate); box-shadow: 0 0 0 10px var(--plate); }   /* readable when lava runs behind it */
 footer p:last-child { max-width: 52em; flex: 1 1 320px; }
 footer b { font: 26px/1 var(--pixel); color: var(--ink); }
 
