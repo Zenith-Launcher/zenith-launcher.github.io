@@ -6,7 +6,7 @@
   const DOWNLOAD_URL = 'download/Zenith-Setup.exe';
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], Z = window.ZWorld;
-  const still = document.documentElement.classList.contains('still'), say = t => { $('#live').textContent = t; };
+  const say = t => { $('#live').textContent = t; };
 
   /* ---------- download ---------- */
   $$('[data-dl]').forEach(a => {
@@ -35,8 +35,8 @@
   function show(n) {
     if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
     [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
-    melt.width = 1280; melt.height = 800; if (!still && old.complete) mg.drawImage(old, 0, 0, 1280, 800);
-    shot.src = pics[s[0]].src; shot.alt = s[3]; $('#cap').textContent = s[2]; if (still) return;
+    melt.width = 1280; melt.height = 800; if (old.complete) mg.drawImage(old, 0, 0, 1280, 800);
+    shot.src = pics[s[0]].src; shot.alt = s[3]; $('#cap').textContent = s[2];
     const cells = []; for (let y = 0; y < 13; y++) for (let x = 0; x < 20; x++) cells.push([x, y, x * 9 + Math.random() * 150]);
     const t0 = performance.now(); (function step(now) { if (id !== run) return; const t = now - t0; for (let i = cells.length; i--;) if (cells[i][2] < t) { mg.clearRect(cells[i][0] * 64, cells[i][1] * 64, 64, 64); cells.splice(i, 1); } if (cells.length) requestAnimationFrame(step); })(t0);
   }
@@ -50,14 +50,14 @@
   const choose = i => { color = COLORS[i][0]; [...sw.children].forEach((b, k) => b.setAttribute('aria-checked', k === i)); };
   sw.addEventListener('click', e => { const i = [...sw.children].indexOf(e.target.closest('button')); if (i >= 0) choose(i); });
   const tex = document.createElement('canvas'); tex.width = tex.height = 64; const tg = tex.getContext('2d'), orig = new Image(), cv = $('#skin');
-  const model = window.createSkinPreview(cv, { onPaint(kind, x, y) { if (kind === 'up') return; tg.fillStyle = color; tg.fillRect(x, y, 1, 1); model.setSkinCanvas(tex); if (still) model.renderOnce(); } });
+  const model = window.createSkinPreview(cv, { onPaint(kind, x, y) { if (kind === 'up') return; tg.fillStyle = color; tg.fillRect(x, y, 1, 1); model.setSkinCanvas(tex); } });
   const wear = () => { tg.clearRect(0, 0, 64, 64); tg.drawImage(orig, 0, 0); model.setSkinCanvas(tex); model.renderOnce(); };
   orig.onload = wear; orig.src = window.ZD.skin;
   const MOVES = ['Idle', 'Walk', 'Run', 'Wave', 'Dance', 'Spin'], mv = $('#moves');
   mv.innerHTML = MOVES.map((m, i) => `<button type="button" aria-pressed="${!i}">${m}</button>`).join('') + '<button type="button" data-reset>Start over</button>';
   mv.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.reset !== undefined) { wear(); return; } model.setAnim(b.textContent.toLowerCase()); [...mv.children].forEach(k => k.dataset.reset === undefined && k.setAttribute('aria-pressed', k === b)); });
   model.setYaw(-.45);
-  if (!still) new IntersectionObserver(([e]) => e.isIntersecting ? model.start() : model.stop(), { rootMargin: '80px' }).observe(cv);
+  new IntersectionObserver(([e]) => e.isIntersecting ? model.start() : model.stop(), { rootMargin: '80px' }).observe(cv);
 
   /* ---------- loaders, ore list, minecarts ---------- */
   const icon = (map, pal) => Z.sprite(map, pal).toDataURL();
@@ -82,17 +82,13 @@
   const cart = c => icon(['...ccccccc.hhhhhh...', '..cCcccccc.hHhhhh...', '..cccccccccchhhhhh..', 'ssssssssssssssssssss', 'sllllllllllllllllllS', 'smmmmmmmmmmmmmmmmmmS', '.smmmmmmmmmmmmmmmmS.', '.smmddddddddddddmmS.', '.smmmmmmmmmmmmmmmmS.', '..sdddddddddddddSS..', '..SSSSSSSSSSSSSSSS..', '...www........www...', '..wwkww......wwkww..', '...www........www...'], { c: c[1], C: c[0], h: '#9a6c50', H: '#c79570', s: '#9aa2ba', l: '#d5dbea', m: '#7a829c', d: '#5a617a', S: '#4a5068', k: '#1b1926', w: '#aab2c8' });
   const FROM = ['Modrinth App', 'Prism Launcher', 'MultiMC', 'CurseForge', 'Five Launcher', '.minecraft'], tone = Object.values(Z.ORE);
   const carts = hide => FROM.map((n, i) => `<div class="cart"${hide ? ' aria-hidden="true"' : ''}><b>${n}</b><img src="${cart(tone[[0, 1, 2, 3, 4, 1][i]])}" alt=""></div>`).join('');
-  $('#rail').innerHTML = `<div class="train">${carts()}${still ? '' : carts(true)}</div>`;
+  $('#rail').innerHTML = `<div class="train">${carts()}${carts(true)}</div>`;
   $('#rail').style.setProperty('--track', `url(${icon(['ssssssssssssssss', 'SSSSSSSSSSSSSSSS', '..wwww....wwww..', '..wWWw....wWWw..', '..WWWW....WWWW..'], { s: '#c3ccdf', S: '#6c7694', w: '#8a6048', W: '#5c3e34' })})`);
-
-  /* ---------- animations switch: remembers the choice, then reloads so everything restarts in step ---------- */
-  const mo = $('#motion'); mo.setAttribute('aria-pressed', !still); mo.querySelector('span').textContent = still ? 'Off' : 'On';
-  mo.addEventListener('click', () => { try { localStorage.setItem('zenith-animations', still ? 'on' : 'off'); } catch (e) {} location.reload(); });
 
   /* ---------- summit: shaders switch and cursor ---------- */
   const opt = $('#shaders'), hero = $('#top');
   opt.addEventListener('click', () => { const v = opt.getAttribute('aria-pressed') !== 'true', b = opt.getBoundingClientRect(); opt.setAttribute('aria-pressed', v); opt.querySelector('span').textContent = v ? 'On' : 'Off'; Z.setShaders(v, b.left + b.width / 2, b.top + scrollY + b.height / 2); });
-  if (!still) hero.addEventListener('pointermove', e => Z.reveal(e.clientX, e.clientY + scrollY));
+  hero.addEventListener('pointermove', e => Z.reveal(e.clientX, e.clientY + scrollY));
 
   /* ---------- mining ---------- */
   const solidUI = 'a,button,input,details,figure,canvas,#hotbar,.ores li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
