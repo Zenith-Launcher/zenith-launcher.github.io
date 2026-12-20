@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zenith Launcher</title>
 <meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app.">
-<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art.">
+<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, controllers, split screen, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art.">
 <meta name="theme-color" content="#15151f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenith Launcher">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png?v=5">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#inside">Skip to the launcher</a>
@@ -48,6 +48,7 @@
           </a>
           <a class="more" href="#update">See what's new</a>
         </div>
+        <p class="count" data-count hidden><img alt=""><b>0</b><span></span></p>
       </div>
       <div class="opts">
         <button class="opt" id="shaders" type="button" aria-pressed="false">Shaders: <span>Off</span></button>
@@ -79,6 +80,9 @@
           <i class="bar" aria-hidden="true"></i>
           <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Slide between version 1.2 and version 1.3">
         </div>
+        <figure class="duo"><div class="frame"><img src="assets/shots/split.webp?v=1" width="1280" height="688" loading="lazy" alt="One screen with two Minecraft games side by side, two players in the same world"></div><figcaption>Split screen in Minecraft 1.21.11: one PC, one world, two players.</figcaption></figure>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 1h12v10H0zM1 2v8h4V2zM7 2v8h4V2z"/></svg>Split screen</b><p>New in 1.8: two to four players on one PC, for Minecraft 1.21 and newer. Say who plays with what, choose a world and press Start. Everyone gets their own part of the screen, and the world is closed to every other device.</p></div>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1 2h3v1h4V2h3v1h1v6h-1v1H9V9H8V8H4v1H3v1H1V9H0V3h1zM2 4v1H1v1h1v1h1V6h1V5H3V4zM8 4v1h1V4zM10 5v1h1V5zM8 6v1h1V6z"/></svg>Controllers</b><p>New in 1.8: one switch, and Minecraft 1.21 or newer plays with an Xbox, PlayStation or Switch controller. Zenith adds the open-source mod Controlify for it, on Fabric, NeoForge and Quilt.</p></div>
         <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M9 0h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4V9H3V8H2V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 8h1v1h1v1h1v1H3v1H0V9h1z"/></svg>Pack maker</b><p>New in 1.7: make your own resource pack without any other program. Choose an item, block, mob or menu picture, paint it on its 3D model and press one button to play with it, or save it as a .zip for any launcher.</p></div>
         <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h10v9H1zM2 2v7h8V2zM3 7h1V6h1V5h1v1h1v1h2v1H3zM7 3h2v2H7z" fill-rule="evenodd"/></svg>Home scenes</b><p>New in 1.7: pick the world behind your Play button. Summit night has the northern lights, Sky isles a windmill above the clouds, and Ember forge lava falls deep underground. The caves behind the other pages change with it.</p></div>
         <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 0h3v1H9v2H8v2h3v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1V9h1V7H2V6h1V5h1V3h1V2h1V1h1z"/></svg>Performance mode</b><p>New in 1.7: three levels, for Minecraft 1.21 and newer. Smooth still looks good, Maximum goes for the most FPS, and Off puts everything back. On our test PC, held down to two processor cores, plain Minecraft 1.21.11 ran at 290 FPS and Maximum at 2,363, and the longest freeze went from 0.4 seconds to 0.013.</p></div>
@@ -130,12 +134,14 @@
         <h2>Before you download</h2>
         <i id="camp2" aria-hidden="true"></i>
         <div class="qa">
-          <details open><summary>Windows says "Windows protected your PC"</summary><p>Zenith is not code-signed yet, so SmartScreen can warn about it. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
-          <details><summary>Will performance mode make my PC faster?</summary><p>Usually, and most of all on a slow one. We measured Minecraft 1.21.11 on a Ryzen 7 3700X held down to two cores with an RTX 4060, flying over the same world: plain Minecraft 290 FPS, <b>Smooth</b> 1,715, <b>Maximum</b> 2,363. At 1080p the graphics card had about 8 times less to do for each picture. We have no PC with integrated graphics, so we can't promise a number for those. If Zenith finds one, Maximum also lowers the view distance. If Vulkan is slower on your PC, set <b>Graphics API</b> back to <b>Game default</b>.</p></details>
+          <details open><summary>Windows says "Windows protected your PC"</summary><p>That does not mean it found a virus. Windows shows this for every program it has rarely seen and that carries no paid certificate. Click <b>More info</b>, then <b>Run anyway</b>. The more people download the same file, the sooner the message goes away, so from 1.8 on our setup file never changes. It fetches the newest Zenith itself. You can check that you have the real file: its SHA-256 is <code id="sum">3b7dc72f964f23d2b521cba6a4b6aa234f331c14ac1e1fc6ee69ea449e1a5d20</code></p></details>
+          <details><summary>Will performance mode make my PC faster?</summary><p>Usually, and most of all on a slow one. We measured Minecraft 1.21.11 on a Ryzen 7 3700X held down to two cores with an RTX 4060, flying over the same world: plain Minecraft 290 FPS, <b>Smooth</b> 1,715, <b>Maximum</b> 2,363. At 1080p the graphics card had about 8 times less to do for each picture. On a laptop with integrated graphics (Core i7-10510U, Intel UHD, 8 GB of memory) a player got 80 to 100 FPS without stutters in PvP. If Zenith finds integrated graphics, Maximum also lowers the view distance. If Vulkan is slower on your PC, set <b>Graphics API</b> back to <b>Game default</b>.</p></details>
           <details><summary>How is this different from VulkanMod?</summary><p>VulkanMod replaces Minecraft's renderer, so Sodium and shader mods can't run beside it. Zenith leaves the game alone and turns its OpenGL calls into Vulkan, so they can. VulkanMod can still be faster when you don't need those mods, and Zenith offers both.</p></details>
+          <details><summary>How does split screen work?</summary><p>Every player gets a Minecraft of their own, and Zenith puts the windows next to each other. Player 1 opens a world, the others join by themselves. One person can use the keyboard, everyone else needs a controller. The other players need no account, because the world can only be reached from your PC. Two games need about twice the memory of one: 8 GB is tight, 16 GB is comfortable.</p></details>
+          <details><summary>Which controllers work?</summary><p>Xbox, PlayStation and Nintendo Switch controllers, by cable or Bluetooth, and most others that Windows knows. Open your instance, switch on <b>Controllers</b> and press Play. It needs Minecraft 1.21 or newer. On Forge there is no controller mod for these versions, so use NeoForge or Fabric.</p></details>
           <details><summary>Do I have to install it?</summary><p>No. The big button gives you an installer, which takes a few seconds, needs no admin password and can be removed in Windows Settings. If you would rather not install anything, get <a href="#download">just the .exe</a> at the bottom of this page.</p></details>
           <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
-          <details><summary>Is my Minecraft account safe?</summary><p>You sign in on Microsoft's own page, so Zenith never sees your password. The sign-in it keeps on your PC is encrypted by Windows, so a copied file is useless on another PC. Nothing is sent to us: there are no Zenith accounts, servers or tracking. Updates of Zenith are signed, and Java, loaders and mods are checked before they are used.</p></details>
+          <details><summary>Is my Minecraft account safe?</summary><p>You sign in on Microsoft's own page, so Zenith never sees your password. The sign-in it keeps on your PC is encrypted by Windows, so a copied file is useless on another PC. Nothing is sent to us: there are no Zenith accounts, servers or tracking. This page only counts how often its download buttons are pressed. Updates of Zenith are signed, and Java, loaders and mods are checked before they are used.</p></details>
           <details><summary>Can a mod harm my PC?</summary><p>A mod can do whatever any program can, so where it comes from matters. Zenith checks every download against its published hash and never unpacks programs from modpacks. Before the game starts it also looks at the mods folder: files that look like known Minecraft malware are moved out, and you are asked about mods that Modrinth doesn't know. That is a second look and no replacement for your antivirus.</p></details>
           <details><summary>Does it work with CurseForge?</summary><p>Yes, with your own free CurseForge key, which you paste once in the settings. Zenith stores it encrypted on your PC. Modrinth works right away, without a key.</p></details>
           <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
@@ -158,6 +164,7 @@
             </a>
             <a class="more" href="#top">Back to the summit</a>
           </div>
+          <p class="count" data-count hidden><img alt=""><b>0</b><span></span></p>
           <ul class="also">
             <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 9.3 MB</span></li>
             <li><a class="more" href="download/Zenith-Vulkan-1.0.0.jar" download>Zenith Vulkan, the mod</a><span>For other launchers: Fabric, Quilt and NeoForge, Minecraft 1.21 and newer, 64-bit Windows, 21.9 MB. Use it with Sodium.</span></li>
@@ -170,7 +177,7 @@
 
   <footer class="band">
     <div class="wrap" data-cave data-plain>
-      <p><b>Zenith Client 1.7.0</b></p>
+      <p><b>Zenith Client 1.8.0</b></p>
       <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Modrinth, CurseForge and the other launchers named here belong to their owners.</p>
     </div>
   </footer>
@@ -182,6 +189,6 @@
 <script src="js/data.js?v=5"></script>
 <script src="js/skins.js?v=5"></script>
 <script src="js/world.js?v=7"></script>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>
