@@ -14,7 +14,7 @@
     a.addEventListener('click', () => {
       const b = a.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + scrollY;
       for (let i = 0; i < 5; i++) Z.puffPage(b.left + b.width * (i + .5) / 5, y + (i % 2 ? 0 : b.height), 12);
-      Z.power(); say('Download started');
+      Z.power(); say('Download started'); hit('setup');
       const l = a.querySelector('.lbl b'); if (!l || a.classList.contains('go')) return;
       const s = a.querySelector('small'), was = [l.textContent, s.textContent];
       a.style.width = b.width + 'px'; a.classList.add('go'); l.textContent = 'On its way'; s.textContent = 'Check your downloads';
@@ -22,20 +22,41 @@
     });
   });
 
+  $$('.also a').forEach(a => a.addEventListener('click', () => hit(/\.jar$/.test(a.getAttribute('href')) ? 'vulkan-mod' : 'exe')));
+
+  /* ---------- download counter ----------
+     This site has no server. GitHub counts how often a file of a release is loaded, so each download also loads
+     a tiny text file there. No names, no cookies, only the number. */
+  const REPO = 'Zenith-Launcher/zenith-launcher.github.io', SINCE = '20 December 2026', live = location.hostname === 'zenith-launcher.github.io';
+  let total = null;
+  function paintCount(n) { $$('[data-count]').forEach(p => { p.hidden = !n; p.querySelector('b').textContent = n.toLocaleString('en-US'); p.querySelector('span').textContent = `${n === 1 ? 'download' : 'downloads'} since ${SINCE}`; }); }
+  function hit(file) {
+    let again; try { const k = 'dl-' + file, t = +localStorage.getItem(k); again = Date.now() - t < 6e5; if (!again) localStorage.setItem(k, Date.now()); } catch (e) { /* no storage: count it */ }
+    if (again) return; // somebody clicking twice is still one download
+    if (live) fetch(`https://github.com/${REPO}/releases/download/counter/${file}.txt`, { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+    if (total !== null) { paintCount(++total); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
+  }
+  $$('[data-count] img').forEach(i => { i.src = Z.tile('stone:gold', 1); });
+  fetch(`https://api.github.com/repos/${REPO}/releases/tags/counter`).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    total = j.assets.reduce((n, a) => n + a.download_count, 0);
+    const t0 = performance.now(), end = total; // counts up once, in steps like everything else here
+    (function step(now) { const t = Math.min(1, Math.max(0, (now - t0) / 900)); if (total !== end) return; paintCount(Math.round(end * (1 - (1 - t) ** 3))); if (t < 1) requestAnimationFrame(step); })(t0);
+  }).catch(() => { /* GitHub can't be reached: the page works the same without the number */ });
+
   /* ---------- launcher screens, with a block-by-block change ---------- */
   const SCREENS = [
     ['home', 'Home', 'Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.', 'Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances'],
     ['isles', 'Sky isles', 'The second home scene: a windmill on a floating island, above a sea of clouds at sunset. Choose it in Settings, under Look.', 'Zenith home screen with floating islands, a windmill and a waterfall above sunset clouds'],
     ['forge', 'Ember forge', 'The third one: a furnace beside lava falls, deep underground. Your own skin stands by the fire in every scene.', 'Zenith home screen in a dark cavern with lava falls, basalt pillars and a burning furnace'],
     ['browse', 'Browse', 'Mods, packs and shaders from Modrinth and CurseForge, with everything you already have in the inventory beside them.', 'Browse screen: mods with Install buttons, and an inventory panel showing the icons of every installed mod'],
-    ['instance', 'Instances', 'Each instance keeps its own version, loader, mods, worlds and memory. Switch a mod off without deleting it.', 'Instance screen: a list of installed mods with on and off switches'],
+    ['instance', 'Instances', 'Each instance keeps its own version, loader, mods, worlds and memory. Find a mod by typing, or switch it off without deleting it.', 'Instance screen: a search field above a list of installed mods with on and off switches'],
     ['skins', 'Skins', 'Your saved skins, one campfire. Pick one, watch it move, then wear it on your account.', 'Skins screen: a library of five skins beside a large 3D character standing by a campfire'],
     ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob, paint it in 3D, then switch the pack on in your instance.', 'Resource pack maker: a recoloured 3D creeper in the middle, a grid of mob textures on the left and painting tools below'],
     ['editor', 'Skin editor', 'Paint straight onto the moving 3D model. Tools and colours sit in two hotbars.', 'Skin editor: a 3D character with a hotbar of painting tools and a hotbar of colours'],
   ];
   const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
   tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=6`; pics[s[0]] = i; });
+  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=7`; pics[s[0]] = i; });
   function show(n) {
     if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
     [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
@@ -54,7 +75,7 @@
   ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
   function pair(i) {
     [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=6`;
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=7`;
     $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
   }
   ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
