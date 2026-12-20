@@ -29,19 +29,23 @@
      a tiny text file there. No names, no cookies, only the number. */
   const REPO = 'Zenith-Launcher/zenith-launcher.github.io', SINCE = '20 December 2026', live = location.hostname === 'zenith-launcher.github.io';
   let total = null;
-  function paintCount(n) { $$('[data-count]').forEach(p => { p.hidden = !n; p.querySelector('b').textContent = n.toLocaleString('en-US'); p.querySelector('span').textContent = `${n === 1 ? 'download' : 'downloads'} since ${SINCE}`; }); }
+  function paintCount(n) { $$('[data-count]').forEach(p => { p.querySelector('b').textContent = n.toLocaleString('en-US'); p.querySelector('span').textContent = `${n === 1 ? 'download' : 'downloads'} since ${SINCE}`; }); }
+  // GitHub is up to a quarter of an hour behind, so the last number seen here is kept for an hour. It also helps when GitHub can't be reached.
+  function keep() { try { localStorage.setItem('dl-count', `${total} ${Date.now()}`); } catch (e) { /* no storage */ } }
+  function kept() { try { const [n, t] = (localStorage.getItem('dl-count') || '').split(' ').map(Number); return { n: n || 0, t: t || 0 }; } catch (e) { return { n: 0, t: 0 }; } }
   function hit(file) {
     let again; try { const k = 'dl-' + file, t = +localStorage.getItem(k); again = Date.now() - t < 6e5; if (!again) localStorage.setItem(k, Date.now()); } catch (e) { /* no storage: count it */ }
     if (again) return; // somebody clicking twice is still one download
     if (live) fetch(`https://github.com/${REPO}/releases/download/counter/${file}.txt`, { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
-    if (total !== null) { paintCount(++total); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
+    if (total !== null) { paintCount(++total); keep(); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
   }
   $$('[data-count] img').forEach(i => { i.src = Z.tile('stone:gold', 1); });
   fetch(`https://api.github.com/repos/${REPO}/releases/tags/counter`).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     total = j.assets.reduce((n, a) => n + a.download_count, 0);
+    const old = kept(); if (Date.now() - old.t < 36e5) total = Math.max(total, old.n); else keep();
     const t0 = performance.now(), end = total; // counts up once, in steps like everything else here
     (function step(now) { const t = Math.min(1, Math.max(0, (now - t0) / 900)); if (total !== end) return; paintCount(Math.round(end * (1 - (1 - t) ** 3))); if (t < 1) requestAnimationFrame(step); })(t0);
-  }).catch(() => { /* GitHub can't be reached: the page works the same without the number */ });
+  }).catch(() => { const old = kept(); if (old.t) paintCount(total = old.n); });
 
   /* ---------- launcher screens, with a block-by-block change ---------- */
   const SCREENS = [
