@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zenith Launcher</title>
 <meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app.">
-<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances, a performance mode and a 3D skin studio in one small app, drawn in pixel art.">
+<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, instances, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art.">
 <meta name="theme-color" content="#15151f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenith Launcher">
@@ -43,10 +43,10 @@
         <div class="cta">
           <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
             <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-            <span class="lbl"><b>Download now</b><small>Windows, 3.9 MB</small></span>
+            <span class="lbl"><b>Download now</b><small>Windows, 4.0 MB</small></span>
             <span class="fill" aria-hidden="true"></span>
           </a>
-          <a class="more" href="#update">See what 1.3 changed</a>
+          <a class="more" href="#update">See what's new</a>
         </div>
       </div>
       <div class="opts">
@@ -59,7 +59,7 @@
         <h2>Have a look around</h2>
         <div class="tabs" role="tablist" aria-label="Launcher screens"></div>
         <figure class="screen" id="screen" role="tabpanel" aria-live="polite">
-          <div class="frame"><img id="shot" src="assets/shots/home.webp?v=5" width="1280" height="800" alt="Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
+          <div class="frame"><img id="shot" src="assets/shots/home.webp?v=6" width="1280" height="800" alt="Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
           <figcaption><p id="cap">Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.</p><small>Launcher screens with sample instances.</small></figcaption>
         </figure>
       </div>
@@ -74,12 +74,14 @@
         <div class="tabs" id="cmpTabs" role="group" aria-label="Screen to compare"></div>
         <div class="frame compare" id="compare">
           <img id="was" src="assets/shots/before/home.webp" width="1280" height="800" alt="">
-          <img id="now" src="assets/shots/home.webp?v=5" width="1280" height="800" alt="">
+          <img id="now" src="assets/shots/home.webp?v=6" width="1280" height="800" alt="">
           <b class="tag l">Before</b><b class="tag r">After</b>
           <i class="bar" aria-hidden="true"></i>
           <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Slide between version 1.2 and version 1.3">
         </div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 0h3v1H9v2H8v2h3v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1V9h1V7H2V6h1V5h1V3h1V2h1V1h1z"/></svg>Performance mode</b><p>New in 1.6: one switch for Minecraft 1.21 and newer. It adds up to six speed mods, makes the heaviest video settings lighter and draws with Vulkan, while your other mods and shaders keep working. Switch it off and your old settings come back.</p></div>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M9 0h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4V9H3V8H2V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 8h1v1h1v1h1v1H3v1H0V9h1z"/></svg>Pack maker</b><p>New in 1.7: make your own resource pack without any other program. Choose an item, block, mob or menu picture, paint it on its 3D model and press one button to play with it, or save it as a .zip for any launcher.</p></div>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h10v9H1zM2 2v7h8V2zM3 7h1V6h1V5h1v1h1v1h2v1H3zM7 3h2v2H7z" fill-rule="evenodd"/></svg>Home scenes</b><p>New in 1.7: pick the world behind your Play button. Summit night has the northern lights, Sky isles a windmill above the clouds, and Ember forge lava falls deep underground. The caves behind the other pages change with it.</p></div>
+        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 0h3v1H9v2H8v2h3v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1V9h1V7H2V6h1V5h1V3h1V2h1V1h1z"/></svg>Performance mode</b><p>New in 1.7: three levels, for Minecraft 1.21 and newer. Smooth still looks good, Maximum goes for the most FPS, and Off puts everything back. On our test PC, held down to two processor cores, plain Minecraft 1.21.11 ran at 290 FPS and Maximum at 2,363, and the longest freeze went from 0.4 seconds to 0.013.</p></div>
         <div class="selfup"><b><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1H7v4H4V5H1V4h1V3h1V2h1V1h1zM0 10h11v2H0z"/></svg>Update</b><p>New in 1.4: Zenith updates itself. When a new version is out, this button appears in the launcher. Click it once and Zenith downloads the update and opens again.</p></div>
         <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h10v1h1v10h-1v1H1v-1H0V1h1zM2 2v8h8V2H7v4H5V2z"/></svg>.zenithpack</b><p>New in 1.5: save a whole instance as one small file, with its mods, settings, active resource packs and worlds. Send it to a friend or keep it as a backup. Double-click it and Zenith builds the instance again. In our test, a 671 MB pack became 27 MB.</p></div>
         <ul class="notes" id="notes"></ul>
@@ -129,11 +131,13 @@
         <i id="camp2" aria-hidden="true"></i>
         <div class="qa">
           <details open><summary>Windows says "Windows protected your PC"</summary><p>Zenith is not code-signed yet, so SmartScreen can warn about it. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
-          <details><summary>Will performance mode make my PC faster?</summary><p>Usually. The speed mods and the lighter video settings take work off your PC. On our test PC with an NVIDIA RTX 4060, Minecraft 1.21.11 with the speed mods ran at about 1,190 FPS with OpenGL and 1,650 with Zenith's Vulkan. We could not test it on integrated graphics yet. Press F3 in the game and compare: if Vulkan is slower on your PC, open the instance and set <b>Graphics API</b> back to <b>Game default</b>.</p></details>
+          <details><summary>Will performance mode make my PC faster?</summary><p>Usually, and most of all on a slow one. We measured Minecraft 1.21.11 on a Ryzen 7 3700X held down to two cores with an RTX 4060, flying over the same world: plain Minecraft 290 FPS, <b>Smooth</b> 1,715, <b>Maximum</b> 2,363. At 1080p the graphics card had about 8 times less to do for each picture. We have no PC with integrated graphics, so we can't promise a number for those. If Zenith finds one, Maximum also lowers the view distance. If Vulkan is slower on your PC, set <b>Graphics API</b> back to <b>Game default</b>.</p></details>
           <details><summary>How is this different from VulkanMod?</summary><p>VulkanMod replaces Minecraft's renderer, so Sodium and shader mods can't run beside it. Zenith leaves the game alone and turns its OpenGL calls into Vulkan, so they can. VulkanMod can still be faster when you don't need those mods, and Zenith offers both.</p></details>
           <details><summary>Do I have to install it?</summary><p>No. The big button gives you an installer, which takes a few seconds, needs no admin password and can be removed in Windows Settings. If you would rather not install anything, get <a href="#download">just the .exe</a> at the bottom of this page.</p></details>
           <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
-          <details><summary>Do I need a CurseForge key?</summary><p>Only if you want CurseForge. The key is free, and you paste it once in <b>Settings</b>, under <b>Mod sources</b>. Everything from Modrinth works without one.</p></details>
+          <details><summary>Is my Minecraft account safe?</summary><p>You sign in on Microsoft's own page, so Zenith never sees your password. The sign-in it keeps on your PC is encrypted by Windows, so a copied file is useless on another PC. Nothing is sent to us: there are no Zenith accounts, servers or tracking. Updates of Zenith are signed, and Java, loaders and mods are checked before they are used.</p></details>
+          <details><summary>Can a mod harm my PC?</summary><p>A mod can do whatever any program can, so where it comes from matters. Zenith checks every download against its published hash and never unpacks programs from modpacks. Before the game starts it also looks at the mods folder: files that look like known Minecraft malware are moved out, and you are asked about mods that Modrinth doesn't know. That is a second look and no replacement for your antivirus.</p></details>
+          <details><summary>Does it work with CurseForge?</summary><p>Yes, with your own free CurseForge key, which you paste once in the settings. Zenith stores it encrypted on your PC. Modrinth works right away, without a key.</p></details>
           <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
           <details><summary>How do I share my instance with a friend?</summary><p>Open the instance and press <b>Save this pack</b>. You get a <code>.zenithpack</code> file that your friend opens with Zenith 1.5 or newer. Nothing is uploaded, and your accounts are never inside. The file stays small because mods that are on Modrinth are downloaded again, so your friend needs internet when opening it.</p></details>
           <details><summary>How do I get new versions?</summary><p>From 1.4 on, a gold <b>Update</b> button appears in the launcher when a new version is out. Click it once; your instances and worlds stay as they are. If you have 1.3 or older, download Zenith here one more time and install it over the old one.</p></details>
@@ -149,13 +153,13 @@
           <div class="cta">
             <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
               <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Download now</b><small>Windows, 3.9 MB</small></span>
+              <span class="lbl"><b>Download now</b><small>Windows, 4.0 MB</small></span>
               <span class="fill" aria-hidden="true"></span>
             </a>
             <a class="more" href="#top">Back to the summit</a>
           </div>
           <ul class="also">
-            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 8.9 MB</span></li>
+            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 9.3 MB</span></li>
             <li><a class="more" href="download/Zenith-Vulkan-1.0.0.jar" download>Zenith Vulkan, the mod</a><span>For other launchers: Fabric, Quilt and NeoForge, Minecraft 1.21 and newer, 64-bit Windows, 21.9 MB. Use it with Sodium.</span></li>
           </ul>
         </div>
@@ -166,7 +170,7 @@
 
   <footer class="band">
     <div class="wrap" data-cave data-plain>
-      <p><b>Zenith Client 1.6.0</b></p>
+      <p><b>Zenith Client 1.7.0</b></p>
       <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Modrinth, CurseForge and the other launchers named here belong to their owners.</p>
     </div>
   </footer>
@@ -178,6 +182,6 @@
 <script src="js/data.js?v=5"></script>
 <script src="js/skins.js?v=5"></script>
 <script src="js/world.js?v=7"></script>
-<script src="js/site.js?v=7"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

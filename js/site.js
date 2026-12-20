@@ -25,14 +25,17 @@
   /* ---------- launcher screens, with a block-by-block change ---------- */
   const SCREENS = [
     ['home', 'Home', 'Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.', 'Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances'],
-    ['browse', 'Browse', 'Mods, packs and shaders from Modrinth and CurseForge, with everything you already have in the inventory beside them. CurseForge needs your own free key.', 'Browse screen: mods with Install buttons, and an inventory panel showing the icons of every installed mod'],
+    ['isles', 'Sky isles', 'The second home scene: a windmill on a floating island, above a sea of clouds at sunset. Choose it in Settings, under Look.', 'Zenith home screen with floating islands, a windmill and a waterfall above sunset clouds'],
+    ['forge', 'Ember forge', 'The third one: a furnace beside lava falls, deep underground. Your own skin stands by the fire in every scene.', 'Zenith home screen in a dark cavern with lava falls, basalt pillars and a burning furnace'],
+    ['browse', 'Browse', 'Mods, packs and shaders from Modrinth and CurseForge, with everything you already have in the inventory beside them.', 'Browse screen: mods with Install buttons, and an inventory panel showing the icons of every installed mod'],
     ['instance', 'Instances', 'Each instance keeps its own version, loader, mods, worlds and memory. Switch a mod off without deleting it.', 'Instance screen: a list of installed mods with on and off switches'],
     ['skins', 'Skins', 'Your saved skins, one campfire. Pick one, watch it move, then wear it on your account.', 'Skins screen: a library of five skins beside a large 3D character standing by a campfire'],
+    ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob, paint it in 3D, then switch the pack on in your instance.', 'Resource pack maker: a recoloured 3D creeper in the middle, a grid of mob textures on the left and painting tools below'],
     ['editor', 'Skin editor', 'Paint straight onto the moving 3D model. Tools and colours sit in two hotbars.', 'Skin editor: a 3D character with a hotbar of painting tools and a hotbar of colours'],
   ];
   const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
   tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=5`; pics[s[0]] = i; });
+  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=6`; pics[s[0]] = i; });
   function show(n) {
     if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
     [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
@@ -51,7 +54,7 @@
   ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
   function pair(i) {
     [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=5`;
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=6`;
     $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
   }
   ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
@@ -97,12 +100,12 @@
   ];
   $('#hotbar').innerHTML = LOADERS.map(([n, m, p]) => `<li><img src="${icon(m, p)}" alt="">${n}</li>`).join('');
   const FEATURES = [
-    ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack or .mrpack and it becomes a new instance, files and settings included. CurseForge zips work too, with a free key.'],
+    ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack, a .mrpack or a CurseForge pack and it becomes a new instance, files and settings included.'],
     ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
     ['stone:rose', 'A switch for Vulkan', 'Vulkan for Minecraft 1.21 and newer that gets along with Sodium and shaders. It downloads once and falls back to OpenGL if your PC can\'t run it.'],
     ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
     ['deep:ember', 'Ctrl K for everything', 'Jump to any page, instance or action without leaving the keyboard.'],
-    ['deep:amethyst', 'Its own quiet soundtrack', 'Aurora Drift is an ambient track the launcher generates as you browse. One click turns it off.'],
+    ['deep:amethyst', 'A second look at your mods', 'Before the game starts, Zenith looks for known Minecraft malware and asks you about mods it can\'t identify.'],
   ];
   $('#ores').innerHTML = FEATURES.map(([k, h, p], i) => `<li><img src="${Z.tile(k, i % 4)}" alt=""><h3>${h}</h3><p>${p}</p></li>`).join('');
 
