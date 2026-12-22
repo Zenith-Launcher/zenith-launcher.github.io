@@ -57,11 +57,11 @@
   }
 
   /* ---------- sprites ---------- */
-  /* Leymona, the yellow parrot of a friend of Zenith: the same parts as in the game's menu, so he dances the same way. */
-  const LY = {'lhead':['...YYYYY....','..YLLYYYY...','.YLYYPPPPP..','.YYYPPPPPP..','.YYPWWPPRBB.','.YYPWKPPBBBb','.YYPPPPPBBBb','.YYPPPPP.Bb.','..YYPPPY....'],'lblink':['...YYYYY....','..YLLYYYY...','.YLYYPPPPP..','.YYYPPPPPP..','.YYPPPPPRBB.','.YYPKKPPBBBb','.YYPPPPPBBBb','.YYPPPPP.Bb.','..YYPPPY....'],'lbody':['..YYYPPPY...','.YYYYPPPYY..','.YYYYYPYYY..','.YYYYYYYYY..','.YYYYYYYLY..','.SYYYYYYLY..','.SSYYYYLLY..','..SSYYYYY...','...SSYYY....'],'lwing':['GYYY.','GYYYY','GGYYY','GSYYY','GSSYY','.GSSY','.GGS.'],'lwingup':['G......','GG.....','GSG....','GYSG...','GYYSG..','.GYYYS.','..GYYYY','...YYYY','....YY.'],'ltail':['....GG','...GSG','..GSG.','.GSG..','GSG...','GG....'],'lfeet':['.F...F..','FFF.FFF.']}, LC = {'Y':'#ffdb45','L':'#fff3a0','S':'#d9a92c','G':'#b5bd3c','P':'#f39a62','R':'#f9c08c','B':'#f2dfc0','b':'#c9a67e','W':'#fff3e0','K':'#1c1620','F':'#e79a94'};
+  /* Leymona, the yellow parrot of a friend of Zenith, with a lemon leaf on the head: the same parts and the same dance as in the game's menu. */
+  const LY = {lhead: ['.......gG.....', '.....gGGd.....', '....YYgdYY....', '..YYLLLYYYYP..', '.YLLLYYYPPPPP.', '.YLLYYYWWPPPP.', 'YLYYYWHKKWPRBB', 'YYYYYWKKKWPBBB', 'YYYYYPKKKPPBBb', '.YYYYPPPPPP.bb', '.SYYYCCPPPP.b.', '..SYYYPPPP....'], lblink: ['.......gG.....', '.....gGGd.....', '....YYgdYY....', '..YYLLLYYYYP..', '.YLLLYYYPPPPP.', '.YLLYYYPPPPPP.', 'YLYYYPPPPPPRBB', 'YYYYYKPPPKPBBB', 'YYYYYPKKKPPBBb', '.YYYYPPPPPP.bb', '.SYYYCCPPPP.b.', '..SYYYPPPP....'], lbody: ['...YYYYPPP..', '..YYYYYYPPY.', '.YYYYYYYYYY.', 'SYYYYYYYYLLY', 'SYYYYYYYLLLY', 'SYYYYYYYYLLY', 'SSYYYYYYLLLY', '.SSYYYYYYLY.', '..SSSYYYYY..', '....SSSS....'], lwing: ['..YYYY.', '.YYLLYY', 'GYYYYYS', 'GGYSYYS', 'DGGYSS.', 'DDGGS..', '.DDG...', '..D....'], lwingup: ['D........', 'GD.G.....', '.GDGD....', '.GGYGG...', '..GYYYYY.', '..GYYLLYY', '...YYYLYS', '....YYYS.', '.....SS..'], ltail: ['....YYG', '...YGGG', '..YGGD.', '.GGGD..', 'GGDD...', 'DD.....'], lfeet: ['..F...F..', '.FFF.FFF.']}, LC = {Y: '#ffd93b', L: '#fff08c', S: '#dfa827', G: '#c3cc3e', D: '#8fa836', P: '#f7955c', R: '#ffc795', C: '#ee6f55', B: '#f6e6c8', b: '#cda47c', W: '#fff6e2', K: '#231a2b', H: '#ffffff', F: '#ec9a94', g: '#7cc34f', d: '#4c8f3c'};
   const ly = {}, lyL = {};
   for (const k in LY) { ly[k] = spr(LY[k], LC); lyL[k] = flip(ly[k]); }
-  /** x is the left edge of his 16 pixels, y the ground. dance: he is staying, so he dances; otherwise he hops along, looking where he goes. */
+  /** x is the left edge of the 18 pixels, y the ground. dance: a dance on the spot; otherwise hopping along, looking where it goes. */
   function leymona(x, y, t, dance, right) {
     const beat = Math.floor(t / 0.28) % 8;
     let lean = 0, duck = 0, nod = 0, wing = 0, up = 0, left = !right;
@@ -70,12 +70,12 @@
       left = Math.floor(t / 4.48) % 2 === 1;
     } else { up = Math.round(Math.abs(Math.sin(t * 9)) * 2); duck = up ? 0 : 1; }
     const blink = t % 3.7 < 0.14, half = Math.trunc(lean / 2);
-    const part = (n, dx, dy, at) => { const s = (left ? lyL : ly)[n]; g.drawImage(s, Math.round(x + (left ? 16 - at - s.width : at) + dx), Math.round(y + dy)); };
-    part('lfeet', 0, -2 - up, 4);
-    part('ltail', half, -6 + duck - up, 0);
-    part('lbody', half, -11 + duck - up, 2);
-    if (wing) part('lwingup', half, -13 + duck - up, 0); else part('lwing', half, -10 + duck - up, 2);
-    part(blink ? 'lblink' : 'lhead', lean, -18 + duck + nod - up, 4);
+    const part = (n, dx, dy, at) => { const s = (left ? lyL : ly)[n]; g.drawImage(s, Math.round(x + (left ? 18 - at - s.width : at) + dx), Math.round(y + dy)); };
+    part('lfeet', 0, -2 - up, 5);
+    part('ltail', half, -8 + duck - up, -1);
+    part('lbody', half, -12 + duck - up, 3);
+    if (wing) part('lwingup', half, -15 + duck - up, -1); else part('lwing', half, -10 + duck - up, 3);
+    part(blink ? 'lblink' : 'lhead', lean, -21 + duck + nod - up, 4);
   }
   const BP = { k: '#6b5890', d: '#4a3c68', r: '#ffd58a' };
   const bat = [
