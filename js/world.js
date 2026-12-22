@@ -57,9 +57,26 @@
   }
 
   /* ---------- sprites ---------- */
-  const FP = { o: '#dd8650', O: '#a4573a', w: '#f6e8dc', k: '#2a2030' };
-  const foxTop = ['............o.o.', '............ooo.', 'ww..........okoo', 'woo..oooooooooow', '.ooooooooooooww.', '..ooooooooooo...', '...OoooooooO....'];
-  const fox = [spr([...foxTop, '...k.k....k.k...', '...k.k....k.k...'], FP), spr([...foxTop, '....kk....kk....', '...k..k..k..k...'], FP)], foxL = fox.map(flip);
+  /* Leymona, the yellow parrot of a friend of Zenith: the same parts as in the game's menu, so he dances the same way. */
+  const LY = {'lhead':['...YYYYY....','..YLLYYYY...','.YLYYPPPPP..','.YYYPPPPPP..','.YYPWWPPRBB.','.YYPWKPPBBBb','.YYPPPPPBBBb','.YYPPPPP.Bb.','..YYPPPY....'],'lblink':['...YYYYY....','..YLLYYYY...','.YLYYPPPPP..','.YYYPPPPPP..','.YYPPPPPRBB.','.YYPKKPPBBBb','.YYPPPPPBBBb','.YYPPPPP.Bb.','..YYPPPY....'],'lbody':['..YYYPPPY...','.YYYYPPPYY..','.YYYYYPYYY..','.YYYYYYYYY..','.YYYYYYYLY..','.SYYYYYYLY..','.SSYYYYLLY..','..SSYYYYY...','...SSYYY....'],'lwing':['GYYY.','GYYYY','GGYYY','GSYYY','GSSYY','.GSSY','.GGS.'],'lwingup':['G......','GG.....','GSG....','GYSG...','GYYSG..','.GYYYS.','..GYYYY','...YYYY','....YY.'],'ltail':['....GG','...GSG','..GSG.','.GSG..','GSG...','GG....'],'lfeet':['.F...F..','FFF.FFF.']}, LC = {'Y':'#ffdb45','L':'#fff3a0','S':'#d9a92c','G':'#b5bd3c','P':'#f39a62','R':'#f9c08c','B':'#f2dfc0','b':'#c9a67e','W':'#fff3e0','K':'#1c1620','F':'#e79a94'};
+  const ly = {}, lyL = {};
+  for (const k in LY) { ly[k] = spr(LY[k], LC); lyL[k] = flip(ly[k]); }
+  /** x is the left edge of his 16 pixels, y the ground. dance: he is staying, so he dances; otherwise he hops along, looking where he goes. */
+  function leymona(x, y, t, dance, right) {
+    const beat = Math.floor(t / 0.28) % 8;
+    let lean = 0, duck = 0, nod = 0, wing = 0, up = 0, left = !right;
+    if (dance) {
+      lean = [-1, -2, -1, 0, 1, 2, 1, 0][beat]; duck = beat % 2; nod = beat === 1 || beat === 5 ? 1 : 0; wing = beat === 3 || beat === 7 ? 1 : 0;
+      left = Math.floor(t / 4.48) % 2 === 1;
+    } else { up = Math.round(Math.abs(Math.sin(t * 9)) * 2); duck = up ? 0 : 1; }
+    const blink = t % 3.7 < 0.14, half = Math.trunc(lean / 2);
+    const part = (n, dx, dy, at) => { const s = (left ? lyL : ly)[n]; g.drawImage(s, Math.round(x + (left ? 16 - at - s.width : at) + dx), Math.round(y + dy)); };
+    part('lfeet', 0, -2 - up, 4);
+    part('ltail', half, -6 + duck - up, 0);
+    part('lbody', half, -11 + duck - up, 2);
+    if (wing) part('lwingup', half, -13 + duck - up, 0); else part('lwing', half, -10 + duck - up, 2);
+    part(blink ? 'lblink' : 'lhead', lean, -18 + duck + nod - up, 4);
+  }
   const BP = { k: '#6b5890', d: '#4a3c68', r: '#ffd58a' };
   const bat = [
     spr(['k....k....k', 'kk..kkk..kk', 'dkkkkkkkkkd', '.ddkrkrkdd.', '..d.kkk.d..', '....k.k....'], BP),
@@ -341,7 +358,7 @@
   }
 
   /* ---------- frame ---------- */
-  let shot = null, nextShot = 0, beam = 0, lastT = 0, lastFlow = 0; const foxS = { x: 60, d: 1, wait: 0 };
+  let shot = null, nextShot = 0, beam = 0, lastT = 0, lastFlow = 0; const birdS = { x: 60, d: 1, wait: 0 };
   const px = (x, y, c, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const seen = (y, m = 40) => y > vy - m && y < vy + vh + m;
   const close = (id, y) => seen(y, 60) || seen((falls.get(id) || { y }).y, 90);          // where it was, or where it fell to
@@ -382,14 +399,14 @@
   }
   function drawCamp(t, dt) {
     const cx = spot('#camp').x; fire(cx, drop('camp', cx, groundY, 5), t);
-    {                                  // a fox pacing around the fire: it drops into holes and hops out of shallow ones
-      const lo = cols >= 12 ? 3 * T : 4, hi = cw - 16 - lo, y = drop('fox', foxS.x + 8, groundY, 3), me = falls.get('fox'), row = Math.round((y - gridY) / T) - 1, wall = (q, n) => isSolid(q, Math.floor((foxS.x + 8 + foxS.d * n) / T));
-      if (foxS.wait > 0) foxS.wait -= dt;
-      else if (me.v) { if (!wall(Math.floor((y - 1 - gridY) / T), 8)) foxS.x += foxS.d * 22 * dt; }
-      else if (wall(row, 9)) { if (wall(row - 1, 9) || isSolid(row - 1, Math.floor((foxS.x + 8) / T))) foxS.d *= -1; else me.v = -118; }
-      else { foxS.x += foxS.d * 13 * dt; if (Math.random() < .004) foxS.wait = 2; }
-      if (foxS.x > hi) foxS.d = -1; if (foxS.x < lo) foxS.d = 1;
-      g.drawImage((foxS.d > 0 ? fox : foxL)[foxS.wait > 0 ? 0 : Math.floor(t * 7) % 2], Math.round(foxS.x), y - 9);
+    {                                  // Leymona around the fire: he dances, drops into holes and hops out of shallow ones
+      const lo = cols >= 12 ? 3 * T : 4, hi = cw - 16 - lo, y = drop('bird', birdS.x + 8, groundY, 3), me = falls.get('bird'), row = Math.round((y - gridY) / T) - 1, wall = (q, n) => isSolid(q, Math.floor((birdS.x + 8 + birdS.d * n) / T));
+      if (birdS.wait > 0) birdS.wait -= dt;
+      else if (me.v) { if (!wall(Math.floor((y - 1 - gridY) / T), 8)) birdS.x += birdS.d * 22 * dt; }
+      else if (wall(row, 9)) { if (wall(row - 1, 9) || isSolid(row - 1, Math.floor((birdS.x + 8) / T))) birdS.d *= -1; else me.v = -118; }
+      else { birdS.x += birdS.d * 10 * dt; if (Math.random() < .006) birdS.wait = 4 + Math.random() * 4; }
+      if (birdS.x > hi) birdS.d = -1; if (birdS.x < lo) birdS.d = 1;
+      leymona(birdS.x, y + 1, t, birdS.wait > 0 && !me.v, birdS.d > 0);
     }
     const sk = $('#skin'), sb = sk.getBoundingClientRect(), off = (drop('skin', (sb.left + sb.width / 2) / P, groundY, 9) - groundY) * P; if (sk.dataset.off !== String(off)) { sk.dataset.off = off; sk.style.transform = off ? `translateY(${off}px)` : ''; }
     for (let i = 0; i < 4; i++) {                  // owls in the trees

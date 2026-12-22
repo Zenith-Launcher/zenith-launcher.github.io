@@ -60,7 +60,7 @@
   ];
   const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
   tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=7`; pics[s[0]] = i; });
+  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=8`; pics[s[0]] = i; });
   function show(n) {
     if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
     [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
@@ -79,7 +79,7 @@
   ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
   function pair(i) {
     [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=7`;
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=8`;
     $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
   }
   ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
@@ -127,7 +127,7 @@
   const FEATURES = [
     ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack, a .mrpack or a CurseForge pack and it becomes a new instance, files and settings included.'],
     ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
-    ['stone:rose', 'A switch for Vulkan', 'Vulkan for Minecraft 1.21 and newer that gets along with Sodium and shaders. It downloads once and falls back to OpenGL if your PC can\'t run it.'],
+    ['stone:rose', 'A switch for Vulkan', 'Minecraft 1.21 and newer draws with Vulkan itself: with Zenvolt on Fabric, and with Minecraft\'s own from 26.2 on. If your PC can\'t run it, OpenGL comes back.'],
     ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
     ['deep:ember', 'Ctrl K for everything', 'Jump to any page, instance or action without leaving the keyboard.'],
     ['deep:amethyst', 'A second look at your mods', 'Before the game starts, Zenith looks for known Minecraft malware and asks you about mods it can\'t identify.'],
