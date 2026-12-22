@@ -415,7 +415,7 @@
     }
   }
   function drawRest(t) {                           // a second camp, with a chest that cannot stay shut
-    const k = caves[caves.length - 3]; let y = gridY + (k.r1 + 1) * T; if (!close('camp2', y) && !close('chest', y)) return;
+    const k = caves[caves.length - 4]; let y = gridY + (k.r1 + 1) * T; if (!close('camp2', y) && !close('chest', y)) return;
     const x = spot('#camp2').x, a = t % 5, open = a > 3; fire(x, drop('camp2', x, y, 5), t); y = drop('chest', x + 37, y, 6);
     if (open) light(x + 38, y - 12, '#ffd27a', 26, .75); g.drawImage(open ? chestO : chest, x + 28, y - (open ? 18 : 14));
     if (open && Math.random() < .3) puff(x + 32 + Math.random() * 12, y - 13, ['#ffe9b8', '#f2c07a', '#ffffff'], 1, 46, 14, 1);

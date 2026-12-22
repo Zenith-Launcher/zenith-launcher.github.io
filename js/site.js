@@ -154,7 +154,7 @@
   });
 
   /* ---------- depth readout, bar ---------- */
-  const PLACES = [['#top', 'Summit'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
+  const PLACES = [['#top', 'Summit'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#feedback', 'Signpost'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
   function depth() {
     tick = 0; const mid = scrollY + innerHeight / 2, end = document.documentElement.scrollHeight - innerHeight, ground = Z.marks().ground || 2000;
     const y = mid < ground ? 320 - (320 - 64) * Math.min(1, scrollY / Math.max(1, ground - innerHeight / 2)) : 64 - 128 * (mid - ground) / Math.max(1, end + innerHeight / 2 - ground);
