@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "size": 13517824,
-  "sha256": "75231d128164ae37e9eb38e9d4b2021ba6a63ede7fe7ea651d67c4166926ee21",
-  "signature": "d6f5bd2966cb0a1b6dfc989e4e7f09ff7a8b1d1eda6af75362ca6afcf4c9120dee4ebaa6a6e068cefbef208875c078c48ff7d1a39754591e6b978acfddca30fc"
+  "version": "2.3.0",
+  "size": 13557760,
+  "sha256": "eb9f40027a930ee3ffdcf25dcae0b0a9f38d1014493d72d63b32ad990f6732ca",
+  "signature": "0a7d59ad515b3b5720fbad53cbbffd54cf7c778d965cf0eed6b222a5839a6bcafdfaf8a3ac132a5ea2b554633e1904867ba253fc01a2a1542f4f9d75c4cc8c7d"
 }
