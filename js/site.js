@@ -9,12 +9,12 @@
   const say = t => { $('#live').textContent = t; };
 
   /* ---------- download ---------- */
-  $$('[data-dl]').forEach(a => {
-    a.href = DOWNLOAD_URL;
+  $$('[data-dl], [data-app]').forEach(a => {
+    const main = 'dl' in a.dataset; if (main) a.href = DOWNLOAD_URL;   // the Recorder and the Animator have files of their own
     a.addEventListener('click', () => {
       const b = a.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + scrollY;
       for (let i = 0; i < 5; i++) Z.puffPage(b.left + b.width * (i + .5) / 5, y + (i % 2 ? 0 : b.height), 12);
-      Z.power(); say('Download started'); hit('setup');
+      Z.power(); say('Download started'); if (main) hit('setup');
       const l = a.querySelector('.lbl b'); if (!l || a.classList.contains('go')) return;
       const s = a.querySelector('small'), was = [l.textContent, s.textContent];
       a.style.width = b.width + 'px'; a.classList.add('go'); l.textContent = 'On its way'; s.textContent = 'Check your downloads';
@@ -22,30 +22,32 @@
     });
   });
 
-  $$('.also a').forEach(a => a.addEventListener('click', () => hit(/\.jar$/.test(a.getAttribute('href')) ? 'vulkan-mod' : 'exe')));
+  $$('.also a').forEach(a => a.addEventListener('click', () => hit('exe')));
 
   /* ---------- download counter ----------
-     This site has no server. GitHub counts how often a file of a release is loaded, so each download also loads
-     a tiny text file there. No names, no cookies, only the number. */
-  const REPO = 'Zenith-Launcher/zenith-launcher.github.io', SINCE = '20 December 2026', live = location.hostname === 'zenith-launcher.github.io';
+     This site has no server. GitHub counts how often a file of a release is loaded, so the first download of a browser
+     also loads a tiny text file there. No names, no cookies, only the number. */
+  const REPO = 'Zenith-Launcher/zenith-launcher.github.io', SINCE = '31 December 2026', live = location.hostname === 'zenith-launcher.github.io';
   let total = null;
+  /* GitHub answers only 60 questions an hour for one internet address. After that the page takes the small file that our job on GitHub writes. */
+  window.ZBackend = () => fetch('https://raw.githubusercontent.com/zenith-launcher/zenith-launcher.github.io/backend/site.json').then(r => r.ok ? r.json() : Promise.reject());
   function paintCount(n) { $$('[data-count]').forEach(p => { p.querySelector('b').textContent = n.toLocaleString('en-US'); p.querySelector('span').textContent = `${n === 1 ? 'download' : 'downloads'} since ${SINCE}`; }); }
-  // GitHub is up to a quarter of an hour behind, so the last number seen here is kept for an hour. It also helps when GitHub can't be reached.
-  function keep() { try { localStorage.setItem('dl-count', `${total} ${Date.now()}`); } catch (e) { /* no storage */ } }
-  function kept() { try { const [n, t] = (localStorage.getItem('dl-count') || '').split(' ').map(Number); return { n: n || 0, t: t || 0 }; } catch (e) { return { n: 0, t: 0 }; } }
+  // One word stays in the browser, so that closing the page and pressing again is still one person (see privacy.html). It is the same for everybody and never sent.
+  const MARK = 'zenith-counted'; let counted = false;
+  try { counted = localStorage.getItem(MARK) === 'yes'; } catch (e) { /* no storage: then it counts once until the page is closed */ }
+  const mark = on => { counted = on; try { if (on) localStorage.setItem(MARK, 'yes'); else localStorage.removeItem(MARK); } catch (e) { /* no storage */ } };
   function hit(file) {
-    let again; try { const k = 'dl-' + file, t = +localStorage.getItem(k); again = Date.now() - t < 6e5; if (!again) localStorage.setItem(k, Date.now()); } catch (e) { /* no storage: count it */ }
-    if (again) return; // somebody clicking twice is still one download
-    if (live) fetch(`https://github.com/${REPO}/releases/download/counter/${file}.txt`, { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
-    if (total !== null) { paintCount(++total); keep(); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
+    if (counted || !live) return;
+    mark(true);
+    fetch(`https://github.com/${REPO}/releases/download/downloads/${file}.txt`, { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => mark(false)); // no internet: the next press counts
+    if (total !== null) { paintCount(++total); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
   }
   $$('[data-count] img').forEach(i => { i.src = Z.tile('stone:gold', 1); });
-  fetch(`https://api.github.com/repos/${REPO}/releases/tags/counter`).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    total = j.assets.reduce((n, a) => n + a.download_count, 0);
-    const old = kept(); if (Date.now() - old.t < 36e5) total = Math.max(total, old.n); else keep();
+  fetch(`https://api.github.com/repos/${REPO}/releases/tags/downloads`).then(r => r.ok ? r.json() : Promise.reject()).then(j => j.assets.reduce((n, a) => n + a.download_count, 0)).catch(() => window.ZBackend().then(j => j.downloads)).then(n => {
+    total = n;
     const t0 = performance.now(), end = total; // counts up once, in steps like everything else here
     (function step(now) { const t = Math.min(1, Math.max(0, (now - t0) / 900)); if (total !== end) return; paintCount(Math.round(end * (1 - (1 - t) ** 3))); if (t < 1) requestAnimationFrame(step); })(t0);
-  }).catch(() => { const old = kept(); if (old.t) paintCount(total = old.n); });
+  }).catch(() => {});
 
   /* ---------- launcher screens, with a block-by-block change ---------- */
   const SCREENS = [
@@ -58,19 +60,49 @@
     ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob, paint it in 3D, then switch the pack on in your instance.', 'Resource pack maker: a recoloured 3D creeper in the middle, a grid of mob textures on the left and painting tools below'],
     ['editor', 'Skin editor', 'Paint straight onto the moving 3D model. Tools and colours sit in two hotbars.', 'Skin editor: a 3D character with a hotbar of painting tools and a hotbar of colours'],
   ];
-  const tabs = $('#inside .tabs'), shot = $('#shot'), melt = $('#melt'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
-  tabs.innerHTML = SCREENS.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="screen" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-  SCREENS.forEach(s => { const i = new Image(); i.src = `assets/shots/${s[0]}.webp?v=7`; pics[s[0]] = i; });
-  function show(n) {
-    if (n === cur) return; const old = pics[SCREENS[cur][0]], s = SCREENS[n]; cur = n; const id = ++run;
-    [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
-    melt.width = 1280; melt.height = 800; if (old.complete) mg.drawImage(old, 0, 0, 1280, 800);
-    shot.src = pics[s[0]].src; shot.alt = s[3]; $('#cap').textContent = s[2];
-    const cells = []; for (let y = 0; y < 13; y++) for (let x = 0; x < 20; x++) cells.push([x, y, x * 9 + Math.random() * 150]);
-    const t0 = performance.now(); (function step(now) { if (id !== run) return; const t = now - t0; for (let i = cells.length; i--;) if (cells[i][2] < t) { mg.clearRect(cells[i][0] * 64, cells[i][1] * 64, 64, 64); cells.splice(i, 1); } if (cells.length) requestAnimationFrame(step); })(t0);
+  /** Tabs over one picture. Each entry: file, tab, text below, description. The pictures load when somebody comes near. */
+  function gallery(tabs, fig, list, src) {
+    const shot = fig.querySelector('.frame img'), melt = fig.querySelector('canvas'), cap = fig.querySelector('figcaption p'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
+    tabs.innerHTML = list.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="${fig.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
+    shot.alt = list[0][3]; cap.textContent = list[0][2];
+    const load = s => { if (!pics[s[0]]) { pics[s[0]] = new Image(); pics[s[0]].src = src(s[0]); } return pics[s[0]]; };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); list.forEach(load); } }, { rootMargin: '900px' }).observe(fig);
+    function show(n) {
+      if (n === cur) return; const old = load(list[cur]), s = list[n]; cur = n; const id = ++run;
+      [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
+      melt.width = 1280; melt.height = 800; if (old.complete) mg.drawImage(old, 0, 0, 1280, 800);
+      shot.src = load(s).src; shot.alt = s[3]; cap.textContent = s[2];
+      const cells = []; for (let y = 0; y < 13; y++) for (let x = 0; x < 20; x++) cells.push([x, y, x * 9 + Math.random() * 150]);
+      const t0 = performance.now(); (function step(now) { if (id !== run) return; const t = now - t0; for (let i = cells.length; i--;) if (cells[i][2] < t) { mg.clearRect(cells[i][0] * 64, cells[i][1] * 64, 64, 64); cells.splice(i, 1); } if (cells.length) requestAnimationFrame(step); })(t0);
+    }
+    tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
+    tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + list.length) % list.length); tabs.children[cur].focus(); });
   }
-  tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
-  tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + SCREENS.length) % SCREENS.length); tabs.children[cur].focus(); });
+  gallery($('#inside .tabs'), $('#screen'), SCREENS, n => `assets/shots/${n}.webp?v=9`);
+
+  /* ---------- the Recorder and the Animator ---------- */
+  const RECORDER = [
+    ['rec-edit', 'Edit', 'Cut, slow down, add text and effects. Everything saves by itself.', 'The editor of Zenith Recorder: a sword fight with a gold text in it, and a timeline with text, effects, clips and sound'],
+    ['rec-home', 'Record', 'Open Minecraft, and the two big buttons turn on. The keys also work while this window is closed.', 'The first page: a Record button, an Instant replay button with lengths from 15 seconds to 5 minutes, and the newest clips'],
+    ['rec-clips', 'Clips', 'Every clip says why it was saved. Find kills, deaths, totems and marked moments with one click.', 'All clips in a grid with labels like Kill, Totem and Death'],
+    ['rec-share', 'Share', 'Pick where it goes, press the button, and paste it.', 'The Share window with Discord, TikTok and Shorts, YouTube and Small file, and the button Make it and copy'],
+    ['rec-instant', 'Instant replay', 'It always knows the last moments. Choose how long, and what is saved by itself.', 'Settings for Instant replay with switches for kills, deaths and totems'],
+    ['rec-mic', 'Mic', 'Clean your voice, or change it.', 'Settings for the mic: volume, remove noise, voice style, bass and clearness, voice changer'],
+    ['rec-keys', 'Keys', 'Click a key, then press the one you want.', 'Settings for the keys: start and stop, save the last moments, mark this moment and more'],
+  ];
+  const ANIMATOR = [
+    ['ani-animate', 'Animate', 'Click a ready move, or grab a hand and drag it. The timeline below shows every key.', 'Zenith Animator: two players with swords in an arena, ready moves on the left and a timeline with shots, keys and effects below'],
+    ['ani-start', 'Start', 'New, or one of four ready scenes.', 'The first page of Zenith Animator with the ready scenes Sword fight, Boss attack, Clash and Talk scene'],
+    ['ani-build', 'Build', 'Blocks, people, mobs, items, effects and lights. Six ready worlds save you the digging.', 'Building: a grid of blocks on the left, two players in a cherry grove, and skin, items and armor on the right'],
+    ['ani-camera', 'Camera', 'Nine ready shots. Or fly the camera with W A S D and use what you see.', 'The camera page: a close-up of a player with ready shots on the left and zoom, blur and focus on the right'],
+    ['ani-look', 'Look', 'One click changes the whole mood. Then set sun, fog and glow yourself.', 'The look page: a boss in a world of fire, with looks like Golden hour, Night and Storm on the left'],
+    ['ani-magic', 'Magic', 'Stone, cracks, light, shadow. It happens to the person you picked, from the moment you are at.', 'The Magic tab with effects like Turn to stone, Crack and Break apart'],
+    ['ani-textures', 'Textures', 'All textures of a version, to look at, use or save as a picture.', 'A grid of Minecraft block textures with a list of versions from 1.7 to 1.21'],
+    ['ani-export', 'Export', 'Pick the quality and the size, press Make video.', 'The export page: Fast, Great and Cinema quality, size, frames per second and the button Make video'],
+  ];
+  const ofApp = n => `assets/shots/apps/${n}.webp`;
+  gallery($('#recorder .tabs'), $('#recScreen'), RECORDER, ofApp); gallery($('#animator .tabs'), $('#aniScreen'), ANIMATOR, ofApp);
+  $$('[data-tile]').forEach((i, n) => { i.src = Z.tile(i.dataset.tile, n % 4); });
 
   /* ---------- 1.2 against 1.3 ---------- */
   const PAIRS = [['home', 'home', 'Home'], ['browse', 'browse', 'Browse'], ['instance', 'instance', 'Instances'], ['skins', 'editor', 'Skin editor']];
@@ -79,7 +111,7 @@
   ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
   function pair(i) {
     [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=7`;
+    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=9`;
     $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
   }
   ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
@@ -127,7 +159,7 @@
   const FEATURES = [
     ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack, a .mrpack or a CurseForge pack and it becomes a new instance, files and settings included.'],
     ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
-    ['stone:rose', 'A switch for Vulkan', 'Vulkan for Minecraft 1.21 and newer that gets along with Sodium and shaders. It downloads once and falls back to OpenGL if your PC can\'t run it.'],
+    ['stone:rose', 'A switch for Vulkan', 'Minecraft 1.21 and newer draws with Vulkan itself: with Zenvolt on Fabric, and with Minecraft\'s own from 26.2 on. If your PC can\'t run it, OpenGL comes back.'],
     ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
     ['deep:ember', 'Ctrl K for everything', 'Jump to any page, instance or action without leaving the keyboard.'],
     ['deep:amethyst', 'A second look at your mods', 'Before the game starts, Zenith looks for known Minecraft malware and asks you about mods it can\'t identify.'],
@@ -135,8 +167,8 @@
   $('#ores').innerHTML = FEATURES.map(([k, h, p], i) => `<li><img src="${Z.tile(k, i % 4)}" alt=""><h3>${h}</h3><p>${p}</p></li>`).join('');
 
   const cart = c => icon(['...ccccccc.hhhhhh...', '..cCcccccc.hHhhhh...', '..cccccccccchhhhhh..', 'ssssssssssssssssssss', 'sllllllllllllllllllS', 'smmmmmmmmmmmmmmmmmmS', '.smmmmmmmmmmmmmmmmS.', '.smmddddddddddddmmS.', '.smmmmmmmmmmmmmmmmS.', '..sdddddddddddddSS..', '..SSSSSSSSSSSSSSSS..', '...www........www...', '..wwkww......wwkww..', '...www........www...'], { c: c[1], C: c[0], h: '#9a6c50', H: '#c79570', s: '#9aa2ba', l: '#d5dbea', m: '#7a829c', d: '#5a617a', S: '#4a5068', k: '#1b1926', w: '#aab2c8' });
-  const FROM = ['Modrinth App', 'Prism Launcher', 'MultiMC', 'CurseForge', 'Five Launcher', '.minecraft'], tone = Object.values(Z.ORE);
-  const carts = hide => FROM.map((n, i) => `<div class="cart"${hide ? ' aria-hidden="true"' : ''}><b>${n}</b><img src="${cart(tone[[0, 1, 2, 3, 4, 1][i]])}" alt=""></div>`).join('');
+  const FROM = ['Modrinth App', 'Prism Launcher', 'MultiMC', 'CurseForge', 'Five Launcher', 'Feather', 'Any folder', '.minecraft'], tone = Object.values(Z.ORE);
+  const carts = hide => FROM.map((n, i) => `<div class="cart"${hide ? ' aria-hidden="true"' : ''}><b>${n}</b><img src="${cart(tone[[0, 1, 2, 3, 4, 0, 2, 1][i]])}" alt=""></div>`).join('');
   $('#rail').innerHTML = `<div class="train">${carts()}${carts(true)}</div>`;
   $('#rail').style.setProperty('--track', `url(${icon(['ssssssssssssssss', 'SSSSSSSSSSSSSSSS', '..wwww....wwww..', '..wWWw....wWWw..', '..WWWW....WWWW..'], { s: '#c3ccdf', S: '#6c7694', w: '#8a6048', W: '#5c3e34' })})`);
 
@@ -146,7 +178,7 @@
   hero.addEventListener('pointermove', e => Z.reveal(e.clientX, e.clientY + scrollY));
 
   /* ---------- mining ---------- */
-  const solidUI = 'a,button,input,details,figure,canvas,#hotbar,.ores li,.notes li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
+  const solidUI = 'a,button,input,details,figure,.who,canvas,#hotbar,.ores li,.notes li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
   addEventListener('pointermove', e => { Z.mouse.x = e.clientX; Z.mouse.y = e.clientY; Z.mouse.free = e.pointerType === 'mouse' && !e.target.closest?.(solidUI + ',' + words); document.body.style.cursor = Z.mouse.free && Z.at(e.clientX, e.clientY + scrollY) ? 'pointer' : ''; }, { passive: true });
   addEventListener('click', e => {
     if (e.target.closest(solidUI + ',' + words) || String(getSelection())) return; const r = Z.mine(e.clientX, e.clientY + scrollY); if (!r || !r.ore) return;
@@ -154,7 +186,7 @@
   });
 
   /* ---------- depth readout, bar ---------- */
-  const PLACES = [['#top', 'Summit'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
+  const PLACES = [['#top', 'Summit'], ['#sorry', 'Snowline'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#apps', 'Mineshaft'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#feedback', 'Signpost'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
   function depth() {
     tick = 0; const mid = scrollY + innerHeight / 2, end = document.documentElement.scrollHeight - innerHeight, ground = Z.marks().ground || 2000;
     const y = mid < ground ? 320 - (320 - 64) * Math.min(1, scrollY / Math.max(1, ground - innerHeight / 2)) : 64 - 128 * (mid - ground) / Math.max(1, end + innerHeight / 2 - ground);
