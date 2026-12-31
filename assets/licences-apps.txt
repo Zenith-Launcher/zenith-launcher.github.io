@@ -1,4 +1,4 @@
-Open-source Rust packages in Zenith Recorder and Zenith Animator
+Open-source Rust packages in Vampire Recorder and Vampire Animator
 
 adler2 2.0.1  [0BSD OR MIT OR Apache-2.0]  Animator and Recorder  by Jonas Schievink, oyvindln  https://github.com/oyvindln/adler2  text 1, 2, 3
 adler32furious 0.1.2  [MIT OR Apache-2.0]  Animator and Recorder  by its contributors  https://github.com/srijs/adler32furious  text 4, 5

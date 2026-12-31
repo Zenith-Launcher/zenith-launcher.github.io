@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zenith Launcher</title>
-<meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app. One section shows two more apps, Zenith Recorder and Zenith Animator.">
-<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, an in-game menu, 30 sets to wear, controllers, split screen, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art. With two more apps: Zenith Recorder records and edits your game, Zenith Animator makes Minecraft animations.">
+<meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app. One section shows two more apps, Vampire Recorder and Vampire Animator.">
+<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, an in-game menu, 30 sets to wear, controllers, split screen, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art. With two more apps: Vampire Recorder records and edits your game, Vampire Animator makes Minecraft animations.">
 <meta name="theme-color" content="#15151f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zenith Launcher">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png?v=5">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#inside">Skip to the launcher</a>
@@ -159,11 +159,11 @@
         </div>
 
         <article class="app" id="recorder">
-          <div class="who"><img src="assets/recorder-icon.png" width="96" height="96" alt=""><div><h3>Zenith Recorder</h3><p>Records Minecraft, saves the moment that just happened, and has the editor to make a video of it.</p></div></div>
+          <div class="who"><img src="assets/vampire-recorder.png" width="96" height="96" alt=""><div><h3>Vampire Recorder</h3><p>Records Minecraft, saves the moment that just happened, and has the editor to make a video of it.</p></div></div>
           <div class="cta">
-            <a class="dl" data-app href="download/Zenith-Recorder.exe" download>
+            <a class="dl" data-app href="download/Vampire-Recorder.exe" download>
               <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Get the Recorder</b><small>Windows, 24.8 MB</small></span>
+              <span class="lbl"><b>Get the Recorder</b><small>Windows, 24.3 MB</small></span>
               <span class="fill" aria-hidden="true"></span>
             </a>
             <a class="more" href="#mods">Get its mod</a>
@@ -171,8 +171,8 @@
           </div>
           <div class="tabs" role="tablist" aria-label="Recorder screens"></div>
           <figure class="screen" id="recScreen" role="tabpanel" aria-live="polite">
-            <div class="frame"><img src="assets/shots/apps/rec-edit.webp" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
-            <figcaption><p></p><small>The real app. The clips in it are scenes made with Zenith Animator.</small></figcaption>
+            <div class="frame"><img src="assets/shots/apps/rec-edit.webp?v=2" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
+            <figcaption><p></p><small>The real app. The clips in it are scenes made with Vampire Animator.</small></figcaption>
           </figure>
           <ul class="ores">
             <li><img data-tile="stone:ember" alt=""><h4>Save what just happened</h4><p>Press F8 and the last 30 seconds are a clip, also when you were not recording. Choose from 10 seconds to 10 minutes.</p></li>
@@ -185,11 +185,11 @@
             <li><img data-tile="deep:gold" alt=""><h4>Your folder</h4><p>Save your videos anywhere, also on another disk. Old clips can go to the Recycle Bin by themselves, if you switch that on.</p></li>
             <li><img data-tile="deep:ember" alt=""><h4>From 144p to 1440p</h4><p>10 to 60 pictures a second. Auto picks what your PC can do. The window can close itself while you record, to leave the memory to your game.</p></li>
           </ul>
-          <figure class="duo"><div class="frame"><img src="assets/shots/apps/replay.webp" width="1280" height="720" loading="lazy" alt="A replay inside Minecraft 1.21.11: a player on a hill seen by a free camera, with a time bar below that shows two camera points and marks for a totem, two kills and a death"></div><figcaption>The replay camera, inside Minecraft 1.21.11.</figcaption></figure>
+          <figure class="duo"><div class="frame"><img src="assets/shots/apps/replay.webp?v=2" width="1280" height="720" loading="lazy" alt="A replay inside Minecraft 1.21.11: a player on a hill seen by a free camera, with a time bar below that shows two camera points and marks for a totem, two kills and a death"></div><figcaption>The replay camera, inside Minecraft 1.21.11.</figcaption></figure>
           <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 3h8v2h1V4h1V3h2v7h-2V9H9V8H8v2H0zM2 5v2h2V5z"/></svg>Fly through your last game</b><p>Only for Minecraft 1.21.11, with the mod. Every game is kept while you play. Open it again afterwards, fly around with a free camera and press K wherever you want one: the camera flies from point to point. With slow motion, stopped time, weather, blur, a player's own eyes and a circle around somebody. Hands and the hotbar are not shown in a replay.</p></div>
           <div class="qa" id="recorder-more">
             <details open><summary>Start in two minutes</summary><div class="body"><ol class="how"><li>Put the file in a folder of its own and open it. Your clips are saved next to it.</li><li>Open Minecraft and press <kbd>F9</kbd> to record, <kbd>F9</kbd> again to stop. Or press <kbd>F8</kbd> right after something cool.</li><li>Click the clip, press <b>Edit</b>, then <b>Share</b> and <b>Make it and copy</b>. Press <kbd>Ctrl</kbd> <kbd>V</kbd> in Discord.</li></ol><p>Close the window and it keeps waiting next to the clock. Quit it there with a right click. It needs Windows 10 or 11.</p></div></details>
-            <details><summary>The mod, for 19 Minecraft versions</summary><div class="body"><p>You can record without it. It adds the clips by themselves, buttons in the game and, on 1.21.11, the replay camera. Install Fabric Loader, put the file of your version into your mods folder, and start Zenith Recorder once. Fabric API is not needed, and servers need nothing.</p><p><a href="#mods">Get the mod for your version</a></p></div></details>
+            <details><summary>The mod, for 19 Minecraft versions</summary><div class="body"><p>You can record without it. It adds the clips by themselves, buttons in the game and, on 1.21.11, the replay camera. Install Fabric Loader, put the file of your version into your mods folder, and start Vampire Recorder once. Fabric API is not needed, and servers need nothing.</p><p><a href="#mods">Get the mod for your version</a></p></div></details>
             <details><summary>All keys</summary><div class="body"><h4>While you play</h4><dl class="keys"><div><dt><kbd>F9</kbd></dt><dd>Start and stop</dd></div><div><dt><kbd>F8</kbd></dt><dd>Save the last moments</dd></div><div><dt><kbd>F10</kbd></dt><dd>Mark this moment</dd></div><div><dt><kbd>F7</kbd></dt><dd>Mic off and on</dd></div></dl><p>You can change these four, and add two more, in Settings, <b>Keys</b>.</p><h4>In the editor</h4><dl class="keys"><div><dt><kbd>Space</kbd></dt><dd>Play and stop</dd></div><div><dt><kbd>S</kbd></dt><dd>Cut here</dd></div><div><dt><kbd>K</kbd></dt><dd>Keyframe</dd></div><div><dt><kbd>Delete</kbd></dt><dd>Remove</dd></div><div><dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Back</dd></div><div><dt><kbd>Ctrl</kbd> <kbd>Y</kbd></dt><dd>Forward again</dd></div><div><dt><kbd>Left</kbd> <kbd>Right</kbd></dt><dd>One picture, with Shift one second</dd></div><div><dt><kbd>Ctrl</kbd> <kbd>Wheel</kbd></dt><dd>Zoom the timeline</dd></div></dl><h4>In the replay camera</h4><dl class="keys"><div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Fly</dd></div><div><dt><kbd>E</kbd> <kbd>Q</kbd></dt><dd>Up and down</dd></div><div><dt><kbd>Drag</kbd></dt><dd>Look around</dd></div><div><dt><kbd>Wheel</kbd></dt><dd>Faster or slower</dd></div><div><dt><kbd>K</kbd></dt><dd>Camera here</dd></div><div><dt><kbd>Space</kbd></dt><dd>Play and stop</dd></div><div><dt><kbd>P</kbd></dt><dd>Try the whole path</dd></div><div><dt><kbd>Left</kbd> <kbd>Right</kbd></dt><dd>One second, with Shift a tiny step</dd></div><div><dt><kbd>Delete</kbd></dt><dd>Remove the camera</dd></div><div><dt><kbd>H</kbd></dt><dd>Hide everything</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Leave</dd></div></dl></div></details>
             <details><summary>Everything the editor can do</summary><div class="body"><ul class="list"><li><b>Speed:</b> even or as a curve, with smooth slow motion. Your voice can stay normal while the game slows down.</li><li><b>Picture:</b> zoom, move, turn, crop, mirror, freeze and backwards. Ready moves like Punch in and Heartbeat, or your own keyframes.</li><li><b>Effects:</b> shake, zoom hit, color split, flash, glitch, glow, motion blur, old tape, pixels, memory, neon, bars, negative, black and white, beat pulse, blur, speed lines, fisheye and tunnel.</li><li><b>From clip to clip:</b> fade, whip, zoom in, spin, slide, flash, glitch, pixel wipe, ink, block break and circle.</li><li><b>Text:</b> every font on your PC, with colors, edges and ways to come in and go out.</li><li><b>Sound:</b> your music, with lines on every beat that everything snaps to. Game, voice and Discord each have their own volume.</li><li><b>Shape:</b> wide, tall or square.</li></ul><p>It has no AI tools like automatic captions or cutting people out.</p></div></details>
             <details><summary>What your mic can do</summary><div class="body"><p>Remove noise in three strengths, a studio or a natural voice, bass and clearness, and even out loud and quiet. Hold a key to talk, make the game quieter while you talk, or change your voice: deep, giant, high, robot, radio, cave or under water. Record five seconds in the settings to hear before and after. The cleaning starts when you stop recording, so it takes nothing from your game.</p></div></details>
@@ -199,19 +199,18 @@
         </article>
 
         <article class="app" id="animator">
-          <div class="who"><img src="assets/animator-icon.png" width="96" height="96" alt=""><div><h3>Zenith Animator</h3><p>Makes Minecraft animations, and you don't need to know Blender. Place blocks, click a move, pick a camera, press Make video.</p></div></div>
+          <div class="who"><img src="assets/vampire-animator.png" width="96" height="96" alt=""><div><h3>Vampire Animator</h3><p>Makes Minecraft animations, and you don't need to know Blender. Place blocks, click a move, pick a camera, press Make video.</p></div></div>
           <div class="cta">
-            <a class="dl" data-app href="download/Zenith-Animator.exe" download>
+            <a class="dl" data-app href="download/Vampire-Animator.exe" download>
               <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Get the Animator</b><small>Windows, 11.9 MB</small></span>
+              <span class="lbl"><b>Get the Animator</b><small>Windows, 11.3 MB</small></span>
               <span class="fill" aria-hidden="true"></span>
             </a>
-            <a class="more" href="#mods">Get its mod</a>
             <a class="more" href="#film">See a video from it</a>
           </div>
           <div class="tabs" role="tablist" aria-label="Animator screens"></div>
           <figure class="screen" id="aniScreen" role="tabpanel" aria-live="polite">
-            <div class="frame"><img src="assets/shots/apps/ani-animate.webp" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
+            <div class="frame"><img src="assets/shots/apps/ani-animate.webp?v=2" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
             <figcaption><p></p><small>The real app with its ready scenes.</small></figcaption>
           </figure>
           <ul class="ores">
@@ -222,37 +221,33 @@
             <li><img data-tile="deep:gold" alt=""><h4>Ready shots</h4><p>Wide, close-up, orbit, push in, follow, low hero, shoulder, top down and fly by, with 12 ways to go from shot to shot.</p></li>
             <li><img data-tile="deep:ember" alt=""><h4>Looks and light</h4><p>Golden hour, night, storm, snow, fire world and more, with your own sun, fog, glow and weather.</p></li>
             <li><img data-tile="deep:amethyst" alt=""><h4>Magic and 3D words</h4><p>Turn people to stone, crack them, break them apart, or put words into the world and tap them to the beat of a song.</p></li>
-            <li><img data-tile="deep:gold" alt=""><h4>Act it yourself</h4><p>With the mod for 1.21.11 you press R in Minecraft, play your part, and send it to the app.</p></li>
+            <li><img data-tile="deep:gold" alt=""><h4>Let an AI help</h4><p>If you use Claude Code, it can build the scene, look at it and make the video. You say what you want.</p></li>
             <li><img data-tile="deep:ember" alt=""><h4>Up to 4K</h4><p>24, 30 or 60 pictures a second, wide or tall, and a second file under 10 MB for Discord.</p></li>
           </ul>
           <figure class="duo" id="film"><div class="frame"><video src="assets/sword-fight.mp4" poster="assets/shots/apps/film.webp" width="1280" height="720" controls playsinline preload="none" aria-label="A ten second Minecraft animation: two players fight with swords in an arena at sunset"></video></div><figcaption>The ready scene "Sword fight", made with Make video. It has sound.</figcaption></figure>
           <div class="qa">
             <details open><summary>Your first animation in six steps</summary><div class="body"><ol class="how"><li>Put the file in a folder of its own and open it. Pick a ready scene, or press <b>New animation</b>.</li><li><b>Build:</b> click to place blocks, right-click to remove them. Add people, mobs, items, effects and lights.</li><li><b>Animate:</b> click a ready move, or drag a hand, foot or head.</li><li><b>Camera:</b> click a ready shot. Shots cut from one to the next by themselves.</li><li><b>Look:</b> time of day, fog, glow and weather.</li><li><b>Export:</b> press <b>Make video</b>.</li></ol><p><kbd>Space</kbd> plays, <kbd>Ctrl</kbd> <kbd>Z</kbd> goes back, and everything saves by itself. The first scene needs internet for a moment, to get the textures. It needs Windows 10 or 11.</p></div></details>
-            <details><summary>The mod for Minecraft 1.21.11</summary><div class="body"><p>Stand in your own world and act. You need Fabric Loader and Fabric API.</p><dl class="keys"><div><dt><kbd>R</kbd></dt><dd>Record yourself, R again stops</dd></div><div><dt><kbd>C</kbd></dt><dd>Put a camera where you stand</dd></div><div><dt><kbd>B</kbd></dt><dd>Play the scene</dd></div><div><dt><kbd>Z</kbd></dt><dd>Menu: add actors, move things in time, send it to the app</dd></div></dl><p>Press <b>Send</b>, then <b>From Minecraft</b> on the first screen of the app.</p><p><a href="#mods">Get the mod</a></p></div></details>
             <details><summary>Do I need Blender?</summary><div class="body"><p>No. <b>Fast</b> and <b>Great</b> are built in. Only the third quality, <b>Cinema</b>, uses Blender if you have it. It has the best light and is much slower.</p></div></details>
-            <details><summary>Can an AI animate for me?</summary><div class="body"><p>If you use Claude Code, yes. Add the Animator as a tool once, and then ask for a scene. It can also look at a clip from Zenith Recorder and animate it. Use the folder your file is in:</p><p><code>claude mcp add zenith -- "C:\Zenith\Zenith-Animator.exe" --mcp</code></p></div></details>
+            <details><summary>Can an AI animate for me?</summary><div class="body"><p>If you use Claude Code, yes. Add the Animator as a tool once, and then ask for a scene. It can also look at a clip from Vampire Recorder and animate it. Use the folder your file is in:</p><p><code>claude mcp add vampire -- "C:\Vampire\Vampire-Animator.exe" --mcp</code></p></div></details>
           </div>
         </article>
 
         <article class="app" id="mods">
-          <h3>The mods</h3>
-          <p class="lead">Both apps work without a mod. With it, they reach into Minecraft. Click your Minecraft version to download.</p>
+          <h3>The Recorder mod</h3>
+          <p class="lead">The Recorder works without it. With it, it reaches into Minecraft. Click your Minecraft version to download.</p>
           <div class="modrow">
-            <section class="mod"><div class="who"><img src="assets/recorder-icon.png" width="64" height="64" alt=""><h4>Recorder mod</h4></div>
+            <section class="mod"><div class="who"><img src="assets/vampire-recorder.png" width="64" height="64" alt=""><h4>For 19 Minecraft versions</h4></div>
               <p>Saves a clip when you get a kill, die or pop a totem, and puts the Recorder's buttons into the game. On 1.21.11 it also has the replay camera.</p>
-              <h5>Minecraft 26</h5><ul class="vers"><li><a href="download/mods/zenith-recorder-mod-26.4.1-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.4.1">26.4.1</a></li><li><a href="download/mods/zenith-recorder-mod-26.4-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.4">26.4</a></li><li><a href="download/mods/zenith-recorder-mod-26.3-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.3">26.3</a></li><li><a href="download/mods/zenith-recorder-mod-26.2-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.2">26.2</a></li><li><a href="download/mods/zenith-recorder-mod-26.1.2-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.1.2">26.1.2</a></li><li><a href="download/mods/zenith-recorder-mod-26.1.1-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.1.1">26.1.1</a></li><li><a href="download/mods/zenith-recorder-mod-26.1-3.0.0.jar" download aria-label="Recorder mod for Minecraft 26.1">26.1</a></li></ul>
-              <h5>Minecraft 1.21</h5><ul class="vers"><li><a href="download/mods/zenith-recorder-mod-1.21.11-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.11">1.21.11</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.10-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.10">1.21.10</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.9-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.9">1.21.9</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.8-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.8">1.21.8</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.7-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.7">1.21.7</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.6-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.6">1.21.6</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.5-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.5">1.21.5</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.4-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.4">1.21.4</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.3-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.3">1.21.3</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.2-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.2">1.21.2</a></li><li><a href="download/mods/zenith-recorder-mod-1.21.1-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21.1">1.21.1</a></li><li><a href="download/mods/zenith-recorder-mod-1.21-3.0.0.jar" download aria-label="Recorder mod for Minecraft 1.21">1.21</a></li></ul>
+              <h5>Minecraft 26</h5><ul class="vers"><li><a href="download/mods/vampire-recorder-mod-26.4.1-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.4.1">26.4.1</a></li><li><a href="download/mods/vampire-recorder-mod-26.4-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.4">26.4</a></li><li><a href="download/mods/vampire-recorder-mod-26.3-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.3">26.3</a></li><li><a href="download/mods/vampire-recorder-mod-26.2-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.2">26.2</a></li><li><a href="download/mods/vampire-recorder-mod-26.1.2-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.1.2">26.1.2</a></li><li><a href="download/mods/vampire-recorder-mod-26.1.1-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.1.1">26.1.1</a></li><li><a href="download/mods/vampire-recorder-mod-26.1-4.0.1.jar" download aria-label="Recorder mod for Minecraft 26.1">26.1</a></li></ul>
+              <h5>Minecraft 1.21</h5><ul class="vers"><li><a href="download/mods/vampire-recorder-mod-1.21.11-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.11">1.21.11</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.10-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.10">1.21.10</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.9-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.9">1.21.9</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.8-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.8">1.21.8</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.7-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.7">1.21.7</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.6-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.6">1.21.6</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.5-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.5">1.21.5</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.4-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.4">1.21.4</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.3-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.3">1.21.3</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.2-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.2">1.21.2</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.1-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.1">1.21.1</a></li><li><a href="download/mods/vampire-recorder-mod-1.21-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21">1.21</a></li></ul>
               <p class="fine">Needs <a href="https://fabricmc.net/use/installer/">Fabric Loader</a>. Fabric API is not needed.</p></section>
-            <section class="mod"><div class="who"><img src="assets/animator-icon.png" width="64" height="64" alt=""><h4>Animator mod</h4></div>
-              <p>Play your part in your own world with R, put cameras where you stand, and send the scene to the app.</p>
-              <h5>Minecraft 1.21</h5><ul class="vers"><li><a href="download/mods/zenith-animator-mod-1.21.11.jar" download aria-label="Animator mod for Minecraft 1.21.11">1.21.11</a></li></ul>
-              <p class="fine">Needs <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> and <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</p></section>
           </div>
-          <ol class="how"><li>Download the file for your exact Minecraft version. Take an older one of the same mod out first.</li><li>In Zenith Launcher, open a Fabric instance and drop the file on the window. In any other launcher, put it into the <code>mods</code> folder.</li><li>Open Zenith Recorder once, so that its mod finds it. Then start Minecraft.</li></ol>
+          <ol class="how"><li>Download the file for your exact Minecraft version. Take the old one, <code>zenith-recorder-mod</code>, out first.</li><li>In Zenith Launcher, open a Fabric instance and drop the file on the window. In any other launcher, put it into the <code>mods</code> folder.</li><li>Open Vampire Recorder once, so that its mod finds it. Then start Minecraft.</li></ol>
         </article>
 
         <div class="qa both">
-            <details><summary>Windows warns me about them</summary><div class="body"><p>They carry no paid certificate, so Windows shows "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>. You can check that you have the real files. The SHA-256 of the Recorder is <code>325762618cf608c915f3ded309d2ed01a5f8ccf1510cd3a1ebfbd3b387591108</code> and of the Animator <code>f2f210dabd2badd3c1793a71795c298b2a1007bcb3ac60688ea48cc83541a0a3</code></p></div></details>
+            <details><summary>I had Zenith Recorder or Zenith Animator</summary><div class="body"><p>They are the same apps with a new name and a new look. Put the new file into the folder of the old one and open it: your clips, edits and animations are still there. The Recorder closes the old one by itself. After that you can delete the old file.</p></div></details>
+            <details><summary>Windows warns me about them</summary><div class="body"><p>They carry no paid certificate, so Windows shows "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>. You can check that you have the real files. The SHA-256 of the Recorder is <code>c422f4369822746db5f158d46fb0d4c91301274d3489fb60ebc09db1ad4429a7</code> and of the Animator <code>6c62fed2dea17c9f1e92a106b81b045f1dda3e953571a2b264d27927f1a8e403</code></p></div></details>
             <details><summary>What leaves my PC?</summary><div class="body"><p>Not your clips, your voice or your animations. Nothing is uploaded, and there is no account and no tracking. The Recorder works without internet. The Animator asks Mojang for the textures, and for a skin when you type a player name. More on the <a href="privacy.html#apps">privacy page</a>. Your friends on Discord can be heard in your clips, so tell them when you record.</p></div></details>
         </div>
       </div>
@@ -368,7 +363,7 @@
 <script src="js/skins.js?v=5"></script>
 <script src="js/world.js?v=10"></script>
 <script src="js/sultan.js?v=2"></script>
-<script src="js/site.js?v=18"></script>
+<script src="js/site.js?v=19"></script>
 <script src="js/feedback.js?v=3"></script>
 </body>
 </html>

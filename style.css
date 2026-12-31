@@ -152,7 +152,7 @@ small, .fine { font-size: 15px; color: var(--soft); }
 .apps .app { margin-top: 64px; scroll-margin-top: 96px; }
 .apps .app + .app { margin-top: 112px; padding-top: 64px; box-shadow: 0 -4px 0 #35304a; }
 .who { display: flex; align-items: center; gap: 24px; }
-.who img { flex: none; width: 96px; height: 96px; image-rendering: pixelated; }
+.who img { flex: none; width: 96px; height: 96px; }
 .who h3 { font-size: clamp(40px, 5vw, 60px); line-height: .9; }
 .who p { margin-top: 10px; max-width: 38em; font-size: 19px; }
 .apps .cta { margin-top: 28px; } .apps .ores { margin-top: 56px; }
@@ -172,7 +172,7 @@ small, .fine { font-size: 15px; color: var(--soft); }
 .vers a:hover { color: var(--night); background: var(--gold); box-shadow: inset 0 -4px 0 #b97e4c; }
 
 #mods > h3 { font-size: clamp(40px, 5vw, 60px); line-height: .9; } .lead { margin-top: 12px; max-width: 38em; font-size: 19px; }
-.modrow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; margin: 32px 0 28px; }
+.modrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 32px 0 28px; }
 .mod { padding: 24px; background: #28243a; box-shadow: inset 0 4px 0 #3b3552, inset 0 -4px 0 #191626; clip-path: var(--cut); }
 .mod .who { align-items: center; gap: 16px; } .mod .who img { width: 64px; height: 64px; } .mod h4 { font-size: 34px; } .mod p { margin-top: 16px; font-size: 16px; color: #dfdbe9; }
 .mod h5 { margin: 20px 0 10px; font: 400 25px/1 var(--pixel); color: var(--gold); } .mod .vers a { padding: 12px 17px 15px; font-size: 27px; }

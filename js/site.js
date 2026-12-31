@@ -82,8 +82,8 @@
 
   /* ---------- the Recorder and the Animator ---------- */
   const RECORDER = [
-    ['rec-edit', 'Edit', 'Cut, slow down, add text and effects. Everything saves by itself.', 'The editor of Zenith Recorder: a sword fight with a gold text in it, and a timeline with text, effects, clips and sound'],
-    ['rec-home', 'Record', 'Open Minecraft, and the two big buttons turn on. The keys also work while this window is closed.', 'The first page: a Record button, an Instant replay button with lengths from 15 seconds to 5 minutes, and the newest clips'],
+    ['rec-edit', 'Edit', 'Cut, slow down, add text and effects. Everything saves by itself.', 'The editor of Vampire Recorder: a sword fight with a white text in it, and a timeline with text, effects, clips and sound'],
+    ['rec-home', 'Record', 'Open Minecraft, and the big red button turns on. The keys also work while this window is closed.', 'The first page: a Record button, an Instant replay button with lengths from 15 seconds to 5 minutes, and the newest clips'],
     ['rec-clips', 'Clips', 'Every clip says why it was saved. Find kills, deaths, totems and marked moments with one click.', 'All clips in a grid with labels like Kill, Totem and Death'],
     ['rec-share', 'Share', 'Pick where it goes, press the button, and paste it.', 'The Share window with Discord, TikTok and Shorts, YouTube and Small file, and the button Make it and copy'],
     ['rec-instant', 'Instant replay', 'It always knows the last moments. Choose how long, and what is saved by itself.', 'Settings for Instant replay with switches for kills, deaths and totems'],
@@ -91,8 +91,8 @@
     ['rec-keys', 'Keys', 'Click a key, then press the one you want.', 'Settings for the keys: start and stop, save the last moments, mark this moment and more'],
   ];
   const ANIMATOR = [
-    ['ani-animate', 'Animate', 'Click a ready move, or grab a hand and drag it. The timeline below shows every key.', 'Zenith Animator: two players with swords in an arena, ready moves on the left and a timeline with shots, keys and effects below'],
-    ['ani-start', 'Start', 'New, or one of four ready scenes.', 'The first page of Zenith Animator with the ready scenes Sword fight, Boss attack, Clash and Talk scene'],
+    ['ani-animate', 'Animate', 'Click a ready move, or grab a hand and drag it. The timeline below shows every key.', 'Vampire Animator: two players with swords in an arena, ready moves on the left and a timeline with shots, keys and effects below'],
+    ['ani-start', 'Start', 'New, or one of four ready scenes.', 'The first page of Vampire Animator with the ready scenes Sword fight, Boss attack, Clash and Talk scene'],
     ['ani-build', 'Build', 'Blocks, people, mobs, items, effects and lights. Six ready worlds save you the digging.', 'Building: a grid of blocks on the left, two players in a cherry grove, and skin, items and armor on the right'],
     ['ani-camera', 'Camera', 'Nine ready shots. Or fly the camera with W A S D and use what you see.', 'The camera page: a close-up of a player with ready shots on the left and zoom, blur and focus on the right'],
     ['ani-look', 'Look', 'One click changes the whole mood. Then set sun, fog and glow yourself.', 'The look page: a boss in a world of fire, with looks like Golden hour, Night and Storm on the left'],
@@ -100,7 +100,7 @@
     ['ani-textures', 'Textures', 'All textures of a version, to look at, use or save as a picture.', 'A grid of Minecraft block textures with a list of versions from 1.7 to 1.21'],
     ['ani-export', 'Export', 'Pick the quality and the size, press Make video.', 'The export page: Fast, Great and Cinema quality, size, frames per second and the button Make video'],
   ];
-  const ofApp = n => `assets/shots/apps/${n}.webp`;
+  const ofApp = n => `assets/shots/apps/${n}.webp?v=2`;
   gallery($('#recorder .tabs'), $('#recScreen'), RECORDER, ofApp); gallery($('#animator .tabs'), $('#aniScreen'), ANIMATOR, ofApp);
   $$('[data-tile]').forEach((i, n) => { i.src = Z.tile(i.dataset.tile, n % 4); });
 
