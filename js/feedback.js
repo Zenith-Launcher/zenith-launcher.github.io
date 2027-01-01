@@ -6,7 +6,7 @@
   const KINDS = [
     ['error', 'An error', 'What happened?', 'I pressed Play and after ten seconds this message came up…'],
     ['error', 'Slow or flickering', 'What do you see, and where?', 'The FPS drop when a fight starts…'],
-    ['idea', 'An idea', 'What should Zenith do?', 'It would be good if…'],
+    ['idea', 'An idea', 'What should Vampire Client do?', 'It would be good if…'],
     ['idea', 'Just feedback', 'What do you think of it?', 'I like… I don\'t like…'],
   ];
   const what = $('#what'), oops = $('#oops'), next = $('#next'), thumbs = $('#thumbs'), drop = $('#drop');
@@ -63,14 +63,14 @@
     const w = Math.min(1920, Math.max(...pics.map(p => p.map.width))), gap = 16;
     const size = pics.map(p => { const k = Math.min(1, w / p.map.width); return [Math.round(p.map.width * k), Math.round(p.map.height * k)]; });
     const c = document.createElement('canvas'); c.width = w; c.height = size.reduce((h, s) => h + s[1], 0) + gap * (pics.length - 1);
-    const g = c.getContext('2d'); let y = 0; g.fillStyle = '#15151f'; g.fillRect(0, 0, c.width, c.height);
+    const g = c.getContext('2d'); let y = 0; g.fillStyle = '#2b2e31'; g.fillRect(0, 0, c.width, c.height);
     pics.forEach((p, i) => { g.drawImage(p.map, 0, y, size[i][0], size[i][1]); y += size[i][1] + gap; });
     return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('no picture')), 'image/png'));
   }
 
   function address() {
     const text = what.value.trim(), first = text.split('\n')[0], title = `[${KINDS[kind][1]}] ${first.length > 70 ? first.slice(0, 69) + '…' : first}`;
-    const body = [text, '', '---', `Minecraft: ${$('#mc').value.trim() || 'not given'}`, `Zenith: ${$('#ver').value.trim() || 'not given'}`, '',
+    const body = [text, '', '---', `Minecraft: ${$('#mc').value.trim() || 'not given'}`, `Vampire Client: ${$('#ver').value.trim() || 'not given'}`, '',
       ...(pics.length ? ['Photos (click below this line and press Ctrl+V):', '', ''] : [])].join('\n');
     return `https://github.com/${REPO}/issues/new?${new URLSearchParams({ template: KINDS[kind][0] + '.md', title, body })}`;
   }

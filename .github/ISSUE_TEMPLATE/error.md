@@ -1,11 +1,11 @@
 ---
 name: An error
-about: Something in Zenith or in the game doesn't work
+about: Something in Vampire Client or in the game doesn't work
 labels: error
 ---
 What happened?
 
 Minecraft version and loader:
-Zenith version:
+Vampire Client version:
 
 Photos and the crash report (drag them here):

@@ -1,4 +1,6 @@
-# Zenith Launcher
+# Vampire Client
+
+Known as Zenith until the end of 2026.
 
 A Minecraft launcher for Windows. Mods, modpacks, shaders, instances and a 3D skin studio in one small app.
 

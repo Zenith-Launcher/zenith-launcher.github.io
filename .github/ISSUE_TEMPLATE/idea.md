@@ -1,6 +1,6 @@
 ---
 name: An idea or feedback
-about: Something Zenith should do, or what you think of it
+about: Something Vampire Client should do, or what you think of it
 labels: idea
 ---
-What should Zenith do?
+What should Vampire Client do?

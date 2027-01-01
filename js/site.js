@@ -1,27 +1,17 @@
-/* Zenith website: buttons, screens, skin painter, depth readout. */
+/* Vampire Client website: download buttons, the counter, pictures with tabs, the skin painter and the moving night. */
 (function () {
   'use strict';
-
-  /* Both files live in the download folder. To update, replace them and keep the same names. */
-  const DOWNLOAD_URL = 'download/Zenith-Setup.exe';
-
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], Z = window.ZWorld;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const say = t => { $('#live').textContent = t; };
 
   /* ---------- download ---------- */
-  $$('[data-dl], [data-app]').forEach(a => {
-    const main = 'dl' in a.dataset; if (main) a.href = DOWNLOAD_URL;   // the Recorder and the Animator have files of their own
-    a.addEventListener('click', () => {
-      const b = a.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + scrollY;
-      for (let i = 0; i < 5; i++) Z.puffPage(b.left + b.width * (i + .5) / 5, y + (i % 2 ? 0 : b.height), 12);
-      Z.power(); say('Download started'); if (main) hit('setup');
-      const l = a.querySelector('.lbl b'); if (!l || a.classList.contains('go')) return;
-      const s = a.querySelector('small'), was = [l.textContent, s.textContent];
-      a.style.width = b.width + 'px'; a.classList.add('go'); l.textContent = 'On its way'; s.textContent = 'Check your downloads';
-      setTimeout(() => { a.classList.remove('go'); a.style.width = ''; l.textContent = was[0]; s.textContent = was[1]; }, 4200);
-    });
-  });
-
+  $$('.dl').forEach(a => a.addEventListener('click', () => {
+    say('Download started'); if ('dl' in a.dataset) hit('setup');
+    const l = a.querySelector('b'), s = a.querySelector('small'); if (a.classList.contains('go')) return;
+    const was = [l.textContent, s.textContent]; a.style.minWidth = a.offsetWidth + 'px'; a.classList.add('go'); l.textContent = 'On its way'; s.textContent = 'Check your downloads';
+    setTimeout(() => { a.classList.remove('go'); a.style.minWidth = ''; l.textContent = was[0]; s.textContent = was[1]; }, 4200);
+  }));
+  $('.mini').addEventListener('click', () => hit('setup'));
   $$('.also a').forEach(a => a.addEventListener('click', () => hit('exe')));
 
   /* ---------- download counter ----------
@@ -42,45 +32,32 @@
     fetch(`https://github.com/${REPO}/releases/download/downloads/${file}.txt`, { mode: 'no-cors', cache: 'no-store', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => mark(false)); // no internet: the next press counts
     if (total !== null) { paintCount(++total); $$('[data-count]').forEach(p => { p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); }); }
   }
-  $$('[data-count] img').forEach(i => { i.src = Z.tile('stone:gold', 1); });
   fetch(`https://api.github.com/repos/${REPO}/releases/tags/downloads`).then(r => r.ok ? r.json() : Promise.reject()).then(j => j.assets.reduce((n, a) => n + a.download_count, 0)).catch(() => window.ZBackend().then(j => j.downloads)).then(n => {
-    total = n;
-    const t0 = performance.now(), end = total; // counts up once, in steps like everything else here
+    total = n; const t0 = performance.now(), end = total;
     (function step(now) { const t = Math.min(1, Math.max(0, (now - t0) / 900)); if (total !== end) return; paintCount(Math.round(end * (1 - (1 - t) ** 3))); if (t < 1) requestAnimationFrame(step); })(t0);
   }).catch(() => {});
 
-  /* ---------- launcher screens, with a block-by-block change ---------- */
-  const SCREENS = [
-    ['home', 'Home', 'Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.', 'Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances'],
-    ['isles', 'Sky isles', 'The second home scene: a windmill on a floating island, above a sea of clouds at sunset. Choose it in Settings, under Look.', 'Zenith home screen with floating islands, a windmill and a waterfall above sunset clouds'],
-    ['forge', 'Ember forge', 'The third one: a furnace beside lava falls, deep underground. Your own skin stands by the fire in every scene.', 'Zenith home screen in a dark cavern with lava falls, basalt pillars and a burning furnace'],
-    ['browse', 'Browse', 'Mods, packs and shaders from Modrinth and CurseForge, with everything you already have in the inventory beside them.', 'Browse screen: mods with Install buttons, and an inventory panel showing the icons of every installed mod'],
-    ['instance', 'Instances', 'Each instance keeps its own version, loader, mods, worlds and memory. Find a mod by typing, or switch it off without deleting it.', 'Instance screen: a search field above a list of installed mods with on and off switches'],
-    ['skins', 'Skins', 'Your saved skins, one campfire. Pick one, watch it move, then wear it on your account.', 'Skins screen: a library of five skins beside a large 3D character standing by a campfire'],
-    ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob, paint it in 3D, then switch the pack on in your instance.', 'Resource pack maker: a recoloured 3D creeper in the middle, a grid of mob textures on the left and painting tools below'],
-    ['editor', 'Skin editor', 'Paint straight onto the moving 3D model. Tools and colours sit in two hotbars.', 'Skin editor: a 3D character with a hotbar of painting tools and a hotbar of colours'],
+  /* ---------- tabs over one picture ---------- */
+  const LAUNCHER = [
+    ['home3', 'Red moon', 'The moon is the Play button. Arrows left and right go to your other instances.', 'Vampire Client home screen: a big red moon with a play sign behind dark mountains, and the instance Aurora Survival'],
+    ['home1', 'Big picture', 'The instance you play fills the window, and all the others wait below.', 'Home screen with mountains and a red moon over the whole window, a Play button and a row of instances at the bottom'],
+    ['home2', 'Side bar', 'Everything in reach on the left, with your worlds and instances beside it.', 'Home screen with a side bar, the last worlds and pictures of all instances'],
+    ['browse', 'Browse', 'Mods, packs, shaders and servers, from Modrinth and CurseForge. On the right is what you already have.', 'Browse page: mods in two columns and the icons of all installed mods on the right'],
+    ['instance', 'Instance', 'Every instance keeps its own version, loader, mods, worlds and memory. Switch a mod off without deleting it.', 'An instance with its list of 37 mods, switches and update buttons'],
+    ['skins', 'Skins', 'Your saved skins. Pick one, watch it move, then wear it.', 'Skins page: five saved skins and a large 3D player in front of a red moon'],
+    ['editor', 'Skin editor', 'Paint straight onto the 3D model, also while it moves.', 'Skin editor with painting tools and colours below a 3D player'],
+    ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob and paint it in 3D.', 'Resource pack maker with a blue creeper in the middle'],
   ];
-  /** Tabs over one picture. Each entry: file, tab, text below, description. The pictures load when somebody comes near. */
-  function gallery(tabs, fig, list, src) {
-    const shot = fig.querySelector('.frame img'), melt = fig.querySelector('canvas'), cap = fig.querySelector('figcaption p'), mg = melt.getContext('2d'), pics = {}; let cur = 0, run = 0;
-    tabs.innerHTML = list.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="${fig.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
-    shot.alt = list[0][3]; cap.textContent = list[0][2];
-    const load = s => { if (!pics[s[0]]) { pics[s[0]] = new Image(); pics[s[0]].src = src(s[0]); } return pics[s[0]]; };
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); list.forEach(load); } }, { rootMargin: '900px' }).observe(fig);
-    function show(n) {
-      if (n === cur) return; const old = load(list[cur]), s = list[n]; cur = n; const id = ++run;
-      [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
-      melt.width = 1280; melt.height = 800; if (old.complete) mg.drawImage(old, 0, 0, 1280, 800);
-      shot.src = load(s).src; shot.alt = s[3]; cap.textContent = s[2];
-      const cells = []; for (let y = 0; y < 13; y++) for (let x = 0; x < 20; x++) cells.push([x, y, x * 9 + Math.random() * 150]);
-      const t0 = performance.now(); (function step(now) { if (id !== run) return; const t = now - t0; for (let i = cells.length; i--;) if (cells[i][2] < t) { mg.clearRect(cells[i][0] * 64, cells[i][1] * 64, 64, 64); cells.splice(i, 1); } if (cells.length) requestAnimationFrame(step); })(t0);
-    }
-    tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
-    tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + list.length) % list.length); tabs.children[cur].focus(); });
-  }
-  gallery($('#inside .tabs'), $('#screen'), SCREENS, n => `assets/shots/${n}.webp?v=9`);
-
-  /* ---------- the Recorder and the Animator ---------- */
+  const GAME = [
+    ['g1', 'The menu', 'Press Right Shift. One click turns something on, a right click opens its settings, and if you just type, it searches.', 'The Right Shift menu in Minecraft: a smooth grey window with 68 modules as icons, white ones are on'],
+    ['g1b', 'Settings', 'Every module has its own page with a live picture of how it will look.', 'The settings of the armor display with a preview, size, colour and a key'],
+    ['g1c', 'Wardrobe', 'Thirty sets to wear, and all of them are free.', 'The wardrobe with a player who turns and a set to wear'],
+    ['g2', 'Window', 'The second look for the menu: cards in the middle, settings on the side.', 'The menu as a window with a side bar, cards and the settings of one module'],
+    ['g3', 'Sheet', 'The third one comes up from below, and you keep seeing the game.', 'The menu as a sheet at the bottom with the game above it'],
+    ['t2', 'Title screen', 'Minecraft opens under the red moon. Continue brings you back to your last server.', 'The title screen of Minecraft with a red moon, mountains and the buttons Singleplayer and Multiplayer'],
+    ['t1', 'Title, with a panel', 'Or with all buttons on the left. You choose in Settings, under Look.', 'The title screen with a grey panel on the left and the red moon on the right'],
+    ['mc', "Minecraft's menus", "Options, worlds and servers get the same smooth grey. It is a normal resource pack, and you can switch it off.", "Minecraft's own options screen with smooth grey buttons"],
+  ];
   const RECORDER = [
     ['rec-edit', 'Edit', 'Cut, slow down, add text and effects. Everything saves by itself.', 'The editor of Vampire Recorder: a sword fight with a white text in it, and a timeline with text, effects, clips and sound'],
     ['rec-home', 'Record', 'Open Minecraft, and the big red button turns on. The keys also work while this window is closed.', 'The first page: a Record button, an Instant replay button with lengths from 15 seconds to 5 minutes, and the newest clips'],
@@ -100,42 +77,32 @@
     ['ani-textures', 'Textures', 'All textures of a version, to look at, use or save as a picture.', 'A grid of Minecraft block textures with a list of versions from 1.7 to 1.21'],
     ['ani-export', 'Export', 'Pick the quality and the size, press Make video.', 'The export page: Fast, Great and Cinema quality, size, frames per second and the button Make video'],
   ];
-  const ofApp = n => `assets/shots/apps/${n}.webp?v=2`;
-  gallery($('#recorder .tabs'), $('#recScreen'), RECORDER, ofApp); gallery($('#animator .tabs'), $('#aniScreen'), ANIMATOR, ofApp);
-  $$('[data-tile]').forEach((i, n) => { i.src = Z.tile(i.dataset.tile, n % 4); });
-
-  /* ---------- 1.2 against 1.3 ---------- */
-  const PAIRS = [['home', 'home', 'Home'], ['browse', 'browse', 'Browse'], ['instance', 'instance', 'Instances'], ['skins', 'editor', 'Skin editor']];
-  const box = $('#compare'), range = $('#cmp'), ct = $('#cmpTabs'); let touched = false;
-  const slide = v => { range.value = v; const n = Math.round(v / 1.25) / 80; box.style.setProperty('--x', n * 100 + '%'); box.style.setProperty('--n', n); };
-  ct.innerHTML = PAIRS.map((p, i) => `<button type="button" aria-pressed="${!i}">${p[2]}</button>`).join('');
-  function pair(i) {
-    [...ct.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#was').src = `assets/shots/before/${PAIRS[i][0]}.webp`; $('#now').src = `assets/shots/${PAIRS[i][1]}.webp?v=9`;
-    $('#was').alt = `${PAIRS[i][2]} in version 1.2`; $('#now').alt = `${PAIRS[i][2]} in version 1.3`;
+  function gallery(tabs, fig, list, src) {
+    const shot = fig.querySelector('.frame img'), over = new Image(), cap = fig.querySelector('figcaption p'), pics = {}; let cur = 0;
+    over.className = 'over'; over.alt = ''; shot.after(over);
+    tabs.innerHTML = list.map((s, i) => `<button role="tab" id="tab-${s[0]}" aria-controls="${fig.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${s[1]}</button>`).join('');
+    shot.alt = list[0][3]; cap.textContent = list[0][2];
+    const load = s => { if (!pics[s[0]]) { pics[s[0]] = new Image(); pics[s[0]].src = src(s[0]); } return pics[s[0]]; };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); list.forEach(load); } }, { rootMargin: '900px' }).observe(fig);
+    async function show(n) {
+      if (n === cur) return; const s = list[n], i = load(s); cur = n;
+      [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === n); b.tabIndex = k === n ? 0 : -1; });
+      try { await i.decode(); } catch (e) { /* it shows when it is there */ } if (cur !== n) return;
+      over.src = shot.currentSrc || shot.src; over.classList.add('on'); shot.src = i.src; shot.alt = s[3]; cap.textContent = s[2];
+      requestAnimationFrame(() => requestAnimationFrame(() => over.classList.remove('on')));
+    }
+    tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
+    tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + list.length) % list.length); tabs.children[cur].focus(); });
   }
-  ct.addEventListener('click', e => { const i = [...ct.children].indexOf(e.target.closest('button')); if (i >= 0) pair(i); });
-  range.addEventListener('input', () => { touched = true; slide(+range.value); });
-  range.addEventListener('pointerdown', () => { touched = true; });
-  pair(0); slide(100);
-  new IntersectionObserver(([e], o) => { // the new look sweeps in the first time you get here
-    if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
-    (function step(now) { if (touched) return; const t = Math.min(1, Math.max(0, (now - t0 - 500) / 1100)); slide(100 - 50 * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(step); })(t0);
-  }, { threshold: .55 }).observe(box);
-  const NOTES = [
-    ['amethyst', 'Your pack is an inventory', 'Every mod you have, with its real icon, right beside Browse. A gold square means there is an update.'],
-    ['gold', 'Instances in a hotbar', 'Each one gets its own block. Press 1 to 9 to pick, then hit the big gold button.'],
-    ['ember', 'You, by the campfire', 'The player on the home screen wears your skin. The mountain, caves and railway move behind every page.'],
-    ['silver', 'Fixed along the way', 'Mods you added by hand now get their real name and icon, and new Minecraft versions are no longer labelled Old.'],
-  ];
-  $('#notes').innerHTML = NOTES.map(([k, h, p], i) => `<li><img src="${Z.tile('stone:' + k, i)}" alt=""><h3>${h}</h3><p>${p}</p></li>`).join('');
+  const own = n => `assets/night/${n}.webp?v=1`, ofApp = n => `assets/shots/apps/${n}.webp?v=2`;
+  gallery($('#inside .tabs'), $('#screen'), LAUNCHER, own); gallery($('#game .tabs'), $('#gameScreen'), GAME, own);
+  gallery($('#recorder .tabs'), $('#recScreen'), RECORDER, ofApp); gallery($('#animator .tabs'), $('#aniScreen'), ANIMATOR, ofApp);
 
   /* ---------- paint the skin ---------- */
-  const COLORS = [['#f2c07a', 'Gold'], ['#e58fb4', 'Rose'], ['#b98ae6', 'Violet'], ['#7fb4ff', 'Sky'], ['#6fe7d8', 'Mint'], ['#e2603e', 'Ember'], ['#ffffff', 'White'], ['#1b1926', 'Ink']];
+  const COLORS = [['#d92f42', 'Red'], ['#1b1c1e', 'Black'], ['#6b7178', 'Grey'], ['#f0f1f2', 'White'], ['#f2c07a', 'Gold'], ['#4f9e63', 'Green'], ['#4b82c9', 'Blue'], ['#8a62bd', 'Violet']];
   let color = COLORS[0][0];
   const sw = $('#swatches'); sw.innerHTML = COLORS.map(([c, n], i) => `<button type="button" role="radio" aria-checked="${!i}" aria-label="${n}" title="${n}" style="--c:${c}"></button>`).join('');
-  const choose = i => { color = COLORS[i][0]; [...sw.children].forEach((b, k) => b.setAttribute('aria-checked', k === i)); };
-  sw.addEventListener('click', e => { const i = [...sw.children].indexOf(e.target.closest('button')); if (i >= 0) choose(i); });
+  sw.addEventListener('click', e => { const i = [...sw.children].indexOf(e.target.closest('button')); if (i < 0) return; color = COLORS[i][0]; [...sw.children].forEach((b, k) => b.setAttribute('aria-checked', k === i)); });
   const tex = document.createElement('canvas'); tex.width = tex.height = 64; const tg = tex.getContext('2d'), orig = new Image(), cv = $('#skin');
   const model = window.createSkinPreview(cv, { onPaint(kind, x, y) { if (kind === 'up') return; tg.fillStyle = color; tg.fillRect(x, y, 1, 1); model.setSkinCanvas(tex); } });
   const wear = () => { tg.clearRect(0, 0, 64, 64); tg.drawImage(orig, 0, 0); model.setSkinCanvas(tex); model.renderOnce(); };
@@ -146,52 +113,15 @@
   model.setYaw(-.45);
   new IntersectionObserver(([e]) => e.isIntersecting ? model.start() : model.stop(), { rootMargin: '80px' }).observe(cv);
 
-  /* ---------- loaders, ore list, minecarts ---------- */
-  const icon = (map, pal) => Z.sprite(map, pal).toDataURL();
-  const LOADERS = [
-    ['Vanilla', ['....gggg....', '..ggGGggGg..', 'gGggggGgggGg', 'ggGGggggGggg', 'dggggGgggggD', 'ddgggggggGDD', 'dedggggGDDED', 'dddedgDDDDDD', 'deddddDEDDED', 'ddddedDDDDDD', '..ddddDDED..', '....ddDD....'], { g: '#8fc06a', G: '#a8d680', d: '#9a6c50', e: '#7d5440', D: '#6c4638', E: '#57372e' }],
-    ['Fabric', ['......kkk...', '.....kwwwk..', '....kwwwwwk.', '...kwwcwwwwk', '..kwwwwcwwk.', '.kwwwwwwwk..', 'kwwcwwwwk...', 'kwwwcwwk....', '.kwwwwk.....', '..ktwk......', '...kk.......', '............'], { k: '#5e503f', w: '#e6d8b8', c: '#c2ae86', t: '#b39c72' }],
-    ['Quilt', ['aaaakbbbbkcc', 'aAaakbBbbkcC', 'aaAakbbBbkcc', 'kkkkkkkkkkkk', 'ddddkeeeekaa', 'dDddkeEeekaA', 'ddDdkeeEekaa', 'kkkkkkkkkkkk', 'bbbbkccccked', 'bBbbkcCcckdD', 'bbBbkccCckdd', 'kkkkkkkkkkkk'], { k: '#221d33', a: '#b068d8', A: '#d9a0f5', b: '#5a9ee6', B: '#9acbff', c: '#e58fb4', C: '#ffc4dc', d: '#f2c07a', D: '#ffe2b0', e: '#68c8b0', E: '#a8f0dc' }],
-    ['Forge', ['............', 'hhhhhhhhhhhh', 'mmmmmmmmmmml', '.mmmmmmmmml.', '...mmmmml...', '....mmml....', '....mmml....', '...hmmmml...', '..hmmmmmml..', '.hhhhhhhhhh.', '.mmmmmmmmml.', '.llllllllll.'], { h: '#b7bfd4', m: '#7d86a2', l: '#4c5470' }],
-    ['NeoForge', ['..o......o..', '.oO.o..o.Oo.', '.oOoo..ooOo.', 'hhhhhhhhhhhh', 'mmmmmmmmmmml', '..mmmmmmml..', '....mmml....', '....mmml....', '...hmmmml...', '.hhhhhhhhhh.', '.mmmmmmmmml.', '.llllllllll.'], { o: '#f07a4c', O: '#ffd08a', h: '#e8d0b8', m: '#b0805e', l: '#6c4638' }],
-  ];
-  $('#hotbar').innerHTML = LOADERS.map(([n, m, p]) => `<li><img src="${icon(m, p)}" alt="">${n}</li>`).join('');
-  const FEATURES = [
-    ['stone:gold', 'Modpacks in one go', 'Open a .zenithpack, a .mrpack or a CurseForge pack and it becomes a new instance, files and settings included.'],
-    ['stone:amethyst', 'Drop it on the window', 'Drag in a .jar, a shader or a resource pack. Zenith works out what it is and where it goes.'],
-    ['stone:rose', 'A switch for Vulkan', 'Minecraft 1.21 and newer draws with Vulkan itself: with Zenvolt on Fabric, and with Minecraft\'s own from 26.2 on. If your PC can\'t run it, OpenGL comes back.'],
-    ['stone:silver', 'Updates when you say so', 'Update one mod, the ones you tick, or all of them at once. Mods you switched off stay off.'],
-    ['deep:ember', 'Ctrl K for everything', 'Jump to any page, instance or action without leaving the keyboard.'],
-    ['deep:amethyst', 'A second look at your mods', 'Before the game starts, Zenith looks for known Minecraft malware and asks you about mods it can\'t identify.'],
-  ];
-  $('#ores').innerHTML = FEATURES.map(([k, h, p], i) => `<li><img src="${Z.tile(k, i % 4)}" alt=""><h3>${h}</h3><p>${p}</p></li>`).join('');
-
-  const cart = c => icon(['...ccccccc.hhhhhh...', '..cCcccccc.hHhhhh...', '..cccccccccchhhhhh..', 'ssssssssssssssssssss', 'sllllllllllllllllllS', 'smmmmmmmmmmmmmmmmmmS', '.smmmmmmmmmmmmmmmmS.', '.smmddddddddddddmmS.', '.smmmmmmmmmmmmmmmmS.', '..sdddddddddddddSS..', '..SSSSSSSSSSSSSSSS..', '...www........www...', '..wwkww......wwkww..', '...www........www...'], { c: c[1], C: c[0], h: '#9a6c50', H: '#c79570', s: '#9aa2ba', l: '#d5dbea', m: '#7a829c', d: '#5a617a', S: '#4a5068', k: '#1b1926', w: '#aab2c8' });
-  const FROM = ['Modrinth App', 'Prism Launcher', 'MultiMC', 'CurseForge', 'Five Launcher', 'Feather', 'Any folder', '.minecraft'], tone = Object.values(Z.ORE);
-  const carts = hide => FROM.map((n, i) => `<div class="cart"${hide ? ' aria-hidden="true"' : ''}><b>${n}</b><img src="${cart(tone[[0, 1, 2, 3, 4, 0, 2, 1][i]])}" alt=""></div>`).join('');
-  $('#rail').innerHTML = `<div class="train">${carts()}${carts(true)}</div>`;
-  $('#rail').style.setProperty('--track', `url(${icon(['ssssssssssssssss', 'SSSSSSSSSSSSSSSS', '..wwww....wwww..', '..wWWw....wWWw..', '..WWWW....WWWW..'], { s: '#c3ccdf', S: '#6c7694', w: '#8a6048', W: '#5c3e34' })})`);
-
-  /* ---------- summit: shaders switch and cursor ---------- */
-  const opt = $('#shaders'), hero = $('#top');
-  opt.addEventListener('click', () => { const v = opt.getAttribute('aria-pressed') !== 'true', b = opt.getBoundingClientRect(); opt.setAttribute('aria-pressed', v); opt.querySelector('span').textContent = v ? 'On' : 'Off'; Z.setShaders(v, b.left + b.width / 2, b.top + scrollY + b.height / 2); });
-  hero.addEventListener('pointermove', e => Z.reveal(e.clientX, e.clientY + scrollY));
-
-  /* ---------- mining ---------- */
-  const solidUI = 'a,button,input,details,figure,.who,canvas,#hotbar,.ores li,.notes li,.nav,.rail', bag = {}, words = 'h1,h2,h3,p,small,b';
-  addEventListener('pointermove', e => { Z.mouse.x = e.clientX; Z.mouse.y = e.clientY; Z.mouse.free = e.pointerType === 'mouse' && !e.target.closest?.(solidUI + ',' + words); document.body.style.cursor = Z.mouse.free && Z.at(e.clientX, e.clientY + scrollY) ? 'pointer' : ''; }, { passive: true });
-  addEventListener('click', e => {
-    if (e.target.closest(solidUI + ',' + words) || String(getSelection())) return; const r = Z.mine(e.clientX, e.clientY + scrollY); if (!r || !r.ore) return;
-    bag[r.ore] = (bag[r.ore] || 0) + 1; $('#bag').innerHTML = Object.entries(bag).map(([k, n]) => `<span><img src="${Z.tile('stone:' + k, 0)}" alt="">${n}</span>`).join('');
-  });
-
-  /* ---------- depth readout, bar ---------- */
-  const PLACES = [['#top', 'Summit'], ['#sorry', 'Snowline'], ['#inside', 'Snowline'], ['#update', 'Treeline'], ['#skins', 'Basecamp'], ['#features', 'Caves'], ['#apps', 'Mineshaft'], ['#import', 'Old railway'], ['#questions', 'Deepslate'], ['#feedback', 'Signpost'], ['#download', 'Bedrock']], links = $$('.nav nav a'); let tick = 0;
-  function depth() {
-    tick = 0; const mid = scrollY + innerHeight / 2, end = document.documentElement.scrollHeight - innerHeight, ground = Z.marks().ground || 2000;
-    const y = mid < ground ? 320 - (320 - 64) * Math.min(1, scrollY / Math.max(1, ground - innerHeight / 2)) : 64 - 128 * (mid - ground) / Math.max(1, end + innerHeight / 2 - ground);
-    $('#hudY').textContent = Math.round(y); let here = PLACES[0]; for (const p of PLACES) if ($(p[0]).getBoundingClientRect().top < innerHeight / 2) here = p;
-    $('#hudB').textContent = here[1]; $('#nav').classList.toggle('solid', scrollY > 40); links.forEach(a => a.getAttribute('href') === here[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  /* ---------- the moon goes down while you leave, and comes up at the end ---------- */
+  const nav = $('#nav'), top = $('#top'), end = $('#download'), links = $$('.nav nav a'), places = links.map(a => $(a.getAttribute('href'))); let tick = 0;
+  function scroll() {
+    tick = 0; const y = scrollY, h = innerHeight;
+    if (y < h * 1.2) top.style.setProperty('--sink', y * .42 + 'px');
+    const e = end.getBoundingClientRect(); if (e.top < h) end.style.setProperty('--sink', Math.max(0, e.bottom - h) * .55 + 'px');
+    nav.classList.toggle('solid', y > h * .55);
+    let here = -1; places.forEach((p, i) => { if (p.getBoundingClientRect().top < h / 2) here = i; }); if (e.top < h / 2) here = -1;
+    links.forEach((a, i) => i === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
-  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(depth); }, { passive: true }); Z.ready.then(depth);
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(scroll); }, { passive: true }); addEventListener('resize', scroll); scroll();
 })();

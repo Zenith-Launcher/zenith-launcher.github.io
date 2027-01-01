@@ -3,190 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zenith Launcher</title>
-<meta name="claude:search" content="Website for Zenith, a Minecraft launcher for Windows. Visitors scroll down an animated pixel-art mountain from summit to bedrock, look at launcher screens, paint a 3D skin, mine blocks in the background and download the app. One section shows two more apps, Vampire Recorder and Vampire Animator.">
-<meta name="description" content="Zenith is a Minecraft launcher for Windows. Mods, modpacks, shaders, an in-game menu, 30 sets to wear, controllers, split screen, a performance mode, a resource pack maker and a 3D skin studio in one small app, drawn in pixel art. With two more apps: Vampire Recorder records and edits your game, Vampire Animator makes Minecraft animations.">
-<meta name="theme-color" content="#15151f">
+<title>Vampire Client - Minecraft launcher</title>
+<meta name="description" content="Vampire Client, known as Zenith before, is a free Minecraft launcher for Windows: mods, modpacks, shaders, a menu inside the game, 30 sets to wear, controllers, split screen, a performance mode, a pack maker and a 3D skin editor.">
+<meta name="theme-color" content="#2b2e31">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Zenith Launcher">
-<meta property="og:description" content="Minecraft, from the top. Mods, modpacks, an in-game menu, Vulkan and a 3D skin studio in one small app.">
+<meta property="og:title" content="Vampire Client">
+<meta property="og:description" content="A calm grey Minecraft launcher for Windows, with a menu inside the game, a performance mode and a skin editor. It was called Zenith before.">
 <meta property="og:url" content="https://zenith-launcher.github.io/">
-<meta property="og:image" content="https://zenith-launcher.github.io/assets/og.jpg">
+<meta property="og:image" content="https://zenith-launcher.github.io/assets/vampire-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png?v=5">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="icon" href="assets/vampire-icon-small.png?v=1">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#inside">Skip to the launcher</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top"><img src="assets/zenith-icon-small.png" alt="" width="48" height="48"><b>Zenith</b></a>
+  <a class="brand" href="#top"><img src="assets/vampire-icon-small.png" alt="" width="38" height="38"><b>Vampire Client</b></a>
   <nav aria-label="Page">
-    <a href="#inside">Inside</a>
-    <a href="#update">What's new</a>
+    <a href="#inside">Launcher</a>
+    <a href="#game">In the game</a>
+    <a href="#fast">Speed</a>
     <a href="#skins">Skins</a>
     <a href="#features">Features</a>
     <a href="#apps">Apps</a>
-    <a href="#import">Import</a>
     <a href="#questions">Questions</a>
     <a href="#feedback">Feedback</a>
   </nav>
-  <a class="mini" data-dl href="download/Zenith-Setup.exe" download>Download</a>
+  <a class="mini" href="download/Vampire-Setup.exe" download>Download</a>
 </header>
 
-<div id="page">
-  <div id="world" aria-hidden="true"><canvas id="view"></canvas><canvas id="hd"></canvas></div>
+<main>
+  <section class="night hero" id="top">
+    <img class="sky" src="assets/night/sky.webp" alt=""><img class="moon" src="assets/night/moon.webp" alt=""><img class="front" src="assets/night/front.webp" alt=""><i class="fog"></i><svg class="bats" viewBox="0 0 340 140" aria-hidden="true"><g transform="translate(60 70) scale(2.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(150 34) scale(1.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(215 92) scale(1.3)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g></svg><svg class="bats b" viewBox="0 0 340 140" aria-hidden="true"><g transform="translate(60 70) scale(2.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(150 34) scale(1.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(215 92) scale(1.3)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g></svg>
+    <h1>Vampire Client</h1>
+    <p class="lede">A Minecraft launcher for Windows. Find mods, keep every world in its own instance, paint your skin, then press Play.</p>
+    <div class="cta"><a class="dl" data-dl href="download/Vampire-Setup.exe" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M7.500 10.800 12 15.200l4.500-4.400M5 20h14"/></svg><span><b>Download now</b><small>Windows, 7.2 MB</small></span></a><a class="more" href="#inside">Look inside</a></div>
+    <p class="count" data-count><b>–</b><span>downloads</span></p>
+  </section>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="wrap">
-        <h1>Minecraft, from the top.</h1>
-        <p class="lede">Zenith is a Minecraft launcher for Windows. Find mods and modpacks, keep every world in its own instance, paint your skin, then press Play.</p>
-        <div class="cta">
-          <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
-            <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-            <span class="lbl"><b>Download now</b><small>Windows, 4.1 MB</small></span>
-            <span class="fill" aria-hidden="true"></span>
-          </a>
-          <a class="more" href="#update">See what's new</a>
-          <a class="more" href="#apps">Recorder and Animator</a>
-        </div>
-        <p class="count" data-count><img alt=""><b>–</b><span>downloads</span></p>
+  <section class="band first" id="sorry">
+    <div class="wrap letters">
+      <div class="same" id="update">
+        <div class="was"><img class="old" src="assets/zenith-icon-small.png" alt="The old Zenith icon" width="62" height="62"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.300v13.400L18.500 12z" fill="currentColor" stroke="none"/></svg><img src="assets/vampire-icon.png" alt="The new Vampire Client icon" width="62" height="62"></div>
+        <h2>Zenith is now Vampire Client</h2>
+        <p>New name, new icon, and every screen drawn again. If you have Zenith, press <b>Update</b> in it. Your worlds, instances, skins and settings stay.</p>
       </div>
-      <div class="opts">
-        <button class="opt" id="shaders" type="button" aria-pressed="false">Shaders: <span>Off</span></button>
+      <div>
+        <h2>Sorry. Friends, calls and the zphone are gone.</h2>
+        <p>They needed free servers that belong to other people. Those servers couldn't read your messages, but they could see your internet address and that you sent something. We don't want to take that risk with you and your friends, so we deleted all of it: the Friends page, chat, calls, the zphone, Zinsta and the Google sign-in.</p>
+        <p><b>If you still have an older Zenith, please update it.</b> The update also deletes your chats and their keys from your PC. Photos and videos you made with the zphone stay, in <code>%APPDATA%\Zenith\phone pictures</code>.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band sorry" id="sorry">
-      <div class="wrap">
-        <div class="letter">
-          <h2>Sorry. Friends, calls and the zphone are gone.</h2>
-          <p>Zenith has no Friends page any more, no chat, no calls, no zphone, no Zinsta and no Google sign-in. We deleted them.</p>
-          <p>They needed free servers that belong to other people. Those servers couldn't read your messages, but they could see your internet address and that you sent something. We don't want to take that risk with you and your friends.</p>
-          <p>We know some of you liked them, and we are sorry. <b>If you have an older Zenith, please press the gold Update button.</b> The update also deletes your chats and the keys of these parts from your PC. Photos and videos you made with the zphone stay on it, in <code>%APPDATA%\Zenith\phone pictures</code>.</p>
-        </div>
+  <section class="band" id="inside">
+    <div class="wrap">
+      <div class="head"><h2>Three looks. Pick yours.</h2><p>The moon, the big picture or the side bar: you choose in Settings, and every page follows.</p></div>
+      <div class="tabs" role="tablist" aria-label="Launcher screens"></div>
+      <figure id="screen" role="tabpanel" aria-live="polite">
+        <div class="frame"><img src="assets/night/home3.webp?v=1" width="1600" height="1000" alt=""></div>
+        <figcaption><p></p><small>The real launcher with sample instances</small></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="game">
+    <div class="wrap">
+      <div class="head"><h2>Right Shift, and it's there</h2><p>A menu inside Minecraft, from 1.7.10 to 26.4.1, with every loader.</p></div>
+      <div class="tabs" role="tablist" aria-label="Screens in the game"></div>
+      <figure id="gameScreen" role="tabpanel" aria-live="polite">
+        <div class="frame"><img src="assets/night/g1.webp?v=1" width="1600" height="900" loading="lazy" alt=""></div>
+        <figcaption><p></p></figcaption>
+      </figure>
+      <div class="three">
+        <div><h3>68 modules</h3><p>Keys, armor and potions with Minecraft's own pictures, cooldowns, a timer over TNT, reach and combo, zoom, motion blur, waypoints and more.</p></div>
+        <div><h3>Put them where you like</h3><p>Drag everything to its place on your screen. Keep one profile for PvP and one for building, or one for a server that comes on when you join.</p></div>
+        <div><h3>Light on your PC</h3><p>In a forest at 400 to 550 FPS the modules took less than one percent of each frame. The title screen is a smooth picture that hardly costs anything.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band inside" id="inside">
-      <div class="wrap">
-        <h2>Have a look around</h2>
-        <div class="tabs" role="tablist" aria-label="Launcher screens"></div>
-        <figure class="screen" id="screen" role="tabpanel" aria-live="polite">
-          <div class="frame"><img id="shot" src="assets/shots/home.webp?v=9" width="1280" height="800" alt="Zenith home screen: a pixel-art mountain at night, the instance name, a big gold Play button and a hotbar of instances"><canvas id="melt" aria-hidden="true"></canvas></div>
-          <figcaption><p id="cap">Pick an instance from the hotbar and press Play. If the right Java is missing, Zenith downloads it for you.</p><small>Launcher screens with sample instances.</small></figcaption>
-        </figure>
+  <section class="band" id="pets">
+    <div class="wrap">
+      <div class="side">
+        <div class="frame"><img src="assets/night/wheel.webp?v=1" width="1600" height="900" loading="lazy" alt="The pet wheel in Minecraft: a cat in the middle, grey signs around it and the other pets in a row below"></div>
+        <div><h2>Hold Y for your pets</h2><p>Scroll to the one you want and point at <b>Come with me</b>. Then it follows you, sits on your shoulder, plays, naps, or goes home again.</p><p class="fine">Only you see them, nothing can hurt them, and they never get in your way. They need Minecraft 1.17 or newer. Before that, one of the game's own animals stands in for some of them.</p></div>
       </div>
-    </section>
-
-    <section class="band update" id="update">
-      <div class="wrap">
-        <div class="head">
-          <h2>1.3 rebuilt every screen</h2>
-          <p>Drag the gold bar. Left is 1.2, right is 1.3.</p>
-        </div>
-        <div class="tabs" id="cmpTabs" role="group" aria-label="Screen to compare"></div>
-        <div class="frame compare" id="compare">
-          <img id="was" src="assets/shots/before/home.webp" width="1280" height="800" alt="">
-          <img id="now" src="assets/shots/home.webp?v=9" width="1280" height="800" alt="">
-          <b class="tag l">Before</b><b class="tag r">After</b>
-          <i class="bar" aria-hidden="true"></i>
-          <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Slide between version 1.2 and version 1.3">
-        </div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/title.webp?v=3" width="1280" height="720" loading="lazy" alt="The Zenith title screen in Minecraft, all pixel art: a golden autumn valley with a waterfall, a train on a long stone bridge, a log cabin, a portal and Sultan the cat at a campfire, and the menu in a dark panel at the left"></div><figcaption>The first thing you see in Minecraft 1.21.11. Everything in it moves.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M5 0h1v1h1v2h1v1h1v4H8v1H4V8H3V5h1V3h1zM6 5H5v2h2V6H6zM1 9h2v1h2v1h2v-1h2V9h2v1H9v1H8v1h3v-1h1v1H0v-1h1v1h3v-1H3v-1H1z"/></svg>A valley to start from</b><p>Minecraft starts in a golden valley, all of it pixel art. Point at a line of the menu and its place wakes up: the door of the house opens, the portal glows, blocks fly out of the chest. A card brings you back to the server you played on last. The options and the other menus are made of wood, with mountains or a wooden wall behind them. It works from 1.7.10 to 26.4.1, and Minecraft's own title is one click away.</p></div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/menu.webp?v=7" width="1280" height="720" loading="lazy" alt="The Zenith menu in Minecraft: the running game stands a step back in a frame, with the slanted keyboard in it, and with a list of modules at the right and a dock with Modules, Style, Profiles and Wardrobe below"></div><figcaption>The menu in Minecraft 1.21.11. Press Right Shift while you play.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 1h12v10H0zM1 3v7h10V3zM2 4h2v2H2zM5 4h2v2H5zM8 4h2v2H8zM2 7h2v2H2zM5 7h2v2H5zM8 7h2v2H8z"/></svg>The game steps back</b><p>Press Right Shift and your running game takes a step back, in 3D or flat. Everything on your screen is right there, so you drag it where you want it and see how it really looks. 68 modules: a whole slanted keyboard that lights up with your keys, your armor and potions with Minecraft's own pictures, cooldowns, a timer over TNT and creepers, reach and combo, zoom, motion blur, waypoints and more. Type to search, and keep one profile for PvP and one for building.</p></div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/leymona.webp?v=1" width="1280" height="720" loading="lazy" alt="A Minecraft player at the edge of a lake with Leymona, a small lemon-yellow parrot with a green leaf on his head, sitting on the shoulder"></div><figcaption>Leymona goes where you go.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h4v1h1v1h2v2h-1v1H9v4H8v1H7v2H6v-2H5v2H4v-2H3v1H1V9h1V5h1V1h1zM6 2v1h1V2z"/></svg>Leymona and the wardrobe</b><p>Your yellow parrot sits on your shoulder while you play, from Minecraft 1.17 on. From 1.12 to 1.16.5 one of the game's own parrots sits there for him. He is free for every player and dances on top of your menu. All capes, pets, frames and sets are free too: one click and you wear them. No coins, no real money. Only you see them, on your own PC.</p></div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/sets.webp?v=1" width="1280" height="720" loading="lazy" alt="Eight Minecraft players, each in another set: lemon, frog, wizard, pirate, shark, pumpkin, viking and dragon, with a hat, a sword, something in the hand, a small friend on the shoulder and a balloon"></div><figcaption>Eight of the thirty sets. The balloon really hangs on its string and swings behind you.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h2v1h2V0h2v1h2v1h1v3h-2v6H2V5H0V2h1V1h2z"/></svg>30 sets to wear</b><p>Hats, capes, backpacks, things for your free hand, shoulder friends, balloons, sword skins and kill effects. That is 240 pieces, all of them built by us. Wear a whole set or mix the pieces. All of them are free and work from Minecraft 1.7.10 to 26.4.1. Sword skins need 1.8 or newer. Only you see what you wear, because that needs no server.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1 0h10v4H1zM2 1v2h1V1zM1 5h10v4H1zM2 6v2h1V6zM5 9h2v1h4v1H1v-1h4z"/></svg>Servers</b><p>New: a page in the launcher with well-known servers and how many people play there right now. Press Play and Minecraft goes straight in. Add your own server by typing its address.</p></div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/cats.webp?v=1" width="1280" height="720" loading="lazy" alt="A Minecraft player on a meadow with Sultan, a black and white cat with green eyes, on one side and Flona, a fluffy cream-white kitten with grey ears and blue eyes, on the other"></div><figcaption>Sultan and Flona in Minecraft 1.21.11.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1 0h2v1h1v1h4V1h1V0h2v8h-1v2H9v1H3v-1H2V8H1zM3 4v2h2V4zM7 4v2h2V4zM5 7v1h2V7z"/></svg>Sultan and Flona</b><p>New: two cats that behave like cats. They run in when your world opens, crouch before a jump, wash, stretch, chase their tail, roll over and curl up when you are away for a minute. Pet them with Y and feed them with U. They hiss when something hurts you and cheer when you win. Sultan, black and white, is in the wardrobe. Flona, a fluffy kitten, is a module in the Right Shift menu. Only you see them. Both can follow you, stay, walk around, or ride on your shoulder or head. They can't be hurt and never get in your way. You need Minecraft 1.17 or newer; before that, one of the game's own cats stands in for Sultan.</p></div>
-        <figure class="duo"><div class="frame"><canvas id="comic" width="240" height="135" role="img" aria-label="Pixel-art animation: Sultan the cat creeps up on Leymona the parrot, swallows him whole, and Leymona gets out again"></canvas></div><figcaption>Sultan eats Leymona. Don't worry, he always gets out again. It plays in the launcher, on the title screen, in the menu and in the wardrobe.</figcaption></figure>
-        <figure class="duo"><div class="frame"><img src="assets/shots/graphics.webp?v=2" width="1280" height="720" loading="lazy" alt="The options screen of Minecraft made of wooden boards before pixel-art mountains, with one more button: Graphics, OpenGL"></div><figcaption>Minecraft's own options with the new wood, and one more button: Graphics.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h2v2h1V0h2v2h1V0h2v2h2v2h-2v1h2v2h-2v1h2v2h-2v2H8v-2H7v2H5v-2H4v2H2v-2H0V8h2V7H0V5h2V4H0V2h2zM4 4v4h4V4z"/></svg>Zenvolt</b><p>Our performance build for Minecraft 1.21 to 26.1.2 on Fabric and Quilt, and on NeoForge for 1.21.1 and 1.21.11, made to keep your FPS up with a full HUD and F3 open. One player's laptop without a graphics card of its own (Core i7-10510U, Intel UHD) got 160 to 200 FPS with it and Maximum. Yours can be faster or slower. It makes the game draw with Vulkan itself, not with OpenGL through a layer. It is built on the open-source mod VulkanMod and brings Lithium, Krypton, ScalableLux, ImmediatelyFast, FerriteCore and BadOptimizations with it. New: Zenvolt Extra, a part of its video settings with switches for every particle and moving texture, the sky, the fog, the weather and more. Switch between OpenGL and Zenvolt in the launcher or in Minecraft's own options. From 26.2 on, the same switch uses the Vulkan that Minecraft already has.</p></div>
-        <figure class="duo"><div class="frame"><img src="assets/shots/split.webp?v=1" width="1280" height="688" loading="lazy" alt="One screen with two Minecraft games side by side, two players in the same world"></div><figcaption>Split screen in Minecraft 1.21.11: one PC, one world, two players.</figcaption></figure>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 1h12v10H0zM1 2v8h4V2zM7 2v8h4V2z"/></svg>Split screen</b><p>New in 1.8: two to four players on one PC, for Minecraft 1.21 and newer. Say who plays with what, choose a world and press Start. Everyone gets their own part of the screen, and the world is closed to every other device.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1 2h3v1h4V2h3v1h1v6h-1v1H9V9H8V8H4v1H3v1H1V9H0V3h1zM2 4v1H1v1h1v1h1V6h1V5H3V4zM8 4v1h1V4zM10 5v1h1V5zM8 6v1h1V6z"/></svg>Controllers</b><p>New in 1.8: one switch, and Minecraft 1.21 or newer plays with an Xbox, PlayStation or Switch controller. Zenith adds the open-source mod Controlify for it, on Fabric, NeoForge and Quilt.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M9 0h2v1h1v2h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4V9H3V8H2V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 8h1v1h1v1h1v1H3v1H0V9h1z"/></svg>Pack maker</b><p>New in 1.7: make your own resource pack without any other program. Choose an item, block, mob or menu picture, paint it on its 3D model and press one button to play with it, or save it as a .zip for any launcher.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h10v9H1zM2 2v7h8V2zM3 7h1V6h1V5h1v1h1v1h2v1H3zM7 3h2v2H7z" fill-rule="evenodd"/></svg>Home scenes</b><p>New in 1.7: pick the world behind your Play button. Summit night has the northern lights, Sky isles a windmill above the clouds, and Ember forge lava falls deep underground. The caves behind the other pages change with it.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 0h3v1H9v2H8v2h3v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1V9h1V7H2V6h1V5h1V3h1V2h1V1h1z"/></svg>Performance mode</b><p>New in 1.7: three levels, for Minecraft 1.21 and newer. Smooth still looks good, Maximum goes for the most FPS, and Off puts everything back. On our test PC, held down to two processor cores, plain Minecraft 1.21.11 ran at 290 FPS and Maximum at 2,363, and the longest freeze went from 0.4 seconds to 0.013.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1H7v4H4V5H1V4h1V3h1V2h1V1h1zM0 10h11v2H0z"/></svg>Update</b><p>New in 1.4: Zenith updates itself. When a new version is out, this button appears in the launcher. Click it once and Zenith downloads the update and opens again.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0h10v1h1v10h-1v1H1v-1H0V1h1zM2 2v8h8V2H7v4H5V2z"/></svg>.zenithpack</b><p>New in 1.5: save a whole instance as one small file, with its mods, settings, active resource packs and worlds. Send it to a friend or keep it as a backup. Double-click it and Zenith builds the instance again. In our tests, an instance of 671 MB became 27 MB, and one full of big resource packs went from 827 MB to 134 MB.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h8v12H2zM3 2v1h6V2zM3 5v1h4V5zM3 8v1h5V8z"/></svg>Lighter while you play</b><p>When Minecraft is open, Zenith closes its window and waits beside the clock, so your memory goes to the game. If Minecraft crashes, a window tells you why in plain words and saves a report you can send to a friend.</p></div>
-        <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 1h12v8H7v1h2v1H3v-1h2V9H0zM1 2v6h10V2zM5 3h1v1h1v1h1v1H5z"/></svg>One click to play</b><p>New: put an instance on your desktop. A double-click on it starts that Minecraft right away.</p></div>
-        <ul class="notes" id="notes"></ul>
+      <div class="side turn">
+        <div class="frame"><img src="assets/shots/cats.webp?v=1" width="1280" height="720" loading="lazy" alt="A Minecraft player on a meadow with Sultan, a black and white cat, on one side and Flona, a fluffy cream-white kitten, on the other"></div>
+        <div><h2>Sultan, Flona and Leymona</h2><p>Two cats and a yellow parrot. The cats run in when your world opens, wash, stretch and chase their tail. They hiss when something hurts you and cheer when you win. Leymona dances.</p><p class="fine">All pets are free for everybody.</p></div>
       </div>
-    </section>
-
-    <section class="band skins" id="skins">
-      <div class="wrap">
-        <div class="say">
-          <h2>Paint this skin. Right here.</h2>
-          <p>This is the launcher's own 3D skin preview, running on the page. Pick a colour and click the model. Drag the space around it to turn it.</p>
-          <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint colour"></div>
-          <div class="moves" id="moves" role="group" aria-label="Animation"></div>
-          <p class="fine">In the app you also get fill, eyedropper, undo, a 2D panel and a library, and you can apply the skin to your account.</p>
-        </div>
-        <div class="stand"><canvas id="skin" aria-label="3D skin model you can paint"></canvas></div>
-        <i id="camp" aria-hidden="true"></i>
+      <div class="side">
+        <div class="frame"><img src="assets/night/sets.webp?v=1" width="1280" height="720" loading="lazy" alt="Eight Minecraft players, each in another set: lemon, frog, wizard, pirate, shark, pumpkin, viking and dragon"></div>
+        <div><h2>30 sets, and no shop</h2><p>Hats, capes, backpacks, balloons on a string, sword skins and kill effects: 240 pieces, all drawn by us. Wear a whole set or mix them.</p><p class="fine">No coins and no real money. Only you see what you wear, because that needs no server.</p></div>
       </div>
-      <i id="ground" aria-hidden="true"></i>
-    </section>
+    </div>
+  </section>
 
-    <section class="band dig" id="features">
-      <div class="wrap" data-cave>
-        <div class="head">
-          <h2>Dig a little deeper</h2>
-          <p>Psst: the rock on this page is real. Click a block to mine it.</p>
-        </div>
-        <div class="loaders">
-          <h3>Five loaders, already in your hotbar</h3>
-          <ul id="hotbar"></ul>
-        </div>
-        <ul class="ores" id="ores"></ul>
+  <section class="band fast" id="fast">
+    <div class="wrap">
+      <div>
+        <h2>One switch for more FPS</h2>
+        <p>It adds the right speed mods and settings for Minecraft 1.21 and newer. <b>Smooth</b> still looks good, <b>Maximum</b> goes for the most FPS, and <b>Off</b> puts everything back.</p>
+        <p><b>Zenvolt</b> goes further: our own version of the open-source mod VulkanMod, which makes the game draw with Vulkan. A player's laptop without a graphics card of its own (Core i7-10510U, Intel UHD) got 160 to 200 FPS with it and Maximum.</p>
+        <p>While you play, the launcher closes its window and waits beside the clock, so your memory goes to the game.</p>
       </div>
-    </section>
+      <div class="bars">
+        <h3>Minecraft 1.21.11, frames per second</h3>
+        <dl>
+          <div><dt>Plain Minecraft</dt><dd>290</dd><i style="--v:.123"></i></div>
+          <div><dt>Smooth</dt><dd>1,715</dd><i style="--v:.726"></i></div>
+          <div class="best"><dt>Maximum</dt><dd>2,363</dd><i style="--v:1"></i></div>
+        </dl>
+        <p class="fine">Measured on our test PC: a Ryzen 7 3700X held down to two cores and an RTX 4060, flying over the same world. Yours can be faster or slower.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="band apps" id="apps">
-      <div class="wrap" data-cave>
-        <div class="head">
-          <h2>Record it. Animate it.</h2>
-          <p>Two more apps from us. Free, no account, and they work with any launcher.</p>
-        </div>
+  <section class="band skins" id="skins">
+    <div class="wrap">
+      <div class="say">
+        <h2>Paint this skin. Right here.</h2>
+        <p>This is the launcher's own 3D model. Pick a colour and click it. Drag beside it to turn it.</p>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint colour"></div>
+        <div class="moves" id="moves" role="group" aria-label="Animation"></div>
+        <p class="fine">In the app you also get fill, eyedropper, undo, a flat view and a library, and you can send the skin to your account.</p>
+      </div>
+      <div class="stand"><canvas id="skin" aria-label="3D skin model you can paint"></canvas></div>
+    </div>
+  </section>
 
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="head"><h2>And the rest</h2><p>Every Minecraft version, with the loader you want.</p></div>
+      <ul class="loaders"><li>Vanilla</li><li>Fabric</li><li>Quilt</li><li>Forge</li><li>NeoForge</li></ul>
+      <ul class="does">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.500 4.500v9L12 21l-8.500-4.500v-9zM3.500 7.500 12 12l8.500-4.500M12 12v9M8 5.200l8.500 4.500"/></svg><h4>Share a whole instance</h4><p><b>Save this pack</b> makes one small <code>.vampirepack</code> file with mods, settings and worlds. Your friend opens it with a double-click. One instance of 671 MB became 27 MB.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 9 5-9 5-9-5zM3.500 13 12 17.700l8.500-4.700"/></svg><h4>Modpacks in one go</h4><p>Open a .mrpack or a CurseForge pack and it becomes a new instance, files and settings included. Old .zenithpack files open too.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M7.500 10.800 12 15.200l4.500-4.400M5 14v4a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-4"/></svg><h4>Drop it on the window</h4><p>Drag in a mod, a shader or a resource pack. The launcher works out what it is and where it goes.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5.500 5 5.500 13 0 18-5.500-5-5.500-13 0-18z"/></svg><h4>Servers</h4><p>Well-known servers, and how many people play there right now. Press Play and Minecraft goes straight in. You can add your own.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.300v13.400L18.500 12z" fill="currentColor" stroke="none"/></svg><h4>Back into your world</h4><p>Home shows the worlds you played last. One click opens that world, in Minecraft 1.20 and newer.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 7h9a5 5 0 0 1 4.800 4l.6 3.800a2.700 2.700 0 0 1-4.700 2.200L15.500 15h-7l-1.700 2a2.700 2.700 0 0 1-4.700-2.200L2.700 11a5 5 0 0 1 4.800-4zM8 9.500v3M6.500 11h3M15 11h.01M17.500 11h.01"/></svg><h4>Controllers</h4><p>Xbox, PlayStation or Switch, for Minecraft 1.21 and newer. One switch adds the open-source mod Controlify.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.500-5.600M17.500 2.500v4.300h-4.300"/></svg><h4>Updates when you say so</h4><p>A red button appears when there is a new version. Click it once. Your mods only change when you choose them.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.800 19.500h18.400zM12 10v4.500M12 17h.01"/></svg><h4>Crashes in plain words</h4><p>If Minecraft crashes, a window says why and which mod it was. It can save a report for a friend.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7.500 2.800V12c0 4.500-3.200 7.500-7.500 9-4.300-1.500-7.500-4.500-7.500-9V5.800z"/></svg><h4>A second look at your mods</h4><p>Before the game starts, it looks for known Minecraft malware and asks about mods it can't identify.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg><h4>Ctrl K for everything</h4><p>Jump to any page, instance or action without leaving the keyboard.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500M6 10v9.500h12V10M10 19.500V14h4v5.500"/></svg><h4>One click to play</h4><p>Put an instance on your desktop. A double-click starts that Minecraft right away.</p></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500V5h14v1.500M12 5v14M9 19h6"/></svg><h4>English and Arabic</h4><p>The launcher and the menu in the game speak both. Arabic runs from right to left, as it should.</p></li>
+      </ul>
+      <div class="side split">
+        <div class="frame"><img src="assets/shots/split.webp?v=1" width="1280" height="688" loading="lazy" alt="One screen with two Minecraft games side by side, two players in the same world"></div>
+        <div><h2>One PC, two players</h2><p>Split screen for two to four people, for Minecraft 1.21 and newer. Say who plays with what, choose a world and press Start. The world is closed to every other device.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band apps" id="apps">
+    <div class="wrap">
+      <div class="head"><h2>Record it. Animate it.</h2><p>Two more apps from us. Free, no account, and they work with any launcher.</p></div>
         <article class="app" id="recorder">
           <div class="who"><img src="assets/vampire-recorder.png" width="96" height="96" alt=""><div><h3>Vampire Recorder</h3><p>Records Minecraft, saves the moment that just happened, and has the editor to make a video of it.</p></div></div>
           <div class="cta">
-            <a class="dl" data-app href="download/Vampire-Recorder.exe" download>
-              <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Get the Recorder</b><small>Windows, 24.3 MB</small></span>
-              <span class="fill" aria-hidden="true"></span>
-            </a>
+            <a class="dl" data-app href="download/Vampire-Recorder.exe" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M7.500 10.800 12 15.200l4.500-4.400M5 20h14"/></svg><span><b>Get the Recorder</b><small>Windows, 24.3 MB</small></span></a>
             <a class="more" href="#mods">Get its mod</a>
             <a class="more" href="#recorder-more">Keys and more</a>
           </div>
           <div class="tabs" role="tablist" aria-label="Recorder screens"></div>
           <figure class="screen" id="recScreen" role="tabpanel" aria-live="polite">
-            <div class="frame"><img src="assets/shots/apps/rec-edit.webp?v=2" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
+            <div class="frame"><img src="assets/shots/apps/rec-edit.webp?v=2" width="1280" height="800" loading="lazy" alt=""></div>
             <figcaption><p></p><small>The real app. The clips in it are scenes made with Vampire Animator.</small></figcaption>
           </figure>
           <ul class="ores">
-            <li><img data-tile="stone:ember" alt=""><h4>Save what just happened</h4><p>Press F8 and the last 30 seconds are a clip, also when you were not recording. Choose from 10 seconds to 10 minutes.</p></li>
-            <li><img data-tile="stone:gold" alt=""><h4>Clips by themselves</h4><p>With the mod in Minecraft it saves a clip when you get a kill, die or pop a totem. Every one of the three has its own switch.</p></li>
-            <li><img data-tile="stone:silver" alt=""><h4>Only what belongs in it</h4><p>The Minecraft window, the sound of Minecraft and Discord, and your mic. Not your browser and not your music.</p></li>
-            <li><img data-tile="stone:amethyst" alt=""><h4>A clean voice</h4><p>Takes keyboard, mouse, fan and room out of your mic, on your own PC. The untouched recording is kept, so you can change it later.</p></li>
-            <li><img data-tile="deep:gold" alt=""><h4>A real editor</h4><p>Cuts, speed curves, freeze, backwards, keyframes, text, music on the beat, 19 effects, 11 ways from clip to clip and 14 looks.</p></li>
-            <li><img data-tile="deep:ember" alt=""><h4>Ready for Discord</h4><p>One button makes a file under 10 MB and copies it. There is also a tall one for TikTok and Shorts, and 1080p at 60 for YouTube.</p></li>
-            <li><img data-tile="deep:amethyst" alt=""><h4>Any key you like</h4><p>A letter, a mouse button or a few keys together. Letters and numbers do nothing while you type in the chat.</p></li>
-            <li><img data-tile="deep:gold" alt=""><h4>Your folder</h4><p>Save your videos anywhere, also on another disk. Old clips can go to the Recycle Bin by themselves, if you switch that on.</p></li>
-            <li><img data-tile="deep:ember" alt=""><h4>From 144p to 1440p</h4><p>10 to 60 pictures a second. Auto picks what your PC can do. The window can close itself while you record, to leave the memory to your game.</p></li>
+            <li><h4>Save what just happened</h4><p>Press F8 and the last 30 seconds are a clip, also when you were not recording. Choose from 10 seconds to 10 minutes.</p></li>
+            <li><h4>Clips by themselves</h4><p>With the mod in Minecraft it saves a clip when you get a kill, die or pop a totem. Every one of the three has its own switch.</p></li>
+            <li><h4>Only what belongs in it</h4><p>The Minecraft window, the sound of Minecraft and Discord, and your mic. Not your browser and not your music.</p></li>
+            <li><h4>A clean voice</h4><p>Takes keyboard, mouse, fan and room out of your mic, on your own PC. The untouched recording is kept, so you can change it later.</p></li>
+            <li><h4>A real editor</h4><p>Cuts, speed curves, freeze, backwards, keyframes, text, music on the beat, 19 effects, 11 ways from clip to clip and 14 looks.</p></li>
+            <li><h4>Ready for Discord</h4><p>One button makes a file under 10 MB and copies it. There is also a tall one for TikTok and Shorts, and 1080p at 60 for YouTube.</p></li>
+            <li><h4>Any key you like</h4><p>A letter, a mouse button or a few keys together. Letters and numbers do nothing while you type in the chat.</p></li>
+            <li><h4>Your folder</h4><p>Save your videos anywhere, also on another disk. Old clips can go to the Recycle Bin by themselves, if you switch that on.</p></li>
+            <li><h4>From 144p to 1440p</h4><p>10 to 60 pictures a second. Auto picks what your PC can do. The window can close itself while you record, to leave the memory to your game.</p></li>
           </ul>
           <figure class="duo"><div class="frame"><img src="assets/shots/apps/replay.webp?v=2" width="1280" height="720" loading="lazy" alt="A replay inside Minecraft 1.21.11: a player on a hill seen by a free camera, with a time bar below that shows two camera points and marks for a totem, two kills and a death"></div><figcaption>The replay camera, inside Minecraft 1.21.11.</figcaption></figure>
-          <div class="selfup"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M0 3h8v2h1V4h1V3h2v7h-2V9H9V8H8v2H0zM2 5v2h2V5z"/></svg>Fly through your last game</b><p>Only for Minecraft 1.21.11, with the mod. Every game is kept while you play. Open it again afterwards, fly around with a free camera and press K wherever you want one: the camera flies from point to point. With slow motion, stopped time, weather, blur, a player's own eyes and a circle around somebody. Hands and the hotbar are not shown in a replay.</p></div>
+          <div class="selfup"><b>Fly through your last game</b><p>Only for Minecraft 1.21.11, with the mod. Every game is kept while you play. Open it again afterwards, fly around with a free camera and press K wherever you want one: the camera flies from point to point. With slow motion, stopped time, weather, blur, a player's own eyes and a circle around somebody. Hands and the hotbar are not shown in a replay.</p></div>
           <div class="qa" id="recorder-more">
             <details open><summary>Start in two minutes</summary><div class="body"><ol class="how"><li>Put the file in a folder of its own and open it. Your clips are saved next to it.</li><li>Open Minecraft and press <kbd>F9</kbd> to record, <kbd>F9</kbd> again to stop. Or press <kbd>F8</kbd> right after something cool.</li><li>Click the clip, press <b>Edit</b>, then <b>Share</b> and <b>Make it and copy</b>. Press <kbd>Ctrl</kbd> <kbd>V</kbd> in Discord.</li></ol><p>Close the window and it keeps waiting next to the clock. Quit it there with a right click. It needs Windows 10 or 11.</p></div></details>
             <details><summary>The mod, for 19 Minecraft versions</summary><div class="body"><p>You can record without it. It adds the clips by themselves, buttons in the game and, on 1.21.11, the replay camera. Install Fabric Loader, put the file of your version into your mods folder, and start Vampire Recorder once. Fabric API is not needed, and servers need nothing.</p><p><a href="#mods">Get the mod for your version</a></p></div></details>
@@ -201,28 +202,24 @@
         <article class="app" id="animator">
           <div class="who"><img src="assets/vampire-animator.png" width="96" height="96" alt=""><div><h3>Vampire Animator</h3><p>Makes Minecraft animations, and you don't need to know Blender. Place blocks, click a move, pick a camera, press Make video.</p></div></div>
           <div class="cta">
-            <a class="dl" data-app href="download/Vampire-Animator.exe" download>
-              <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Get the Animator</b><small>Windows, 11.3 MB</small></span>
-              <span class="fill" aria-hidden="true"></span>
-            </a>
+            <a class="dl" data-app href="download/Vampire-Animator.exe" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M7.500 10.800 12 15.200l4.500-4.400M5 20h14"/></svg><span><b>Get the Animator</b><small>Windows, 11.3 MB</small></span></a>
             <a class="more" href="#film">See a video from it</a>
           </div>
           <div class="tabs" role="tablist" aria-label="Animator screens"></div>
           <figure class="screen" id="aniScreen" role="tabpanel" aria-live="polite">
-            <div class="frame"><img src="assets/shots/apps/ani-animate.webp?v=2" width="1280" height="800" loading="lazy" alt=""><canvas aria-hidden="true"></canvas></div>
+            <div class="frame"><img src="assets/shots/apps/ani-animate.webp?v=2" width="1280" height="800" loading="lazy" alt=""></div>
             <figcaption><p></p><small>The real app with its ready scenes.</small></figcaption>
           </figure>
           <ul class="ores">
-            <li><img data-tile="stone:gold" alt=""><h4>Four scenes to start from</h4><p>A sword fight, a boss attack, a clash and a talk. Open one, change what you like, and you have your first video.</p></li>
-            <li><img data-tile="stone:rose" alt=""><h4>Real Minecraft textures</h4><p>Every version from 1.7.2 to 1.21.11, or your own resource pack. The app gets them from Mojang when you need them.</p></li>
-            <li><img data-tile="stone:ember" alt=""><h4>Moves with one click</h4><p>Walk, run, jump, dance, sword hit, kick, fall and more. Or drag a hand, foot or head: the key saves itself.</p></li>
-            <li><img data-tile="stone:amethyst" alt=""><h4>Mobs, skins and faces</h4><p>Put in mobs, pick a skin file or type a player name. Faces blink, talk, shout and get angry.</p></li>
-            <li><img data-tile="deep:gold" alt=""><h4>Ready shots</h4><p>Wide, close-up, orbit, push in, follow, low hero, shoulder, top down and fly by, with 12 ways to go from shot to shot.</p></li>
-            <li><img data-tile="deep:ember" alt=""><h4>Looks and light</h4><p>Golden hour, night, storm, snow, fire world and more, with your own sun, fog, glow and weather.</p></li>
-            <li><img data-tile="deep:amethyst" alt=""><h4>Magic and 3D words</h4><p>Turn people to stone, crack them, break them apart, or put words into the world and tap them to the beat of a song.</p></li>
-            <li><img data-tile="deep:gold" alt=""><h4>Let an AI help</h4><p>If you use Claude Code, it can build the scene, look at it and make the video. You say what you want.</p></li>
-            <li><img data-tile="deep:ember" alt=""><h4>Up to 4K</h4><p>24, 30 or 60 pictures a second, wide or tall, and a second file under 10 MB for Discord.</p></li>
+            <li><h4>Four scenes to start from</h4><p>A sword fight, a boss attack, a clash and a talk. Open one, change what you like, and you have your first video.</p></li>
+            <li><h4>Real Minecraft textures</h4><p>Every version from 1.7.2 to 1.21.11, or your own resource pack. The app gets them from Mojang when you need them.</p></li>
+            <li><h4>Moves with one click</h4><p>Walk, run, jump, dance, sword hit, kick, fall and more. Or drag a hand, foot or head: the key saves itself.</p></li>
+            <li><h4>Mobs, skins and faces</h4><p>Put in mobs, pick a skin file or type a player name. Faces blink, talk, shout and get angry.</p></li>
+            <li><h4>Ready shots</h4><p>Wide, close-up, orbit, push in, follow, low hero, shoulder, top down and fly by, with 12 ways to go from shot to shot.</p></li>
+            <li><h4>Looks and light</h4><p>Golden hour, night, storm, snow, fire world and more, with your own sun, fog, glow and weather.</p></li>
+            <li><h4>Magic and 3D words</h4><p>Turn people to stone, crack them, break them apart, or put words into the world and tap them to the beat of a song.</p></li>
+            <li><h4>Let an AI help</h4><p>If you use Claude Code, it can build the scene, look at it and make the video. You say what you want.</p></li>
+            <li><h4>Up to 4K</h4><p>24, 30 or 60 pictures a second, wide or tall, and a second file under 10 MB for Discord.</p></li>
           </ul>
           <figure class="duo" id="film"><div class="frame"><video src="assets/sword-fight.mp4" poster="assets/shots/apps/film.webp" width="1280" height="720" controls playsinline preload="none" aria-label="A ten second Minecraft animation: two players fight with swords in an arena at sunset"></video></div><figcaption>The ready scene "Sword fight", made with Make video. It has sound.</figcaption></figure>
           <div class="qa">
@@ -242,7 +239,7 @@
               <h5>Minecraft 1.21</h5><ul class="vers"><li><a href="download/mods/vampire-recorder-mod-1.21.11-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.11">1.21.11</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.10-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.10">1.21.10</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.9-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.9">1.21.9</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.8-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.8">1.21.8</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.7-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.7">1.21.7</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.6-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.6">1.21.6</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.5-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.5">1.21.5</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.4-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.4">1.21.4</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.3-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.3">1.21.3</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.2-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.2">1.21.2</a></li><li><a href="download/mods/vampire-recorder-mod-1.21.1-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21.1">1.21.1</a></li><li><a href="download/mods/vampire-recorder-mod-1.21-4.0.1.jar" download aria-label="Recorder mod for Minecraft 1.21">1.21</a></li></ul>
               <p class="fine">Needs <a href="https://fabricmc.net/use/installer/">Fabric Loader</a>. Fabric API is not needed.</p></section>
           </div>
-          <ol class="how"><li>Download the file for your exact Minecraft version. Take the old one, <code>zenith-recorder-mod</code>, out first.</li><li>In Zenith Launcher, open a Fabric instance and drop the file on the window. In any other launcher, put it into the <code>mods</code> folder.</li><li>Open Vampire Recorder once, so that its mod finds it. Then start Minecraft.</li></ol>
+          <ol class="how"><li>Download the file for your exact Minecraft version. Take the old one, <code>zenith-recorder-mod</code>, out first.</li><li>In Vampire Client, open a Fabric instance and drop the file on the window. In any other launcher, put it into the <code>mods</code> folder.</li><li>Open Vampire Recorder once, so that its mod finds it. Then start Minecraft.</li></ol>
         </article>
 
         <div class="qa both">
@@ -250,69 +247,69 @@
             <details><summary>Windows warns me about them</summary><div class="body"><p>They carry no paid certificate, so Windows shows "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>. You can check that you have the real files. The SHA-256 of the Recorder is <code>c422f4369822746db5f158d46fb0d4c91301274d3489fb60ebc09db1ad4429a7</code> and of the Animator <code>6c62fed2dea17c9f1e92a106b81b045f1dda3e953571a2b264d27927f1a8e403</code></p></div></details>
             <details><summary>What leaves my PC?</summary><div class="body"><p>Not your clips, your voice or your animations. Nothing is uploaded, and there is no account and no tracking. The Recorder works without internet. The Animator asks Mojang for the textures, and for a skin when you type a player name. More on the <a href="privacy.html#apps">privacy page</a>. Your friends on Discord can be heard in your clips, so tell them when you record.</p></div></details>
         </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band haul" id="import">
-      <div class="wrap" data-cave>
-        <h2>Bring your old worlds along</h2>
-        <p>Zenith finds profiles from other launchers on your PC and copies the one you pick: mods, worlds, packs, configs and servers. Is yours not in the list? New: choose its folder yourself. The original is never touched.</p>
-        <div class="rail" id="rail" aria-label="Launchers Zenith can import from"></div>
-      </div>
-    </section>
+  <section class="band haul" id="import">
+    <div class="wrap">
+      <h2>Bring your old worlds along</h2>
+      <p>Vampire Client finds the profiles of other launchers on your PC and copies the one you pick: mods, worlds, packs, settings and servers. The original is never touched.</p>
+      <ul class="froms"><li>Modrinth App</li><li>Prism Launcher</li><li>MultiMC</li><li>CurseForge</li><li>Five Launcher</li><li>Feather</li><li>.minecraft</li><li>Any folder</li></ul>
+    </div>
+  </section>
 
-    <section class="band ask" id="questions">
-      <div class="wrap" data-cave>
-        <h2>Before you download</h2>
-        <i id="camp2" aria-hidden="true"></i>
-        <div class="qa">
-          <details open><summary>Windows says "Windows protected your PC"</summary><p>That does not mean it found a virus. Windows shows this for every program it has rarely seen and that carries no paid certificate. Click <b>More info</b>, then <b>Run anyway</b>. The more people download the same file, the sooner the message goes away, so from 1.8 on our setup file never changes. It fetches the newest Zenith itself. You can check that you have the real file: its SHA-256 is <code id="sum">3b7dc72f964f23d2b521cba6a4b6aa234f331c14ac1e1fc6ee69ea449e1a5d20</code></p></details>
-          <details><summary>Will performance mode make my PC faster?</summary><p>Usually, and most of all on a slow one. We measured Minecraft 1.21.11 on a Ryzen 7 3700X held down to two cores with an RTX 4060, flying over the same world: plain Minecraft 290 FPS, <b>Smooth</b> 1,715, <b>Maximum</b> 2,363. At 1080p the graphics card had about 8 times less to do for each picture. On a laptop with integrated graphics (Core i7-10510U, Intel UHD, 8 GB of memory) a player got 160 to 200 FPS with <b>Maximum</b> and Zenvolt. If Zenith finds integrated graphics, Maximum also lowers the view distance. If Zenvolt is slower on your PC, set <b>Graphics API</b> back to <b>OpenGL</b>.</p></details>
-          <details><summary>Does the in-game menu slow Minecraft down?</summary><p>Hardly. We measured it on our test PC (Ryzen 7 3700X, RTX 4060) in a forest in Minecraft 1.21.11, at 400 to 550 FPS. With the modules that are on at the start it took about 0.013 milliseconds of each frame, which is less than one percent. With eleven more, motion blur among them, it took about 0.022. The menu shows this number for your own PC in its corner. You can switch it off in Settings, under <b>Game</b>.</p></details>
-          <details><summary>Can I have Minecraft's old title and buttons back?</summary><p>Yes. Click the small picture below <b>Quit</b> on the title screen, or switch <b>Zenith title screen</b> off for good on the Style page of the menu. The wooden buttons are a normal resource pack called Zenith Look: take it out in Minecraft's Resource Packs and it stays out. Your own packs always win over it.</p></details>
-          <details><summary>How much memory does Minecraft get?</summary><p>2 GB. That is enough for Minecraft with the usual small mods and leaves the rest to Windows. Big modpacks and a far view distance need more, so Zenith gives them more by itself, but never more than half of what your PC has. You can set your own number for all instances in Settings, or for a single one on its own settings page. Your number always counts.</p></details>
-          <details><summary>What is Zenvolt, and can I use shaders with it?</summary><p>Zenvolt is our own version of the open-source mod VulkanMod, with six other performance mods inside. Their makers are named in the file, and their licences come with it. On our test PC, standing in a forest in Minecraft 1.21.11, plain Minecraft ran at 902 to 1,080 FPS and Zenvolt at 2,365 to 2,516. With a player's own list of 60 mods, a view distance of 32 and F3 open, the same PC went from 911–969 FPS with OpenGL and Sodium to 2,504–2,795 with Zenvolt 1.1. That PC has a Ryzen 7 3700X and an RTX 4060. How much you gain depends on your PC and the place you are in. Shader packs need OpenGL, so choose OpenGL for them. Sodium, Iris and a few others that need OpenGL rest while Zenvolt is on and come back by themselves with OpenGL. Essential stays on in Minecraft 1.21.6 to 1.21.11 and rests in the others. If Zenvolt can't start on your PC, Minecraft goes back to OpenGL. Zenvolt 1.3.1 was tried out with the most downloaded mods of each version, all at once: 124 to 197 of them on Fabric and more than 100 on NeoForge, among them Create, Xaero's maps and JourneyMap. Distant Horizons runs with it on 1.21.11 and rests on the others. For 1.21.5 and 26.1, Zenith uses VulkanMod's own unchanged file.</p></details>
-          <details><summary>My screen goes black for a moment, or the game stutters</summary><p>This is fixed for Zenvolt in full screen, and so is the short freeze when you take a screenshot. Zenith also changes windowed fullscreen, so the Windows key should no longer cause it. Press <b>Update</b> in the launcher first. If it still happens, tell us <a href="#feedback">below</a> what you were doing at that moment: fighting, switching windows or opening a menu.</p></details>
-          <details><summary>I play offline. Can I see my own skin?</summary><p>Yes, in an instance with a mod loader. Choose a skin on the Skins page and press Play: Zenith adds the open-source mod Custom Skin Loader for it, and sets it up so that it only looks on your PC and at Mojang. Only you see the skin. Skins that all players see come from a Microsoft account.</p></details>
-          <details><summary>How does split screen work?</summary><p>Every player gets a Minecraft of their own, and Zenith puts the windows next to each other. Player 1 opens a world, the others join by themselves. One person can use the keyboard, everyone else needs a controller. The other players need no account, because the world can only be reached from your PC. Two games need about twice the memory of one: 8 GB is tight, 16 GB is comfortable.</p></details>
-          <details><summary>Which controllers work?</summary><p>Xbox, PlayStation and Nintendo Switch controllers, by cable or Bluetooth, and most others that Windows knows. Open your instance, switch on <b>Controllers</b> and press Play. It needs Minecraft 1.21 or newer. On Forge there is no controller mod for these versions, so use NeoForge or Fabric.</p></details>
-          <details><summary>Do I have to install it?</summary><p>No. The big button gives you an installer, which takes a few seconds, needs no admin password and can be removed in Windows Settings. If you would rather not install anything, get <a href="#download">just the .exe</a> at the bottom of this page.</p></details>
-          <details><summary>Do I need Java?</summary><p>No. Zenith checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
-          <details><summary>Is my Minecraft account safe?</summary><p>You sign in on Microsoft's own page, so Zenith never sees your password. The sign-in it keeps on your PC is encrypted by Windows, so a copied file is useless on another PC. There are no Zenith accounts and no tracking, and no server of ours collects anything. Nothing is sent to other players. This page only counts how many people downloaded Zenith, without cookies. The <a href="privacy.html">privacy page</a> names every service Zenith talks to. Updates of Zenith are signed, and Java, loaders and mods are checked before they are used.</p></details>
-          <details><summary>Can a mod harm my PC?</summary><p>A mod can do whatever any program can, so where it comes from matters. Zenith checks every download against its published hash and never unpacks programs from modpacks. Before the game starts it also looks at the mods folder: files that look like known Minecraft malware are moved out, and you are asked about mods that Modrinth doesn't know. That is a second look and no replacement for your antivirus.</p></details>
-          <details><summary>Does it work with CurseForge?</summary><p>Yes, with your own free CurseForge key, which you paste once in the settings. Zenith stores it encrypted on your PC. Modrinth works right away, without a key.</p></details>
-          <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance.</p></details>
-          <details><summary>How do I share my instance with a friend?</summary><p>Open the instance and press <b>Save this pack</b>. You get a <code>.zenithpack</code> file that your friend opens with Zenith 1.5 or newer. Nothing is uploaded, and your accounts are never inside. The file stays small because mods that are on Modrinth are downloaded again, so your friend needs internet when opening it.</p></details>
-          <details><summary>How do I get new versions?</summary><p>From 1.4 on, a gold <b>Update</b> button appears in the launcher when a new version is out. Click it once; your instances and worlds stay as they are. If you have 1.3 or older, download Zenith here one more time and install it over the old one.</p></details>
-          <details><summary>Will it update my mods without asking?</summary><p>No. Zenith shows you which mods have a newer version, and only the ones you choose are changed.</p></details>
+  <section class="band ask" id="questions">
+    <div class="wrap">
+      <h2>Before you download</h2>
+      <div class="qa">
+        <details open><summary>Windows says "Windows protected your PC"</summary><p>That does not mean it found a virus. Windows shows this for every program it has rarely seen and that carries no paid certificate. Click <b>More info</b>, then <b>Run anyway</b>. You can check that you have the real file: the SHA-256 of our setup is <code id="sum">0b288cdecc767aa898eb42d6d5b3094d33ffcffe242a1879e04819b81f2018e5</code></p></details>
+        <details><summary>I have Zenith. Do I lose anything?</summary><p>No. Press the gold <b>Update</b> button in Zenith. It turns into Vampire Client with all your instances, worlds, skins, settings and your account. Your files stay where they are, in <code>%APPDATA%\Zenith</code>: that folder keeps its old name, so nothing has to be moved. Your shortcut gets the new name by itself. Do you have 1.3 or older? Then download it here once and install it over the old one.</p></details>
+        <details><summary>I liked another design more. Can I switch?</summary><p>Yes. In Settings, under <b>Look</b>, you choose one of three launchers, three Right Shift menus and two title screens. You can change them whenever you want.</p></details>
+        <details><summary>Will performance mode make my PC faster?</summary><p>Usually, and most of all on a slow one. We measured Minecraft 1.21.11 on a Ryzen 7 3700X held down to two cores with an RTX 4060, flying over the same world: plain Minecraft 290 FPS, <b>Smooth</b> 1,715, <b>Maximum</b> 2,363. At 1080p the graphics card had about 8 times less to do for each picture. On a laptop with integrated graphics (Core i7-10510U, Intel UHD, 8 GB of memory) a player got 160 to 200 FPS with <b>Maximum</b> and Zenvolt. If Vampire Client finds integrated graphics, Maximum also lowers the view distance. If Zenvolt is slower on your PC, set <b>Graphics API</b> back to <b>OpenGL</b>.</p></details>
+        <details><summary>Does the in-game menu slow Minecraft down?</summary><p>Hardly. We measured it on our test PC (Ryzen 7 3700X, RTX 4060) in a forest in Minecraft 1.21.11, at 400 to 550 FPS. With the modules that are on at the start it took about 0.013 milliseconds of each frame, which is less than one percent. With eleven more, motion blur among them, it took about 0.022. The menu shows this number for your own PC in its corner. You can switch it off in Settings, under <b>Game</b>.</p></details>
+        <details><summary>Can I have Minecraft's own title and buttons back?</summary><p>Yes. Switch <b>Our title screen and menus</b> off in Settings, under <b>Game</b>. Only the buttons? They are a normal resource pack called Vampire Look: take it out in Minecraft's Resource Packs and it stays out. Your own packs always win over it.</p></details>
+        <details><summary>How much memory does Minecraft get?</summary><p>2 GB. That is enough for Minecraft with the usual small mods and leaves the rest to Windows. Big modpacks and a far view distance need more, so Vampire Client gives them more by itself, but never more than half of what your PC has. You can set your own number for all instances in Settings, or for a single one on its own settings page. Your number always counts.</p></details>
+        <details><summary>What is Zenvolt, and can I use shaders with it?</summary><p>Zenvolt is our own version of the open-source mod VulkanMod, with six other performance mods inside. Their makers are named in the file, and their licences come with it. On our test PC, standing in a forest in Minecraft 1.21.11, plain Minecraft ran at 902 to 1,080 FPS and Zenvolt at 2,365 to 2,516. With a player's own list of 60 mods, a view distance of 32 and F3 open, the same PC went from 911–969 FPS with OpenGL and Sodium to 2,504–2,795 with Zenvolt 1.1. That PC has a Ryzen 7 3700X and an RTX 4060. How much you gain depends on your PC and the place you are in. Shader packs need OpenGL, so choose OpenGL for them. Sodium, Iris and a few others that need OpenGL rest while Zenvolt is on and come back by themselves with OpenGL. Essential stays on in Minecraft 1.21.6 to 1.21.11 and rests in the others. If Zenvolt can't start on your PC, Minecraft goes back to OpenGL. Zenvolt 1.3.1 was tried out with the most downloaded mods of each version, all at once: 124 to 197 of them on Fabric and more than 100 on NeoForge, among them Create, Xaero's maps and JourneyMap. Distant Horizons runs with it on 1.21.11 and rests on the others. For 1.21.5 and 26.1, Vampire Client uses VulkanMod's own unchanged file.</p></details>
+        <details><summary>My screen goes black for a moment, or the game stutters</summary><p>This is fixed for Zenvolt in full screen, and so is the short freeze when you take a screenshot. Vampire Client also changes windowed fullscreen, so the Windows key should no longer cause it. Press <b>Update</b> in the launcher first. If it still happens, tell us <a href="#feedback">below</a> what you were doing at that moment: fighting, switching windows or opening a menu.</p></details>
+        <details><summary>I play offline. Can I see my own skin?</summary><p>Yes, in an instance with a mod loader. Choose a skin on the Skins page and press Play: Vampire Client adds the open-source mod Custom Skin Loader for it, and sets it up so that it only looks on your PC and at Mojang. Only you see the skin. Skins that all players see come from a Microsoft account.</p></details>
+        <details><summary>How does split screen work?</summary><p>Every player gets a Minecraft of their own, and Vampire Client puts the windows next to each other. Player 1 opens a world, the others join by themselves. One person can use the keyboard, everyone else needs a controller. The other players need no account, because the world can only be reached from your PC. Two games need about twice the memory of one: 8 GB is tight, 16 GB is comfortable.</p></details>
+        <details><summary>Which controllers work?</summary><p>Xbox, PlayStation and Nintendo Switch controllers, by cable or Bluetooth, and most others that Windows knows. Open your instance, switch on <b>Controllers</b> and press Play. It needs Minecraft 1.21 or newer. On Forge there is no controller mod for these versions, so use NeoForge or Fabric.</p></details>
+        <details><summary>Do I have to install it?</summary><p>No. The big button gives you an installer, which takes a few seconds, needs no admin password and can be removed in Windows Settings. If you would rather not install anything, get <a href="#download">just the .exe</a> at the bottom of this page.</p></details>
+        <details><summary>Do I need Java?</summary><p>No. Vampire Client checks for the version your instance needs and downloads it from Adoptium if it is missing.</p></details>
+        <details><summary>Is my Minecraft account safe?</summary><p>You sign in on Microsoft's own page, so Vampire Client never sees your password. The sign-in it keeps on your PC is encrypted by Windows, so a copied file is useless on another PC. There are no Vampire Client accounts and no tracking, and no server of ours collects anything. Nothing is sent to other players. This page only counts how many people downloaded Vampire Client, without cookies. The <a href="privacy.html">privacy page</a> names every service Vampire Client talks to. Updates of Vampire Client are signed, and Java, loaders and mods are checked before they are used.</p></details>
+        <details><summary>Can a mod harm my PC?</summary><p>A mod can do whatever any program can, so where it comes from matters. Vampire Client checks every download against its published hash and never unpacks programs from modpacks. Before the game starts it also looks at the mods folder: files that look like known Minecraft malware are moved out, and you are asked about mods that Modrinth doesn't know. That is a second look and no replacement for your antivirus.</p></details>
+        <details><summary>Does it work with CurseForge?</summary><p>Yes, with your own free CurseForge key, which you paste once in the settings. Vampire Client stores it encrypted on your PC. Modrinth works right away, without a key.</p></details>
+        <details><summary>Where are my files kept?</summary><p>On your PC, in <code>%APPDATA%\Zenith</code>. That covers settings, accounts, skins and every instance. The folder still has the old name on purpose, so that older instances and desktop shortcuts keep working.</p></details>
+        <details><summary>How do I share my instance with a friend?</summary><p>Open the instance and press <b>Save this pack</b>. You get a <code>.vampirepack</code> file that your friend opens with Vampire Client. Nothing is uploaded, and your accounts are never inside. The file stays small because mods that are on Modrinth are downloaded again, so your friend needs internet when opening it.</p></details>
+        <details><summary>Will it update my mods without asking?</summary><p>No. It shows you which mods have a newer version, and only the ones you choose are changed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tell" id="feedback">
+    <div class="wrap">
+      <div class="why">
+        <h2>Something broke? Tell us</h2>
+        <p>Send the error, a photo of it, or an idea. It goes to our page on GitHub, where you see when it is fixed.</p>
+        <ol class="how">
+          <li>Write what happened and add your photos.</li>
+          <li>Press the red button. GitHub opens with your text already in it.</li>
+          <li>Press <kbd>Ctrl</kbd> <kbd>V</kbd> there for the photos, then send it.</li>
+        </ol>
+        <p class="fine">You need a free GitHub account. Everyone can read what you send, so leave out passwords, your address and anything else that is private. The crash window has a button that shows the report file: drag it into the text on GitHub too. Your sign-in is not in it, but the last lines of the chat are.</p>
+        <div class="kit">
+          <h3>Not sure what is wrong?</h3>
+          <p>The Support Kit looks at your PC, tells you what is in the way, and can put its report on GitHub for you. It changes nothing and sends nothing by itself.</p>
+          <a class="more" href="download/Zenith-Support-Kit.exe" download="Vampire Support Kit.exe">Get the Support Kit</a><span>Windows, 5.3 MB</span>
         </div>
       </div>
-    </section>
-
-    <section class="band tell" id="feedback">
-      <div class="wrap" data-cave>
-        <div class="why">
-          <h2>Something broke? Tell us</h2>
-          <p>Send the error, a photo of it, or an idea. It goes to Zenith's page on GitHub, where you see when it is fixed.</p>
-          <ol>
-            <li>Write what happened and add your photos.</li>
-            <li>Press the gold button. GitHub opens with your text already in it.</li>
-            <li>Press <kbd>Ctrl</kbd> <kbd>V</kbd> there for the photos, then send it.</li>
-          </ol>
-          <p class="fine">You need a free GitHub account. Everyone can read what you send, so leave out passwords, your address and anything else that is private. The crash window in Zenith has a button that shows the report file: drag it into the text on GitHub too. Your sign-in is not in it, but the last lines of the chat are.</p>
-          <div class="kit">
-            <h3>Not sure what is wrong?</h3>
-            <p>The Support Kit looks at your PC, tells you what is in the way, and can put its report on GitHub for you. It changes nothing and sends nothing by itself.</p>
-            <a class="more" href="download/Zenith-Support-Kit.exe" download>Get the Support Kit</a><span>Windows, 5.6 MB</span>
-          </div>
-        </div>
-        <form class="board" id="tell" novalidate>
+      <form class="board" id="tell" novalidate>
           <div class="tabs" id="kind" role="group" aria-label="What is it about?"></div>
           <label for="what" id="whatL">What happened?</label>
           <textarea id="what" rows="6" maxlength="1000" required></textarea>
           <div class="two">
             <label>Minecraft and loader<input id="mc" maxlength="60" autocomplete="off" placeholder="1.21.11 Fabric"></label>
-            <label>Zenith version<input id="ver" maxlength="20" autocomplete="off"></label>
+            <label>Vampire Client version<input id="ver" maxlength="20" autocomplete="off"></label>
           </div>
           <label class="drop" id="drop"><input id="pics" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><span><b>Add photos</b> Click, drop them here or press Ctrl V. Up to four.</span></label>
           <ul class="thumbs" id="thumbs"></ul>
@@ -321,49 +318,31 @@
           <button class="send" type="submit">Continue on GitHub</button>
           <p class="next" id="next" role="status" hidden></p>
         </form>
-        <div class="known" id="known" hidden><h3>What players told us</h3><ul></ul></div>
-      </div>
-    </section>
-
-    <section class="band end" id="download">
-      <div class="wrap" data-cave>
-        <div>
-          <h2>You hit bedrock. Time to climb.</h2>
-          <div class="cta">
-            <a class="dl" data-dl href="download/Zenith-Setup.exe" download>
-              <svg class="arrow" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 0h3v5h3v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5h3zM0 10h11v2H0z"/></svg>
-              <span class="lbl"><b>Download now</b><small>Windows, 4.1 MB</small></span>
-              <span class="fill" aria-hidden="true"></span>
-            </a>
-            <a class="more" href="#top">Back to the summit</a>
-          </div>
-          <p class="count" data-count><img alt=""><b>–</b><span>downloads</span></p>
-          <ul class="also">
-            <li><a class="more" href="download/Zenith-Client.exe" download>Just the .exe</a><span>Runs without installing, 12.1 MB</span></li>
-          </ul>
-        </div>
-        <i id="beacon" aria-hidden="true"></i>
-      </div>
-    </section>
-  </main>
-
-  <footer class="band">
-    <div class="wrap" data-cave data-plain>
-      <p><b>Zenith Client 2.1.1</b></p>
-      <nav aria-label="Rules and rights"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licences.html">Licences and credits</a><a href="#feedback">Contact</a></nav>
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft, Modrinth, CurseForge and the other names here belong to their owners.</p>
+      <div class="known" id="known" hidden><h3>What players told us</h3><ul></ul></div>
     </div>
-  </footer>
-</div>
+  </section>
 
-<div id="hud" aria-hidden="true"><span class="y">Y <b id="hudY">320</b></span><span id="hudB">Summit</span><span id="bag"></span></div>
+  <section class="night end" id="download">
+    <img class="sky" src="assets/night/sky.webp" alt=""><img class="moon" src="assets/night/moon.webp" alt=""><img class="front" src="assets/night/front.webp" alt=""><i class="fog"></i><svg class="bats" viewBox="0 0 340 140" aria-hidden="true"><g transform="translate(60 70) scale(2.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(150 34) scale(1.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(215 92) scale(1.3)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g></svg><svg class="bats b" viewBox="0 0 340 140" aria-hidden="true"><g transform="translate(60 70) scale(2.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(150 34) scale(1.6)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g><g transform="translate(215 92) scale(1.3)"><path d="M0 1.8-1.8.8-3.8 1.6-5.5-.2-7.8-.5-10-4.2-3.2-3-1-1.6 0-2 1-1.6 3.2-3 10-4.2 7.8-.5 5.5-.2 3.8 1.6 1.8.8z"/></g></svg>
+    <h2>The night is young.</h2>
+    <div class="cta"><a class="dl" data-dl href="download/Vampire-Setup.exe" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500V15M7.500 10.800 12 15.200l4.500-4.400M5 20h14"/></svg><span><b>Download now</b><small>Windows, 7.2 MB</small></span></a></div>
+    <p class="count" data-count><b>–</b><span>downloads</span></p>
+    <p class="also"><a href="download/Zenith-Client.exe" download="Vampire Client.exe">Just the .exe</a><span>Runs without installing, 13.6 MB</span></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Vampire Client 3.0.0</b></p>
+    <nav aria-label="Rules and rights"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licences.html">Licences and credits</a><a href="#feedback">Contact</a></nav>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft, Modrinth, CurseForge and the other names here belong to their owners.</p>
+  </div>
+</footer>
 <p class="sr" id="live" role="status"></p>
 
-<script src="js/data.js?v=5"></script>
+<script src="js/data.js?v=6"></script>
 <script src="js/skins.js?v=5"></script>
-<script src="js/world.js?v=10"></script>
-<script src="js/sultan.js?v=2"></script>
-<script src="js/site.js?v=19"></script>
-<script src="js/feedback.js?v=3"></script>
+<script src="js/site.js?v=20"></script>
+<script src="js/feedback.js?v=4"></script>
 </body>
 </html>
