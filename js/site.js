@@ -49,11 +49,11 @@
     ['maker', 'Pack maker', 'Make your own resource pack. Pick an item, block or mob and paint it in 3D.', 'Resource pack maker with a blue creeper in the middle'],
   ];
   const GAME = [
-    ['g1', 'The menu', 'Press Right Shift. One click turns something on, a right click opens its settings, and if you just type, it searches.', 'The Right Shift menu in Minecraft: a smooth grey window with 68 modules as icons, white ones are on'],
-    ['g1b', 'Settings', 'Every module has its own page with a live picture of how it will look.', 'The settings of the armor display with a preview, size, colour and a key'],
-    ['g1c', 'Wardrobe', 'Thirty sets to wear, and all of them are free.', 'The wardrobe with a player who turns and a set to wear'],
-    ['g2', 'Window', 'The second look for the menu: cards in the middle, settings on the side.', 'The menu as a window with a side bar, cards and the settings of one module'],
-    ['g3', 'Sheet', 'The third one comes up from below, and you keep seeing the game.', 'The menu as a sheet at the bottom with the game above it'],
+    ['g1', 'The menu', 'Press Right Shift. Groups on the left, modules in the middle, and the settings of the one you picked on the right. If you just type, it searches.', 'The Right Shift menu in Minecraft: a smooth grey window with groups, a list of 68 modules with switches, and the settings of the FPS display'],
+    ['g1b', '18 looks', 'Want another menu? Open Style and click one of 18. It changes at once.', 'The Style page with small pictures of the menus: Middle, Window, Sheet, Three columns, Bubbles, Tiles and more'],
+    ['g1c', 'Wardrobe', 'Thirty sets, and every piece on its own. All of them are free.', 'The wardrobe with weapon skins and a player dressed as a viking'],
+    ['g2', 'Window', 'Another look for the menu: cards in the middle, settings on the side.', 'The menu as a window with a side bar, cards and the settings of one module'],
+    ['g3', 'Sheet', 'This one comes up from below, and you keep seeing the game.', 'The menu as a sheet at the bottom with the game above it'],
     ['t2', 'Title screen', 'Minecraft opens under the red moon. Continue brings you back to your last server.', 'The title screen of Minecraft with a red moon, mountains and the buttons Singleplayer and Multiplayer'],
     ['t1', 'Title, with a panel', 'Or with all buttons on the left. You choose in Settings, under Look.', 'The title screen with a grey panel on the left and the red moon on the right'],
     ['mc', "Minecraft's menus", "Options, worlds and servers get the same smooth grey. It is a normal resource pack, and you can switch it off.", "Minecraft's own options screen with smooth grey buttons"],
@@ -94,7 +94,7 @@
     tabs.addEventListener('click', e => { const i = [...tabs.children].indexOf(e.target.closest('button')); if (i >= 0) show(i); });
     tabs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); show((cur + d + list.length) % list.length); tabs.children[cur].focus(); });
   }
-  const own = n => `assets/night/${n}.webp?v=1`, ofApp = n => `assets/shots/apps/${n}.webp?v=2`;
+  const own = n => `assets/night/${n}.webp?v=2`, ofApp = n => `assets/shots/apps/${n}.webp?v=2`;
   gallery($('#inside .tabs'), $('#screen'), LAUNCHER, own); gallery($('#game .tabs'), $('#gameScreen'), GAME, own);
   gallery($('#recorder .tabs'), $('#recScreen'), RECORDER, ofApp); gallery($('#animator .tabs'), $('#aniScreen'), ANIMATOR, ofApp);
 
