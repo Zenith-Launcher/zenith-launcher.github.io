@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy - Vampire Client</title>
+<meta name="description" content="What the Vampire Client website and launcher send, to whom, and what stays on your PC.">
+<meta name="theme-color" content="#2b2e31">
+<link rel="icon" href="assets/vampire-icon-small.png?v=1">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=18">
+</head>
+<body class="paper">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="nav solid">
+  <a class="brand" href="./"><img src="assets/vampire-icon-small.png" alt="" width="38" height="38"><b>Vampire Client</b></a>
+  <nav aria-label="Rules and rights"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+</header>
+<main id="text">
+<h1>Privacy</h1>
+<p class="fine">Last changed on 2 January 2027.</p>
+<p class="lede">Vampire Client is the new name of Zenith. It has no accounts, no ads and no tracking, and we run no server that collects anything about you. Some parts need other services to work. This page says which ones, and what they get.</p>
+
+<h2>This website</h2>
+<ul>
+  <li><b>Cookies:</b> none, so there is no cookie banner. The page keeps one single word in your browser, and only after you press a download button of the launcher: <code>zenith-counted: yes</code>. It stops you from being counted twice. It has no number or name in it, is the same for everybody, and is never sent to anyone. Clear the data of this site in your browser and it is gone.</li>
+  <li><b>Where it is kept:</b> on GitHub Pages. GitHub sees the internet address (IP) of every visitor and writes it into its logs, to keep the service safe. We don't get those logs. See <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+  <li><b>What the page loads:</b> everything comes from this site, except the download number and the marked reports with their photos. Your browser asks GitHub for those. Nobody else is asked.</li>
+  <li><b>Counting downloads:</b> the first time you press a download button of the launcher, your browser also loads a tiny text file from GitHub, and GitHub adds one to a number. We only see the number, never who it was. In another browser or on another PC you count again.</li>
+  <li><b>Feedback:</b> what you type stays in your browser until you press the button. Then GitHub opens with your text, and after you send it there it is public, under your GitHub name. You can edit it on GitHub, or ask there to have it deleted.</li>
+  <li><b>Support Kit:</b> it looks at your PC and asks the websites Vampire Client needs whether they answer. The report stays on your PC. If you press “Open it on GitHub”, your browser opens GitHub with the report in it: your Windows version, processor type, memory, graphics card, free disk space, the names of antivirus and VPN, the versions of Vampire Client, why games crashed (this can name a mod), and what you typed. It becomes public only when you send it there.</li>
+</ul>
+
+<h2>The launcher</h2>
+<p>Your settings, sign-ins, skins, worlds and instances stay on your PC, in <code>%APPDATA%\Zenith</code>. The folder keeps its old name so that nothing has to be moved. Sign-ins are encrypted by Windows. To delete all of it, remove Vampire Client and that folder.</p>
+<p>Vampire Client has no friends list, no chat, no calls, no zphone and no Google sign-in any more. We took them out because they needed free servers of other people. The update deletes the chats and keys they kept on your PC.</p>
+<p>To get Minecraft, mods and Java, Vampire Client has to talk to the services below, and to no others. Each one sees your internet address, as with any website, and what is named here:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Services Vampire Client uses"><table>
+  <thead><tr><th scope="col">Service</th><th scope="col">When</th><th scope="col">What it gets</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Microsoft, Xbox and Mojang</th><td>You sign in, change your skin, or a version of Minecraft is downloaded</td><td>Your sign-in on Microsoft's own page. Vampire Client never sees your password</td></tr>
+    <tr><th scope="row">Modrinth</th><td>You browse or install, and when Vampire Client looks at your mods</td><td>Your search, and fingerprints (hashes) of your mod files, to find updates and unknown files</td></tr>
+    <tr><th scope="row">CurseForge</th><td>Only if you add your own key</td><td>Your key, your search and fingerprints of mod files</td></tr>
+    <tr><th scope="row">Fabric, Legacy Fabric, Quilt, Forge, NeoForge and Adoptium</th><td>A loader or Java is downloaded</td><td>Which file you need</td></tr>
+    <tr><th scope="row">GitHub and GitLab</th><td>A modpack keeps files there, when Vampire Client looks for its own update, and when it loads Zenvolt</td><td>Which file you need</td></tr>
+    <tr><th scope="row">Game servers</th><td>You open the Servers page, or join a server</td><td>A question for how many people play there. Like with Minecraft's own server list, the server sees your internet address</td></tr>
+    <tr><th scope="row">Discord</th><td>While the Discord app is open on your PC. Switch it off in Settings</td><td>It tells the app that you use Vampire Client and which version you play, and Discord shows it to others</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="apps">Vampire Recorder and Vampire Animator</h2>
+<ul>
+  <li><b>The Recorder</b> sends nothing. It records the Minecraft window, the sound of Minecraft and Discord, and your microphone, and saves all of it on your PC, in the folder you choose. Your voice is cleaned on your PC too.</li>
+  <li>With Instant replay on, it always keeps the last moments while Minecraft is open, your microphone included. They are thrown away unless you or a clip that is made by itself saves them. You can switch it off.</li>
+  <li>The people you talk to on Discord can be heard in your clips. In many countries you have to ask them first.</li>
+  <li><b>The Animator</b> gets Minecraft's textures from Mojang. If you type a player name to use a skin, Mojang gets that name. Your animations stay on your PC.</li>
+  <li>If you connect the Animator to an AI program such as Claude Code yourself, that program can see your scenes and the clips you ask it to look at, and its own privacy rules count.</li>
+</ul>
+
+<h2>If you used Zenith with friends and calls</h2>
+<ul>
+  <li><b>Chats, friends and calls:</b> what is on your PC goes with the update. Messages that still wait on the free relays can only be read by the people in the chat, and Zenith asked the relays to delete them after 30 days. We can't force them to.</li>
+  <li><b>Zinsta:</b> posts were public and are meant to go after 90 days. Vampire Client can't delete them. If you want one gone sooner, delete it in your older Zenith before you update.</li>
+  <li><b>Google save:</b> it stays in your own Google Drive until you delete it. Open Google Drive in your browser, then Settings, Manage apps, Zenith, and choose to delete its hidden data and to disconnect it. We could never see it.</li>
+</ul>
+
+<h2>Crash reports</h2>
+<p>A report is saved on your PC and nobody gets it unless you send it. Your sign-in is taken out, but the last lines of the chat are in it, so read it first.</p>
+
+<h2>Children</h2>
+<p>We don't ask anybody for a name, an age or an address. If you are under 13, or under the age for this in your country, ask a parent before you send feedback, because everybody can read it.</p>
+
+<h2>Your rights</h2>
+<p>In many countries, among them those of the EU and the UK, you can ask to see, correct or delete what somebody holds about you, and complain to your data protection office. We hold nothing about you except what you posted yourself on our GitHub page. For everything else, ask the service in the table.</p>
+
+<h2>Questions</h2>
+<p>Write to us on <a href="https://github.com/zenith-launcher/zenith-launcher.github.io/issues">our page on GitHub</a>. Everybody can read what is written there, so leave out anything private. If this page changes, the date at the top changes too.</p>
+</main>
+<footer>
+  <p><a href="./">Back to Vampire Client</a></p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>

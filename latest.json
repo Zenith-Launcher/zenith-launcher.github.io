@@ -1,0 +1,9 @@
+{
+  "name": "3.3.0",
+  "build": 106,
+  "size": 15576064,
+  "sha256": "67abc7f5c65b32a7779aebacf428eed419f07e4c0dac6b07e8c808a6a2cc54a1",
+  "proof": "ddc3547ea7aef8a388d7edc2611f9b850a40327dc12bd1fc32e85d655e12d52bf71f5d4a21651cac56ac2c57cea9e29fafc7046191878567f4b0cbff30456db1",
+  "version": "2.12.106",
+  "signature": "f9ad9bcd4c48dc72d724aaa08d925f45c057b7ae978ed551a25975d5ba5b79f44f5a25a08aa9feeef7c3d75de466b6799f57f2dd6cec0ff268e12df3fdabb232"
+}
